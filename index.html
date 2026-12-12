@@ -1,35 +1,38 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#004BAD">
 
-<title>PhysiKenz — La plateforme des enseignants de physique-chimie</title>
+<title>PhysiKenz — L'espace des enseignants de physique-chimie</title>
 
-<meta name="description" content="PhysiKenz, plateforme pédagogique indépendante pour les enseignants de physique-chimie au Maroc. Cours, simulations interactives, évaluations et outils de gestion.">
+<meta name="description" content="PhysiKenz, plateforme pédagogique indépendante pour les enseignants de physique-chimie au Maroc. Ressources, simulations interactives, évaluations et outils de gestion des classes.">
 
-<link rel="icon" type="image/png" href="logo.png">
+<link rel="icon" href="logo.png" type="image/png">
 
 <style>
 
-/* =========================================
-   01 — IDENTITÉ VISUELLE
-========================================= */
+/* ==========================================
+   01. IDENTITÉ VISUELLE
+========================================== */
 
 :root {
     --primary: #004BAD;
     --secondary: #2F95CA;
-    --turquoise: #5DE0E6;
-    --navy: #08264D;
+    --cyan: #5DE0E6;
+    --navy: #07152F;
+    --dark: #060D21;
+    --white: #FFFFFF;
     --background: #F5F9FF;
     --light: #EAF4FF;
-    --white: #FFFFFF;
-    --text: #122C4D;
-    --muted: #65758B;
+    --text: #142B49;
+    --muted: #63758D;
     --border: #DCE7F5;
-    --gradient: linear-gradient(110deg, #5DE0E6, #2F95CA, #004BAD);
-    --shadow: 0 12px 35px rgba(0,75,173,.09);
+    --gradient: linear-gradient(115deg,#5DE0E6,#2F95CA,#004BAD);
+    --shadow: 0 12px 40px rgba(0,75,173,.09);
     --radius: 20px;
 }
 
@@ -41,22 +44,14 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 150px;
+    scroll-padding-top: 155px;
 }
 
 body {
-    font-family: "Segoe UI", Arial, sans-serif;
     background: var(--background);
     color: var(--text);
-    line-height: 1.6;
-}
-
-button, input {
-    font: inherit;
-}
-
-button {
-    cursor: pointer;
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.65;
 }
 
 a {
@@ -64,42 +59,60 @@ a {
     text-decoration: none;
 }
 
-img {
-    max-width: 100%;
+button,input,select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: .55;
+}
+
+button,a,input,select {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid #2F95CA;
+    outline-offset: 3px;
 }
 
 [hidden] {
     display: none !important;
 }
 
-button:focus-visible,
-a:focus-visible,
-input:focus-visible {
-    outline: 3px solid var(--secondary);
-    outline-offset: 3px;
+img {
+    max-width: 100%;
 }
 
 .container {
-    width: min(1240px, 92%);
+    width: min(1250px,92%);
     margin: auto;
 }
 
 .section {
-    padding: 85px 0;
+    padding: 80px 0;
 }
 
 .section-label {
     display: inline-block;
     color: var(--primary);
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 800;
-    letter-spacing: 2px;
     text-transform: uppercase;
+    letter-spacing: 2px;
     margin-bottom: 12px;
 }
 
 .section-title {
-    font-size: clamp(28px, 4vw, 43px);
+    font-size: clamp(28px,4vw,44px);
     line-height: 1.2;
     letter-spacing: -1.5px;
     margin-bottom: 15px;
@@ -107,8 +120,8 @@ input:focus-visible {
 
 .section-description {
     color: var(--muted);
-    max-width: 720px;
-    margin-bottom: 35px;
+    max-width: 750px;
+    margin-bottom: 32px;
 }
 
 .btn {
@@ -116,15 +129,16 @@ input:focus-visible {
     align-items: center;
     justify-content: center;
     gap: 8px;
-    padding: 13px 22px;
+    padding: 13px 21px;
+    border-radius: 11px;
     border: 1px solid transparent;
-    border-radius: 12px;
     font-weight: 700;
     font-size: 14px;
-    transition: .25s;
+    transition: .2s;
+    text-align: center;
 }
 
-.btn:hover {
+.btn:hover:not(:disabled) {
     transform: translateY(-2px);
 }
 
@@ -134,54 +148,53 @@ input:focus-visible {
 }
 
 .btn-primary:hover {
-    background: #003D90;
-    box-shadow: 0 8px 22px #004bad25;
+    background: #003B8B;
 }
 
 .btn-outline {
     background: white;
-    border-color: var(--border);
     color: var(--primary);
+    border-color: var(--border);
 }
 
-.btn-outline:hover {
-    background: var(--light);
-}
-
-.btn-light {
-    background: var(--turquoise);
+.btn-cyan {
+    background: var(--cyan);
     color: var(--navy);
-}
-
-.btn:disabled {
-    opacity: .55;
-    cursor: not-allowed;
-    transform: none;
 }
 
 .full-width {
     width: 100%;
 }
 
-/* =========================================
-   02 — BARRE SUPÉRIEURE
-========================================= */
+.badge {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 30px;
+    background: var(--light);
+    color: var(--primary);
+    font-weight: 750;
+    font-size: 11px;
+}
+
+/* ==========================================
+   02. BARRE D'ANNONCE
+========================================== */
 
 .announcement {
     background: var(--navy);
-    color: white;
-    font-size: 12px;
+    color: #D5E7FF;
     text-align: center;
-    padding: 10px 15px;
+    padding: 9px 15px;
+    font-size: 12px;
 }
 
 .announcement strong {
-    color: var(--turquoise);
+    color: var(--cyan);
 }
 
-/* =========================================
-   03 — HEADER ET LOGO
-========================================= */
+/* ==========================================
+   03. HEADER
+========================================== */
 
 header {
     position: sticky;
@@ -193,21 +206,21 @@ header {
 }
 
 .header-main {
-    min-height: 85px;
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 18px;
+    min-height: 83px;
 }
 
 .menu-button {
     width: 43px;
     height: 43px;
-    border-radius: 11px;
+    flex-shrink: 0;
+    border-radius: 10px;
     border: 1px solid var(--border);
     background: white;
     color: var(--primary);
-    font-size: 23px;
-    flex-shrink: 0;
+    font-size: 22px;
 }
 
 .menu-button:hover {
@@ -217,23 +230,23 @@ header {
 .brand {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 11px;
     flex-shrink: 0;
 }
 
 .brand img {
     width: 53px;
     height: 53px;
-    border-radius: 13px;
+    border-radius: 12px;
     object-fit: contain;
 }
 
 .brand-name {
-    font-size: 26px;
-    font-weight: 850;
-    color: var(--navy);
+    font-size: 25px;
     letter-spacing: -1.5px;
+    font-weight: 850;
     line-height: 1.1;
+    color: var(--navy);
 }
 
 .brand-name span {
@@ -242,120 +255,59 @@ header {
 
 .brand-subtitle {
     font-size: 9px;
-    letter-spacing: 1.5px;
     font-weight: 700;
+    letter-spacing: 1.5px;
     color: var(--muted);
-    margin-top: 4px;
+    margin-top: 5px;
 }
 
-/* =========================================
-   04 — RECHERCHE
-========================================= */
-
-.search-container {
-    position: relative;
+.header-search {
     flex: 1;
     min-width: 0;
-    margin-left: auto;
-    max-width: 500px;
-}
-
-.search-box {
     display: flex;
     align-items: center;
     gap: 10px;
     border: 1px solid var(--border);
     background: var(--background);
-    padding: 12px 15px;
+    padding: 10px 14px;
     border-radius: 12px;
 }
 
-.search-box:focus-within {
-    background: white;
+.header-search:focus-within {
     border-color: var(--secondary);
 }
 
-.search-box svg {
-    width: 20px;
-    flex-shrink: 0;
-    color: var(--muted);
-}
-
-.search-box input {
-    width: 100%;
-    min-width: 0;
-    background: transparent;
+.header-search input {
     border: none;
     outline: none;
+    background: transparent;
+    width: 100%;
+    min-width: 0;
+    font-size: 14px;
     color: var(--text);
-    font-size: 14px;
 }
 
-.search-box kbd {
-    white-space: nowrap;
-    font-size: 10px;
-    color: var(--muted);
-    background: white;
-    padding: 3px 6px;
-    border: 1px solid var(--border);
-    border-radius: 5px;
-}
-
-.search-results {
-    position: absolute;
-    top: calc(100% + 10px);
-    left: 0;
-    right: 0;
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 15px;
-    box-shadow: var(--shadow);
-    padding: 8px;
-    max-height: 360px;
-    overflow-y: auto;
-    z-index: 200;
-}
-
-.search-result {
-    display: block;
-    padding: 12px;
-    border-radius: 9px;
-}
-
-.search-result:hover {
-    background: var(--light);
-}
-
-.search-result strong {
-    display: block;
-    font-size: 14px;
-}
-
-.search-result small {
-    font-size: 12px;
-    color: var(--muted);
-}
-
-.search-empty {
-    padding: 12px;
-    color: var(--muted);
-    font-size: 13px;
+.header-search button {
+    background: none;
+    border: none;
+    color: var(--primary);
+    font-size: 18px;
 }
 
 .auth-buttons {
     display: flex;
-    gap: 9px;
+    gap: 8px;
     flex-shrink: 0;
 }
 
 .navigation {
-    min-height: 46px;
     display: flex;
     align-items: center;
-    gap: 27px;
-    border-top: 1px solid #EDF3FA;
-    overflow-x: auto;
+    gap: 25px;
+    min-height: 46px;
     white-space: nowrap;
+    overflow-x: auto;
+    border-top: 1px solid #EEF3FA;
     scrollbar-width: none;
 }
 
@@ -377,27 +329,17 @@ header {
     font-weight: 800 !important;
 }
 
-/* =========================================
-   05 — MENU LATÉRAL
-========================================= */
-
-.overlay {
-    position: fixed;
-    inset: 0;
-    background: #08264D85;
-    backdrop-filter: blur(4px);
-    z-index: 400;
-}
+/* ==========================================
+   04. MENU LATÉRAL
+========================================== */
 
 .sidebar {
     position: fixed;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    width: min(320px, 90vw);
+    inset: 0 auto 0 0;
+    width: min(320px,90vw);
     background: white;
-    z-index: 500;
     padding: 24px;
+    z-index: 500;
     overflow-y: auto;
     transform: translateX(-105%);
     transition: .3s;
@@ -409,11 +351,19 @@ header {
     visibility: visible;
 }
 
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 400;
+    background: #07152F90;
+    backdrop-filter: blur(4px);
+}
+
 .sidebar-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 30px;
+    margin-bottom: 28px;
 }
 
 .close-button {
@@ -428,11 +378,11 @@ header {
 }
 
 .menu-label {
-    font-size: 11px;
-    text-transform: uppercase;
-    font-weight: 800;
-    letter-spacing: 1.5px;
     color: var(--muted);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
     margin: 24px 0 10px;
 }
 
@@ -442,35 +392,24 @@ header {
     gap: 12px;
     padding: 12px;
     margin-bottom: 3px;
-    border-radius: 10px;
+    border-radius: 9px;
     font-size: 14px;
     font-weight: 600;
 }
 
 .menu-link:hover {
-    color: var(--primary);
     background: var(--light);
+    color: var(--primary);
 }
 
-/* =========================================
-   06 — INTRODUCTION
-========================================= */
+/* ==========================================
+   05. INTRODUCTION
+========================================== */
 
 .hero {
-    position: relative;
-    overflow: hidden;
-    padding: 80px 0 50px;
+    padding: 85px 0 50px;
     background:
-        radial-gradient(
-            ellipse at 95% 15%,
-            #5DE0E633,
-            transparent 55%
-        ),
-        radial-gradient(
-            ellipse at 10% 95%,
-            #004BAD0B,
-            transparent 50%
-        ),
+        radial-gradient(ellipse at 90% 15%,#5DE0E633,transparent 55%),
         var(--background);
 }
 
@@ -478,104 +417,70 @@ header {
     display: grid;
     grid-template-columns: 1.1fr .9fr;
     align-items: center;
-    gap: 60px;
+    gap: 55px;
 }
 
 .hero-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
+    display: inline-block;
+    border: 1px solid var(--border);
+    background: white;
+    color: var(--primary);
     padding: 8px 14px;
     border-radius: 30px;
-    background: white;
-    border: 1px solid var(--border);
-    color: var(--primary);
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 1px;
-    text-transform: uppercase;
-    margin-bottom: 24px;
-}
-
-.status-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--secondary);
+    margin-bottom: 23px;
 }
 
 .hero h1 {
-    font-size: clamp(40px, 5.3vw, 73px);
+    font-size: clamp(38px,5vw,70px);
     line-height: 1.08;
-    letter-spacing: -3px;
-    font-weight: 850;
-    margin-bottom: 25px;
+    letter-spacing: -2.7px;
+    margin-bottom: 23px;
 }
 
 .gradient-text {
-    background: linear-gradient(
-        90deg, #004BAD, #1679AC
-    );
-    -webkit-background-clip: text;
+    color: var(--primary);
+    background: linear-gradient(90deg,#004BAD,#2585B9);
     background-clip: text;
-    color: transparent;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
 .hero-description {
     font-size: 17px;
     color: var(--muted);
-    max-width: 620px;
-    margin-bottom: 30px;
+    margin-bottom: 28px;
 }
 
 .hero-actions {
     display: flex;
-    gap: 12px;
     flex-wrap: wrap;
+    gap: 12px;
 }
 
 .hero-note {
-    margin-top: 22px;
     font-size: 12px;
     color: var(--muted);
+    margin-top: 20px;
 }
-
-/* =========================================
-   07 — VISUEL HERO
-========================================= */
 
 .hero-visual {
     position: relative;
-    padding: 35px;
-    border-radius: 30px;
-    color: white;
-    background: linear-gradient(
-        145deg, #08264D, #004BAD
-    );
-    box-shadow: 0 25px 60px #004BAD30;
     overflow: hidden;
-}
-
-.hero-visual::before {
-    content: "";
-    position: absolute;
-    width: 280px;
-    height: 280px;
-    border: 1px solid #ffffff20;
-    border-radius: 50%;
-    top: -130px;
-    right: -60px;
-    box-shadow:
-        0 0 0 35px #ffffff08,
-        0 0 0 70px #ffffff05;
+    background: linear-gradient(145deg,#07152F,#004BAD);
+    border-radius: 28px;
+    padding: 30px;
+    color: white;
+    box-shadow: 0 25px 60px #004BAD30;
 }
 
 .visual-header {
-    position: relative;
     display: flex;
     align-items: center;
-    gap: 13px;
-    margin-bottom: 30px;
+    gap: 15px;
+    margin-bottom: 27px;
 }
 
 .visual-header img {
@@ -589,51 +494,51 @@ header {
 }
 
 .visual-header p {
-    font-size: 12px;
-    color: #D5E9FF;
+    color: #C6DFFF;
+    font-size: 13px;
 }
 
 .visual-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 13px;
+    gap: 12px;
 }
 
 .visual-card {
-    background: #ffffff12;
-    border: 1px solid #ffffff20;
+    border: 1px solid #FFFFFF20;
     border-radius: 15px;
-    padding: 18px;
+    background: #FFFFFF10;
+    padding: 17px;
 }
 
-.visual-card .icon {
-    font-size: 28px;
-    color: var(--turquoise);
-    margin-bottom: 8px;
+.visual-card span {
+    color: var(--cyan);
+    font-size: 27px;
 }
 
 .visual-card h3 {
     font-size: 15px;
+    margin: 7px 0;
 }
 
 .visual-card p {
+    color: #C6DFFF;
     font-size: 11px;
-    color: #D5E9FF;
 }
 
 .lab-visual {
-    grid-column: 1 / -1;
+    grid-column: 1/-1;
     display: flex;
     align-items: center;
     gap: 20px;
     padding: 20px;
-    border-radius: 16px;
-    background: #E6F9FF;
+    background: #E2F9FF;
+    border-radius: 15px;
     color: var(--navy);
 }
 
 .lab-visual svg {
-    width: 100px;
+    width: 90px;
     flex-shrink: 0;
 }
 
@@ -643,35 +548,31 @@ header {
 
 .lab-visual p {
     font-size: 12px;
-    color: #4F6984;
+    color: #526E89;
 }
-
-/* =========================================
-   08 — AVANTAGES
-========================================= */
 
 .feature-strip {
     display: grid;
     grid-template-columns: repeat(3,1fr);
     border: 1px solid var(--border);
-    border-radius: 18px;
-    margin-top: 55px;
     background: white;
+    border-radius: 17px;
+    margin-top: 45px;
 }
 
 .feature {
+    padding: 22px;
     display: flex;
+    gap: 13px;
     align-items: center;
-    gap: 15px;
-    padding: 23px;
 }
 
 .feature + .feature {
     border-left: 1px solid var(--border);
 }
 
-.feature-icon {
-    font-size: 27px;
+.feature span {
+    font-size: 26px;
     color: var(--primary);
 }
 
@@ -686,9 +587,9 @@ header {
     color: var(--muted);
 }
 
-/* =========================================
-   09 — VIDÉO DE PRÉSENTATION
-========================================= */
+/* ==========================================
+   06. VIDÉO DE PRÉSENTATION
+========================================== */
 
 .presentation-section {
     background: white;
@@ -697,18 +598,17 @@ header {
 
 .video-grid {
     display: grid;
-    grid-template-columns: 1.35fr .65fr;
+    grid-template-columns: 1.3fr .7fr;
     align-items: center;
-    gap: 45px;
+    gap: 40px;
 }
 
 .video-frame {
     position: relative;
-    aspect-ratio: 16/9;
-    background: var(--navy);
-    border-radius: 23px;
     overflow: hidden;
-    box-shadow: var(--shadow);
+    aspect-ratio: 16/9;
+    border-radius: 23px;
+    background: var(--navy);
 }
 
 .video-placeholder {
@@ -716,47 +616,42 @@ header {
     inset: 0;
     display: flex;
     flex-direction: column;
-    align-items: center;
     justify-content: center;
+    align-items: center;
+    padding: 15px;
     text-align: center;
-    padding: 22px;
     color: white;
     background:
-        radial-gradient(
-            circle at 0% 100%,
-            #2F95CA,
-            transparent 65%
-        ),
+        radial-gradient(circle at 10% 100%,#2F95CA,transparent 60%),
         var(--navy);
 }
 
 .video-placeholder img {
     width: 65px;
-    height: 65px;
-    border-radius: 15px;
-    margin-bottom: 15px;
+    border-radius: 14px;
+    margin-bottom: 12px;
 }
 
 .play-icon {
     display: grid;
     place-items: center;
-    width: 60px;
-    height: 60px;
-    border: 1px solid #ffffff60;
+    width: 58px;
+    height: 58px;
+    border: 1px solid #FFFFFF50;
+    background: #FFFFFF15;
+    color: var(--cyan);
     border-radius: 50%;
-    background: #ffffff18;
-    font-size: 25px;
-    color: var(--turquoise);
-    margin: 15px 0;
+    font-size: 24px;
+    margin: 13px 0;
 }
 
 .video-placeholder h3 {
-    font-size: clamp(17px, 3vw, 28px);
+    font-size: clamp(17px,3vw,25px);
 }
 
 .video-placeholder p {
-    color: #C8E9FF;
     font-size: 12px;
+    color: #C6DFFF;
 }
 
 .video-frame video {
@@ -768,26 +663,25 @@ header {
 
 .video-step {
     display: flex;
+    gap: 14px;
     align-items: flex-start;
-    gap: 15px;
-    margin-bottom: 24px;
+    margin: 20px 0;
 }
 
 .step-number {
-    width: 40px;
-    height: 40px;
     display: grid;
     place-items: center;
+    width: 40px;
+    height: 40px;
     background: var(--light);
     color: var(--primary);
-    border-radius: 10px;
     font-weight: 800;
+    border-radius: 10px;
     flex-shrink: 0;
 }
 
 .video-step h3 {
     font-size: 16px;
-    margin-bottom: 4px;
 }
 
 .video-step p {
@@ -795,9 +689,9 @@ header {
     color: var(--muted);
 }
 
-/* =========================================
-   10 — NIVEAUX SCOLAIRES
-========================================= */
+/* ==========================================
+   07. NIVEAUX SCOLAIRES
+========================================== */
 
 .levels-grid {
     display: grid;
@@ -806,38 +700,37 @@ header {
 }
 
 .level-card {
-    border: 1px solid var(--border);
-    background: white;
     padding: 28px;
     border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: white;
     transition: .25s;
     display: flex;
     flex-direction: column;
 }
 
-.level-card:hover,
-.tool-card:hover {
+.level-card:hover {
     transform: translateY(-5px);
     border-color: var(--secondary);
     box-shadow: var(--shadow);
 }
 
 .card-icon {
-    width: 55px;
-    height: 55px;
+    width: 52px;
+    height: 52px;
     display: grid;
     place-items: center;
-    border-radius: 15px;
     background: var(--light);
     color: var(--primary);
-    font-size: 25px;
-    margin-bottom: 20px;
+    font-size: 24px;
+    border-radius: 13px;
+    margin-bottom: 17px;
     flex-shrink: 0;
 }
 
 .level-card h3 {
-    font-size: 23px;
-    margin-bottom: 12px;
+    font-size: 22px;
+    margin-bottom: 10px;
 }
 
 .level-card p {
@@ -850,16 +743,22 @@ header {
     display: flex;
     flex-wrap: wrap;
     gap: 7px;
-    margin-bottom: 25px;
+    margin-bottom: 20px;
 }
 
-.level-tags span {
-    padding: 6px 12px;
-    border-radius: 7px;
+.level-tags button {
+    border: 1px solid var(--border);
     background: var(--light);
     color: var(--primary);
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 750;
+    border-radius: 7px;
+    padding: 6px 12px;
+}
+
+.level-tags button:hover {
+    color: white;
+    background: var(--primary);
 }
 
 .card-link {
@@ -867,105 +766,461 @@ header {
     background: transparent;
     color: var(--primary);
     font-weight: 750;
-    font-size: 13px;
+    font-size: 14px;
     text-align: left;
-}
-
-.card-link:hover {
-    text-decoration: underline;
 }
 
 .level-card .card-link {
     margin-top: auto;
 }
 
-/* =========================================
-   11 — RESSOURCES ET OUTILS
-========================================= */
+/* ==========================================
+   08. BIBLIOTHÈQUE PROFESSIONNELLE
+========================================== */
+
+.library-section {
+    background: var(--dark);
+    color: white;
+    background-image:
+        linear-gradient(#FFFFFF04 1px,transparent 1px),
+        linear-gradient(90deg,#FFFFFF04 1px,transparent 1px);
+    background-size: 45px 45px;
+}
+
+.library-section .section-label {
+    color: var(--cyan);
+}
+
+.library-section .section-description {
+    color: #A6BAD7;
+}
+
+.library-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.library-badge {
+    color: var(--cyan);
+    background: #5DE0E612;
+    border: 1px solid #5DE0E640;
+    border-radius: 30px;
+    padding: 7px 14px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.demo-banner {
+    padding: 17px 20px;
+    border-radius: 13px;
+    background: #07333F;
+    border: 1px solid #137080;
+    color: #A1F3FF;
+    font-size: 13px;
+    margin-bottom: 24px;
+}
+
+.filter-panel {
+    background: #0D1832;
+    border: 1px solid #263653;
+    border-radius: 18px;
+    padding: 23px;
+}
+
+.filter-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.filter-header h3 {
+    font-size: 17px;
+}
+
+.reset-button {
+    border: none;
+    background: #FFFFFF0C;
+    color: #9DDCF3;
+    padding: 8px 13px;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+.reset-button:hover {
+    background: #FFFFFF1A;
+}
+
+.filter-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 16px;
+}
+
+.filter-field {
+    min-width: 0;
+}
+
+.filter-field label {
+    display: block;
+    font-weight: 650;
+    font-size: 12px;
+    color: #A9BEDC;
+    margin-bottom: 7px;
+}
+
+.filter-field input,
+.filter-field select {
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    border: 1px solid #30415D;
+    border-radius: 10px;
+    background: #060D21;
+    padding: 11px 13px;
+    color: white;
+    font-size: 14px;
+    color-scheme: dark;
+}
+
+.filter-field input::placeholder {
+    color: #8CA2BF;
+}
+
+.filter-field input:focus,
+.filter-field select:focus {
+    border-color: var(--cyan);
+    outline: none;
+}
+
+.filter-field select option {
+    background: #060D21;
+    color: white;
+}
+
+.filter-search-box {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    border: 1px solid #30415D;
+    border-radius: 10px;
+    background: #060D21;
+    padding: 0 13px;
+}
+
+.filter-search-box:focus-within {
+    border-color: var(--cyan);
+}
+
+.filter-search-box input {
+    border: none;
+    background: none;
+    padding-left: 0;
+}
+
+.filter-search-box span {
+    color: #9CB6D6;
+    font-size: 19px;
+}
+
+.quick-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.quick-filter {
+    padding: 7px 12px;
+    background: #142440;
+    color: #C3D5F0;
+    border: 1px solid #30415D;
+    border-radius: 30px;
+    font-size: 12px;
+}
+
+.quick-filter:hover,
+.quick-filter.active {
+    color: var(--navy);
+    background: var(--cyan);
+    border-color: var(--cyan);
+}
+
+.results-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 26px 0 19px;
+}
+
+.result-count {
+    color: #B8D6F1;
+    font-size: 14px;
+}
+
+.result-count strong {
+    color: white;
+    font-size: 18px;
+}
+
+.sort-select {
+    background: #0D1832;
+    border: 1px solid #30415D;
+    color: #C3D5F0;
+    color-scheme: dark;
+    border-radius: 9px;
+    padding: 9px 12px;
+    font-size: 12px;
+}
+
+.active-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.filter-chip {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    background: #163049;
+    border: 1px solid #31556B;
+    color: #AEF4FF;
+    border-radius: 30px;
+    padding: 7px 11px;
+    font-size: 11px;
+}
+
+.filter-chip button {
+    border: none;
+    color: white;
+    background: none;
+    font-size: 17px;
+    line-height: 1;
+}
+
+/* ==========================================
+   09. CARTES DES RESSOURCES
+========================================== */
+
+.resources-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 19px;
+}
+
+.resource-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: #0D1832;
+    border: 1px solid #263653;
+    border-radius: 18px;
+    padding: 20px;
+    transition: .25s;
+}
+
+.resource-card:hover {
+    transform: translateY(-4px);
+    border-color: #369BB9;
+    box-shadow: 0 12px 35px #0003;
+}
+
+.resource-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.resource-icon {
+    width: 49px;
+    height: 49px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #173653;
+    color: var(--cyan);
+    font-size: 21px;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.resource-icon.excel {
+    background: #123D35;
+    color: #77E6B4;
+}
+
+.resource-icon.pdf {
+    background: #472638;
+    color: #FF9AAB;
+}
+
+.resource-icon.ppt {
+    background: #492F20;
+    color: #FFC184;
+}
+
+.resource-icon.word {
+    background: #1B3260;
+    color: #91B9FF;
+}
+
+.resource-premium {
+    font-size: 10px;
+    color: #92E9F3;
+    border: 1px solid #5DE0E630;
+    border-radius: 20px;
+    background: #5DE0E610;
+    padding: 5px 9px;
+    font-weight: 750;
+}
+
+.resource-category {
+    color: #80CDE9;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .8px;
+    font-weight: 750;
+}
+
+.resource-card h3 {
+    font-size: 17px;
+    line-height: 1.4;
+    margin: 10px 0;
+}
+
+.resource-card p {
+    font-size: 13px;
+    color: #A6B8D3;
+    margin-bottom: 17px;
+}
+
+.resource-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 17px;
+}
+
+.resource-meta span {
+    font-size: 10px;
+    background: #182642;
+    color: #BDD0ED;
+    border-radius: 6px;
+    padding: 5px 8px;
+}
+
+.resource-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-top: 1px solid #263653;
+    padding-top: 15px;
+    margin-top: auto;
+}
+
+.resource-format {
+    color: #91A6C3;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.resource-button {
+    color: var(--cyan);
+    background: transparent;
+    border: none;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.resource-button:hover {
+    text-decoration: underline;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 55px 20px;
+    border: 1px dashed #30415D;
+    border-radius: 16px;
+    color: #A9BEDC;
+}
+
+.empty-state h3 {
+    color: white;
+    margin-bottom: 8px;
+}
+
+.empty-state button {
+    margin-top: 20px;
+}
+
+/* ==========================================
+   10. SERVICES PREMIUM
+========================================== */
 
 .tools-section {
     background: #EAF3FF;
-    border-block: 1px solid var(--border);
 }
 
 .tools-grid {
     display: grid;
-    grid-template-columns: repeat(2,minmax(0,1fr));
-    gap: 18px;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 20px;
 }
 
 .tool-card {
-    display: flex;
-    gap: 16px;
-    align-items: flex-start;
-    border: 1px solid var(--border);
-    border-radius: 18px;
     padding: 25px;
     background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
     transition: .25s;
 }
 
-.tool-card .card-icon {
-    margin-bottom: 0;
+.tool-card:hover {
+    border-color: var(--secondary);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
 }
 
-.tool-content {
-    flex: 1;
-    min-width: 0;
-}
-
-.tool-content h3 {
+.tool-card h3 {
     font-size: 21px;
-    margin: 8px 0 10px;
+    margin: 12px 0;
 }
 
-.tool-content p {
-    font-size: 13px;
+.tool-card p {
     color: var(--muted);
-    margin-bottom: 15px;
+    font-size: 13px;
+    margin-bottom: 17px;
 }
 
-.badge {
-    display: inline-block;
-    padding: 5px 12px;
-    background: var(--light);
-    color: var(--primary);
-    border-radius: 20px;
-    font-size: 10px;
-    font-weight: 800;
-}
-
-.premium-badge {
-    background: #DAF8FC;
-    color: #005575;
-}
-
-/* =========================================
-   12 — KENZGESTION / EXCEL
-========================================= */
+/* ==========================================
+   11. KENZGESTION
+========================================== */
 
 .gestion-demo {
-    margin-top: 32px;
-    background: white;
-    padding: 28px;
-    border-radius: 22px;
+    margin-top: 30px;
+    padding: 27px;
     border: 1px solid var(--border);
+    border-radius: 21px;
+    background: white;
 }
 
-.gestion-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    flex-wrap: wrap;
-    margin-bottom: 25px;
+.gestion-demo h3 {
+    font-size: 24px;
+    margin-bottom: 7px;
 }
 
-.gestion-header h3 {
-    font-size: 25px;
-}
-
-.gestion-header p {
+.gestion-demo p {
     color: var(--muted);
     font-size: 13px;
 }
@@ -974,98 +1229,85 @@ header {
     display: grid;
     grid-template-columns: repeat(3,1fr);
     gap: 12px;
-    margin-bottom: 22px;
+    margin: 23px 0;
 }
 
 .stat-card {
-    border: 1px solid var(--border);
-    background: var(--background);
     padding: 17px;
-    border-radius: 13px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--background);
 }
 
 .stat-card small {
     display: block;
-    font-size: 11px;
     color: var(--muted);
+    font-size: 11px;
 }
 
 .stat-card strong {
+    font-size: 27px;
     color: var(--primary);
-    font-size: 28px;
 }
 
 .table-wrapper {
     overflow-x: auto;
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 11px;
 }
 
 table {
+    border-collapse: collapse;
     width: 100%;
     min-width: 650px;
-    border-collapse: collapse;
     font-size: 13px;
 }
 
-th, td {
-    padding: 13px 14px;
-    text-align: left;
+th,td {
+    padding: 13px;
     border-bottom: 1px solid var(--border);
+    text-align: left;
 }
 
 th {
-    color: white;
     background: var(--primary);
-    font-size: 12px;
+    color: white;
 }
 
 tbody tr:nth-child(even) {
-    background: #F3F8FF;
-}
-
-tbody tr:last-child td {
-    border-bottom: none;
+    background: #F2F7FF;
 }
 
 .good {
-    color: #17825B;
+    color: #15805B;
     font-weight: 750;
 }
 
 .warning {
-    color: #A76A17;
+    color: #AD721D;
     font-weight: 750;
 }
 
 .danger {
-    color: #C04747;
+    color: #C24848;
     font-weight: 750;
 }
 
-.demo-note {
-    font-size: 11px;
-    color: var(--muted);
-    margin-top: 15px;
-}
-
-/* =========================================
-   13 — TARIFS PREMIUM
-========================================= */
+/* ==========================================
+   12. ABONNEMENTS
+========================================== */
 
 .pricing-section {
+    background: linear-gradient(135deg,#07152F,#004BAD);
     color: white;
-    background: linear-gradient(
-        135deg, #08264D, #004BAD
-    );
 }
 
 .pricing-section .section-label {
-    color: var(--turquoise);
+    color: var(--cyan);
 }
 
 .pricing-section .section-description {
-    color: #D1E4FF;
+    color: #C5DDFB;
 }
 
 .pricing-grid {
@@ -1075,32 +1317,27 @@ tbody tr:last-child td {
 }
 
 .price-card {
+    border: 1px solid #FFFFFF25;
+    background: #FFFFFF10;
+    border-radius: 19px;
+    padding: 25px 20px;
     display: flex;
     flex-direction: column;
-    padding: 26px 22px;
-    background: #ffffff10;
-    border: 1px solid #ffffff25;
-    border-radius: 20px;
-    transition: .25s;
-}
-
-.price-card:hover {
-    transform: translateY(-5px);
 }
 
 .price-card.featured {
     background: white;
     color: var(--navy);
-    border: 3px solid var(--turquoise);
-}
-
-.price-card .badge {
-    align-self: flex-start;
+    border: 3px solid var(--cyan);
 }
 
 .price-card h3 {
     font-size: 20px;
-    margin: 18px 0 8px;
+    margin: 15px 0 8px;
+}
+
+.price-card .badge {
+    align-self: flex-start;
 }
 
 .price {
@@ -1114,24 +1351,24 @@ tbody tr:last-child td {
     letter-spacing: 0;
 }
 
-.price-description {
-    color: #D1E4FF;
-    font-size: 13px;
-    margin: 8px 0 20px;
+.price-card p {
+    font-size: 12px;
+    color: #C5DDFB;
+    margin-bottom: 20px;
 }
 
-.featured .price-description {
+.price-card.featured p {
     color: var(--muted);
 }
 
 .price-card ul {
     list-style: none;
     font-size: 12px;
-    margin-bottom: 23px;
+    margin-bottom: 25px;
 }
 
 .price-card li {
-    margin-bottom: 9px;
+    margin: 9px 0;
 }
 
 .price-card .btn {
@@ -1139,36 +1376,36 @@ tbody tr:last-child td {
 }
 
 .launch-offer {
-    margin-top: 27px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 25px;
     border: 1px solid #5DE0E655;
-    background: #ffffff09;
     border-radius: 18px;
-    padding: 27px;
+    background: #FFFFFF09;
+    padding: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-top: 25px;
 }
 
 .launch-offer h3 {
-    color: var(--turquoise);
-    font-size: 24px;
+    color: var(--cyan);
+    font-size: 25px;
 }
 
 .launch-offer p {
+    color: #C5DDFB;
     font-size: 13px;
-    color: #D1E4FF;
 }
 
 .pricing-note {
     margin-top: 20px;
-    color: #D1E4FF;
     font-size: 12px;
+    color: #C5DDFB;
 }
 
-/* =========================================
-   14 — FAQ
-========================================= */
+/* ==========================================
+   13. FAQ
+========================================== */
 
 .faq-grid {
     display: grid;
@@ -1179,60 +1416,60 @@ tbody tr:last-child td {
 details {
     background: white;
     border: 1px solid var(--border);
-    border-radius: 13px;
+    border-radius: 12px;
     margin-bottom: 12px;
 }
 
 summary {
-    cursor: pointer;
-    padding: 18px;
+    padding: 17px;
     font-size: 14px;
     font-weight: 700;
+    cursor: pointer;
 }
 
 details p {
-    padding: 0 18px 18px;
+    padding: 0 17px 17px;
+    font-size: 13px;
     color: var(--muted);
-    font-size: 14px;
 }
 
-/* =========================================
-   15 — FOOTER
-========================================= */
+/* ==========================================
+   14. FOOTER
+========================================== */
 
 footer {
+    padding: 45px 0 20px;
     background: #E5F0FF;
     border-top: 1px solid var(--border);
-    padding: 50px 0 23px;
 }
 
 .footer-grid {
     display: grid;
     grid-template-columns: 1.5fr 1fr 1fr;
-    gap: 40px;
+    gap: 35px;
 }
 
 .footer-description {
-    max-width: 350px;
     color: var(--muted);
     font-size: 13px;
-    margin-top: 20px;
+    margin-top: 18px;
+    max-width: 350px;
 }
 
 .footer-column h3 {
     font-size: 15px;
-    margin-bottom: 17px;
+    margin-bottom: 15px;
 }
 
 .footer-column a,
 .footer-column button {
     display: block;
-    font-size: 13px;
-    color: var(--muted);
-    background: transparent;
+    background: none;
     border: none;
-    margin-bottom: 11px;
     text-align: left;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 10px;
 }
 
 .footer-column a:hover,
@@ -1245,82 +1482,80 @@ footer {
     justify-content: space-between;
     gap: 15px;
     flex-wrap: wrap;
-    border-top: 1px solid #CADCF3;
-    padding-top: 20px;
-    margin-top: 35px;
     color: var(--muted);
     font-size: 11px;
+    border-top: 1px solid #CDDEF3;
+    padding-top: 20px;
+    margin-top: 30px;
 }
 
-/* =========================================
-   16 — CONNEXION ET INSCRIPTION
-========================================= */
+/* ==========================================
+   15. LOGIN ET FENÊTRES MODALES
+========================================== */
 
 dialog {
-    width: min(460px,92vw);
+    width: min(470px,92vw);
     max-height: 90vh;
     overflow-y: auto;
-    padding: 28px;
-    margin: auto;
     background: white;
     color: var(--text);
     border: 1px solid var(--border);
-    border-radius: 23px;
+    border-radius: 22px;
+    padding: 27px;
+    margin: auto;
     box-shadow: 0 25px 70px #0003;
 }
 
 dialog::backdrop {
-    background: #08264D90;
-    backdrop-filter: blur(5px);
+    background: #07152F90;
+    backdrop-filter: blur(4px);
 }
 
 .modal-header {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 15px;
+    gap: 12px;
     margin-bottom: 22px;
 }
 
 .modal-header img {
     width: 60px;
-    height: 60px;
-    border-radius: 14px;
-    margin-bottom: 10px;
+    border-radius: 13px;
 }
 
 .modal-header h2 {
-    font-size: 27px;
+    font-size: 25px;
+    margin-top: 9px;
 }
 
 .auth-tabs {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    padding: 5px;
     gap: 5px;
     background: var(--light);
+    padding: 5px;
     border-radius: 11px;
     margin-bottom: 22px;
 }
 
 .auth-tabs button {
     border: none;
-    padding: 10px;
-    border-radius: 8px;
     background: transparent;
     color: var(--muted);
-    font-weight: 700;
+    padding: 11px;
     font-size: 13px;
+    font-weight: 700;
+    border-radius: 8px;
 }
 
 .auth-tabs button.active {
     background: white;
     color: var(--primary);
-    box-shadow: 0 3px 10px #004BAD10;
 }
 
 .form-group {
-    margin-bottom: 16px;
+    margin-bottom: 15px;
 }
 
 .form-group label {
@@ -1334,79 +1569,61 @@ dialog::backdrop {
     width: 100%;
     padding: 13px;
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: 9px;
     background: var(--background);
-    font-size: 14px;
 }
 
 .google-button {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 12px;
+    gap: 10px;
     width: 100%;
     border: 1px solid var(--border);
     background: white;
-    color: var(--text);
     padding: 13px;
-    border-radius: 10px;
-    font-weight: 700;
+    border-radius: 9px;
     font-size: 13px;
+    font-weight: 700;
 }
 
-.google-button:disabled {
-    opacity: .55;
-    cursor: not-allowed;
-}
-
-.google-icon {
-    font-size: 23px;
-    font-weight: 850;
+.google-button span {
     color: #4285F4;
+    font-size: 23px;
+    font-weight: 800;
 }
 
 .separator {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 12px;
     color: var(--muted);
-    margin: 17px 0;
-}
-
-.separator::before,
-.separator::after {
-    content: "";
-    height: 1px;
-    flex: 1;
-    background: var(--border);
+    text-align: center;
+    font-size: 12px;
+    padding: 15px 0;
 }
 
 .notice {
-    border-radius: 10px;
+    color: #355B85;
     background: var(--light);
-    color: #335A87;
     padding: 14px;
-    margin: 18px 0;
+    border-radius: 10px;
     font-size: 12px;
+    margin: 18px 0;
 }
 
-/* =========================================
-   17 — RESPONSIVE
-========================================= */
+/* ==========================================
+   16. RESPONSIVE
+========================================== */
 
 @media(max-width:1000px) {
 
     .header-main {
         flex-wrap: wrap;
-        padding: 12px 0;
         gap: 12px;
+        padding: 12px 0;
     }
 
-    .search-container {
-        order: 4;
-        flex: 0 0 100%;
-        max-width: none;
+    .header-search {
+        flex-basis: 100%;
+        order: 5;
     }
 
     .auth-buttons {
@@ -1417,15 +1634,21 @@ dialog::backdrop {
         gap: 30px;
     }
 
+    .resources-grid,
+    .tools-grid,
     .pricing-grid {
-        grid-template-columns: repeat(2,1fr);
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .filter-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
     }
 }
 
 @media(max-width:760px) {
 
     html {
-        scroll-padding-top: 180px;
+        scroll-padding-top: 185px;
     }
 
     .section {
@@ -1438,19 +1661,15 @@ dialog::backdrop {
 
     .hero-grid,
     .video-grid,
+    .levels-grid,
     .faq-grid,
     .footer-grid {
         grid-template-columns: 1fr;
-        gap: 30px;
+        gap: 25px;
     }
 
     .hero h1 {
         letter-spacing: -1.5px;
-    }
-
-    .levels-grid,
-    .tools-grid {
-        grid-template-columns: 1fr;
     }
 
     .feature-strip {
@@ -1470,30 +1689,18 @@ dialog::backdrop {
     .launch-offer .btn {
         width: 100%;
     }
-
-    .hero-visual {
-        padding: 23px;
-    }
-
-    .gestion-demo {
-        padding: 17px;
-    }
 }
 
-@media(max-width:480px) {
+@media(max-width:500px) {
 
-    .header-main {
-        gap: 7px;
+    .brand img {
+        width: 37px;
+        height: 37px;
+        border-radius: 8px;
     }
 
     .brand {
         gap: 6px;
-    }
-
-    .brand img {
-        width: 36px;
-        height: 36px;
-        border-radius: 8px;
     }
 
     .brand-name {
@@ -1505,9 +1712,13 @@ dialog::backdrop {
     }
 
     .menu-button {
-        width: 32px;
-        height: 36px;
-        font-size: 20px;
+        width: 34px;
+        height: 37px;
+        font-size: 19px;
+    }
+
+    .header-main {
+        gap: 7px;
     }
 
     .auth-buttons {
@@ -1515,28 +1726,49 @@ dialog::backdrop {
     }
 
     .auth-buttons .btn {
-        font-size: 10px;
-        padding: 9px 7px;
-    }
-
-    .search-box kbd {
-        display: none;
+        font-size: 11px;
+        padding: 9px 8px;
     }
 
     .hero-actions {
         flex-direction: column;
     }
 
-    .pricing-grid {
-        grid-template-columns: 1fr;
+    .hero-visual {
+        padding: 18px;
     }
 
     .visual-card {
         padding: 13px;
     }
 
-    .lab-visual svg {
-        width: 70px;
+    .resources-grid,
+    .tools-grid,
+    .pricing-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-grid {
+        gap: 12px;
+    }
+
+    .filter-panel {
+        padding: 15px;
+    }
+
+    .filter-field input,
+    .filter-field select {
+        font-size: 16px;
+        padding: 10px 8px;
+    }
+
+    .filter-field.search-field,
+    .filter-field.type-field {
+        grid-column: 1/-1;
+    }
+
+    .gestion-demo {
+        padding: 15px;
     }
 
     .stat-card {
@@ -1544,64 +1776,58 @@ dialog::backdrop {
     }
 
     .stat-card strong {
-        font-size: 22px;
-    }
-
-    .tool-card {
-        padding: 18px;
-        gap: 12px;
-    }
-
-    .tool-card .card-icon {
-        width: 42px;
-        height: 42px;
-        font-size: 20px;
+        font-size: 21px;
     }
 
     .video-placeholder img {
         width: 40px;
-        height: 40px;
-        margin-bottom: 5px;
+        margin-bottom: 4px;
     }
 
     .play-icon {
-        width: 40px;
-        height: 40px;
-        font-size: 18px;
-        margin: 7px 0;
+        width: 38px;
+        height: 38px;
+        font-size: 16px;
+        margin: 6px 0;
     }
 }
 
 @media(max-width:350px) {
+
     .brand-name {
         display: none;
+    }
+
+    .filter-grid {
+        grid-template-columns: 1fr;
     }
 }
 
 @media(prefers-reduced-motion:reduce) {
+
     html {
         scroll-behavior: auto;
     }
 
-    *, *::before, *::after {
+    * {
         transition-duration: .01ms !important;
-        animation-duration: .01ms !important;
     }
 }
 
 </style>
+
 </head>
 
 <body>
 
-<!-- BARRE D'ANNONCE -->
+<!-- ==========================================
+     HEADER
+========================================== -->
 
 <div class="announcement">
-    Bienvenue sur PhysiKenz —
-    <strong>Votre futur espace pédagogique numérique</strong>
+    PhysiKenz —
+    <strong>Enseigner • Expérimenter • Évaluer • Innover</strong>
 </div>
-
-<!-- HEADER -->
 
 <header>
 
@@ -1634,58 +1860,32 @@ dialog::backdrop {
 
         </a>
 
-        <div class="search-container" id="searchContainer">
+        <form class="header-search" id="globalSearchForm">
 
-            <div class="search-box">
+            <button type="submit" aria-label="Rechercher">
+                ⚲
+            </button>
 
-                <svg viewBox="0 0 24 24"
-                     fill="none"
-                     stroke="currentColor"
-                     stroke-width="2">
+            <input
+                type="search"
+                id="globalSearch"
+                placeholder="Rechercher un cours, un chapitre..."
+                aria-label="Rechercher dans les ressources">
 
-                    <circle cx="10" cy="10" r="6.5"/>
-                    <path d="M15 15L21 21"/>
-
-                </svg>
-
-                <input
-                    id="searchInput"
-                    type="search"
-                    placeholder="Rechercher un cours, une simulation..."
-                    aria-label="Rechercher sur PhysiKenz"
-                    aria-controls="searchResults"
-                    aria-expanded="false"
-                    autocomplete="off">
-
-                <kbd>Ctrl K</kbd>
-
-            </div>
-
-            <div
-                id="searchResults"
-                class="search-results"
-                aria-live="polite"
-                hidden>
-            </div>
-
-        </div>
+        </form>
 
         <div class="auth-buttons">
 
             <button
                 class="btn btn-outline"
                 onclick="openAuth('login')">
-
                 Connexion
-
             </button>
 
             <button
                 class="btn btn-primary"
                 onclick="openAuth('signup')">
-
                 S'inscrire
-
             </button>
 
         </div>
@@ -1695,19 +1895,42 @@ dialog::backdrop {
     <nav class="container navigation">
 
         <a href="#accueil">Accueil</a>
-        <a href="#classique">Collège classique</a>
-        <a href="#pionniers">Collèges pionniers</a>
-        <a href="#lycee">Lycée</a>
-        <a href="#lab">Laboratoire virtuel</a>
-        <a href="#gestion">Gestion Excel</a>
-        <a href="#documents">Documents</a>
+
+        <a href="#bibliotheque">Bibliothèque</a>
+
+        <a href="#espaces">Niveaux scolaires</a>
+
+        <a href="#bibliotheque"
+           onclick="browseCategory('Collège classique')">
+            Collège classique
+        </a>
+
+        <a href="#bibliotheque"
+           onclick="browseCategory('Collèges pionniers')">
+            Collèges pionniers
+        </a>
+
+        <a href="#bibliotheque"
+           onclick="browseCategory('Lycée qualifiant')">
+            Lycée
+        </a>
+
+        <a href="#bibliotheque"
+           onclick="browseType('Simulations interactives')">
+            KenzLab
+        </a>
+
+        <a href="#gestion">KenzGestion</a>
+
         <a href="#tarifs" class="premium-link">Premium ✦</a>
 
     </nav>
 
 </header>
 
-<!-- MENU LATÉRAL -->
+<!-- ==========================================
+     MENU LATÉRAL
+========================================== -->
 
 <div
     id="overlay"
@@ -1716,15 +1939,11 @@ dialog::backdrop {
     hidden>
 </div>
 
-<aside
-    id="sidebar"
-    class="sidebar"
-    aria-label="Menu latéral"
-    inert>
+<aside id="sidebar" class="sidebar" inert>
 
     <div class="sidebar-header">
 
-        <a class="brand" href="#accueil">
+        <a href="#accueil" class="brand">
 
             <img src="logo.png" alt="PhysiKenz">
 
@@ -1747,59 +1966,89 @@ dialog::backdrop {
 
     <a class="menu-link" href="#accueil">⌂ Accueil</a>
 
-    <a class="menu-link" href="#presentation">
-        ▷ Présentation
-    </a>
+    <a class="menu-link" href="#presentation">▷ Présentation</a>
+
+    <a class="menu-link" href="#bibliotheque">▤ Bibliothèque</a>
 
     <p class="menu-label">Enseignement</p>
 
-    <a class="menu-link" href="#classique">
+    <a class="menu-link"
+       href="#bibliotheque"
+       onclick="browseCategory('Collège classique')">
         ▤ Collège classique
     </a>
 
-    <a class="menu-link" href="#pionniers">
+    <a class="menu-link"
+       href="#bibliotheque"
+       onclick="browseCategory('Collèges pionniers')">
         ☆ Collèges pionniers
     </a>
 
-    <a class="menu-link" href="#lycee">
+    <a class="menu-link"
+       href="#bibliotheque"
+       onclick="browseCategory('Lycée qualifiant')">
         ◇ Lycée qualifiant
     </a>
 
-    <p class="menu-label">Ressources et outils</p>
+    <p class="menu-label">Ressources</p>
 
-    <a class="menu-link" href="#lab">⚗ KenzLab</a>
+    <a class="menu-link"
+       href="#bibliotheque"
+       onclick="browseType('Cours')">
+        ▤ Cours
+    </a>
 
-    <a class="menu-link" href="#cours">▤ KenzCours</a>
+    <a class="menu-link"
+       href="#bibliotheque"
+       onclick="browseType('Exercices et corrections')">
+        ✓ Exercices
+    </a>
 
-    <a class="menu-link" href="#examens">✓ KenzExam</a>
+    <a class="menu-link"
+       href="#bibliotheque"
+       onclick="browseType('Contrôles continus')">
+        ▧ Contrôles
+    </a>
 
-    <a class="menu-link" href="#gestion">▥ KenzGestion</a>
+    <a class="menu-link"
+       href="#bibliotheque"
+       onclick="browseType('Simulations interactives')">
+        ⚗ KenzLab
+    </a>
 
-    <a class="menu-link" href="#documents">▧ KenzDoc</a>
+    <a class="menu-link"
+       href="#bibliotheque"
+       onclick="browseType('Fichiers Excel')">
+        ▥ KenzGestion
+    </a>
 
-    <a class="menu-link" href="#kenztools">⚙ KenzTools</a>
+    <a class="menu-link"
+       href="#bibliotheque"
+       onclick="browseType('Fiches pédagogiques')">
+        ▧ Fiches pédagogiques
+    </a>
 
     <p class="menu-label">Abonnement</p>
 
     <a class="menu-link" href="#tarifs">✦ Premium</a>
 
-    <a class="menu-link" href="#faq">? FAQ</a>
+    <a class="menu-link" href="#faq">? Questions fréquentes</a>
 
     <br>
 
     <button
         class="btn btn-primary full-width"
-        onclick="closeMenu(); openAuth('login')">
-
+        onclick="closeMenu();openAuth('login')">
         Mon espace personnel
-
     </button>
 
 </aside>
 
 <main>
 
-<!-- INTRODUCTION -->
+<!-- ==========================================
+     INTRODUCTION
+========================================== -->
 
 <section class="hero" id="accueil">
 
@@ -1810,23 +2059,15 @@ dialog::backdrop {
             <div>
 
                 <span class="hero-badge">
-
-                    <span class="status-dot"></span>
-
                     PHYSIQUE-CHIMIE · MAROC
-
                 </span>
 
                 <h1>
-
                     Votre métier.
-
                     <br>
-
                     <span class="gradient-text">
                         Notre passion.
                     </span>
-
                 </h1>
 
                 <p class="hero-description">
@@ -1834,8 +2075,7 @@ dialog::backdrop {
                     PhysiKenz rassemble dans un seul espace
                     les ressources pédagogiques, les simulations
                     interactives et les outils professionnels
-                    destinés aux enseignants de physique-chimie
-                    au Maroc.
+                    destinés aux enseignants de physique-chimie.
 
                     Préparez vos cours, animez vos expériences
                     et simplifiez le suivi de vos élèves.
@@ -1844,31 +2084,23 @@ dialog::backdrop {
 
                 <div class="hero-actions">
 
-                    <a href="#espaces" class="btn btn-primary">
-
-                        Explorer la plateforme →
-
+                    <a href="#bibliotheque" class="btn btn-primary">
+                        Explorer la bibliothèque →
                     </a>
 
                     <a href="#presentation" class="btn btn-outline">
-
-                        ▷ Découvrir en vidéo
-
+                        ▷ Découvrir la plateforme
                     </a>
 
                 </div>
 
                 <p class="hero-note">
-
                     ✓ Collège classique &nbsp;
                     ✓ Collèges pionniers &nbsp;
                     ✓ Lycée
-
                 </p>
 
             </div>
-
-            <!-- APERÇU -->
 
             <div class="hero-visual">
 
@@ -1878,9 +2110,9 @@ dialog::backdrop {
 
                     <div>
 
-                        <h2>PhysiKenz</h2>
+                        <h2>Votre espace pédagogique</h2>
 
-                        <p>Votre univers pédagogique.</p>
+                        <p>Tout pour enseigner autrement.</p>
 
                     </div>
 
@@ -1890,17 +2122,17 @@ dialog::backdrop {
 
                     <div class="visual-card">
 
-                        <div class="icon">▤</div>
+                        <span>▤</span>
 
-                        <h3>Ressources</h3>
+                        <h3>Bibliothèque</h3>
 
-                        <p>Cours · Fiches · PowerPoint</p>
+                        <p>Cours · Exercices · PPT</p>
 
                     </div>
 
                     <div class="visual-card">
 
-                        <div class="icon">▥</div>
+                        <span>▥</span>
 
                         <h3>Gestion des classes</h3>
 
@@ -1918,8 +2150,7 @@ dialog::backdrop {
                                 L22 75 Q17 90 30 90
                                 H80 Q93 90 88 75
                                 L64 38 V8"
-
-                                fill="#FFFFFF"
+                                fill="white"
                                 stroke="#004BAD"
                                 stroke-width="2.5"
                                 stroke-linejoin="round"/>
@@ -1928,13 +2159,12 @@ dialog::backdrop {
                                 d="M34 60H76L87 78
                                 Q91 87 80 87H30
                                 Q19 87 23 78Z"
-
                                 fill="#5DE0E6"/>
 
-                            <circle cx="43" cy="70" r="4"
+                            <circle cx="42" cy="70" r="4"
                                     fill="#2F95CA"/>
 
-                            <circle cx="66" cy="76" r="5"
+                            <circle cx="67" cy="76" r="5"
                                     fill="#2F95CA"/>
 
                             <circle cx="55" cy="53" r="3"
@@ -1947,10 +2177,7 @@ dialog::backdrop {
                             <h3>KenzLab</h3>
 
                             <p>
-
-                                Manipuler, observer
-                                et comprendre.
-
+                                Manipuler, observer et comprendre.
                             </p>
 
                         </div>
@@ -1967,42 +2194,33 @@ dialog::backdrop {
 
             <div class="feature">
 
-                <span class="feature-icon">◇</span>
+                <span>◇</span>
 
                 <div>
-
                     <strong>Tous les niveaux</strong>
-
                     <small>Du collège au lycée</small>
-
                 </div>
 
             </div>
 
             <div class="feature">
 
-                <span class="feature-icon">⚗</span>
+                <span>⚗</span>
 
                 <div>
-
-                    <strong>Expériences interactives</strong>
-
-                    <small>Le professeur pilote la simulation</small>
-
+                    <strong>Laboratoire interactif</strong>
+                    <small>Le professeur pilote l'expérience</small>
                 </div>
 
             </div>
 
             <div class="feature">
 
-                <span class="feature-icon">◷</span>
+                <span>◷</span>
 
                 <div>
-
                     <strong>Gagnez du temps</strong>
-
                     <small>Préparer, enseigner et évaluer</small>
-
                 </div>
 
             </div>
@@ -2013,40 +2231,31 @@ dialog::backdrop {
 
 </section>
 
-<!-- VIDÉO DE PRÉSENTATION -->
+<!-- ==========================================
+     VIDÉO DE PRÉSENTATION
+========================================== -->
 
-<section
-    class="section presentation-section"
-    id="presentation">
+<section class="section presentation-section" id="presentation">
 
     <div class="container">
 
-        <span class="section-label">
-
-            Découvrez PhysiKenz
-
-        </span>
+        <span class="section-label">Découvrez PhysiKenz</span>
 
         <h2 class="section-title">
-
             Votre plateforme en quelques minutes.
-
         </h2>
 
         <p class="section-description">
-
-            Découvrez comment PhysiKenz est conçue
-            pour vous accompagner dans votre travail quotidien.
-
+            Découvrez comment PhysiKenz vous accompagne
+            dans votre travail pédagogique.
         </p>
 
         <div class="video-grid">
 
             <div class="video-frame">
 
-                <div
-                    id="videoPlaceholder"
-                    class="video-placeholder">
+                <div id="videoPlaceholder"
+                     class="video-placeholder">
 
                     <img src="logo.png" alt="PhysiKenz">
 
@@ -2063,7 +2272,7 @@ dialog::backdrop {
                     controls
                     playsinline
                     preload="metadata"
-                    aria-label="Vidéo de présentation"
+                    aria-label="Présentation de PhysiKenz"
                     hidden>
                 </video>
 
@@ -2076,14 +2285,8 @@ dialog::backdrop {
                     <div class="step-number">01</div>
 
                     <div>
-
                         <h3>Choisissez votre niveau</h3>
-
-                        <p>
-                            Collège classique, pionnier
-                            ou lycée qualifiant.
-                        </p>
-
+                        <p>Collège classique, pionnier ou lycée.</p>
                     </div>
 
                 </div>
@@ -2093,14 +2296,8 @@ dialog::backdrop {
                     <div class="step-number">02</div>
 
                     <div>
-
-                        <h3>Préparez votre cours</h3>
-
-                        <p>
-                            Cours, exercices, fiches
-                            et présentations.
-                        </p>
-
+                        <h3>Recherchez vos ressources</h3>
+                        <p>Filtrez par discipline, chapitre et type.</p>
                     </div>
 
                 </div>
@@ -2110,14 +2307,8 @@ dialog::backdrop {
                     <div class="step-number">03</div>
 
                     <div>
-
                         <h3>Expérimentez en classe</h3>
-
-                        <p>
-                            Contrôlez les simulations
-                            devant vos élèves.
-                        </p>
-
+                        <p>Contrôlez les simulations interactives.</p>
                     </div>
 
                 </div>
@@ -2127,14 +2318,8 @@ dialog::backdrop {
                     <div class="step-number">04</div>
 
                     <div>
-
                         <h3>Suivez vos élèves</h3>
-
-                        <p>
-                            Notes, absences, observations
-                            et statistiques.
-                        </p>
-
+                        <p>Notes, absences et observations.</p>
                     </div>
 
                 </div>
@@ -2147,7 +2332,9 @@ dialog::backdrop {
 
 </section>
 
-<!-- NIVEAUX SCOLAIRES -->
+<!-- ==========================================
+     NIVEAUX SCOLAIRES
+========================================== -->
 
 <section class="section" id="espaces">
 
@@ -2156,112 +2343,114 @@ dialog::backdrop {
         <span class="section-label">Espaces pédagogiques</span>
 
         <h2 class="section-title">
-
             À chaque niveau, ses ressources.
-
         </h2>
 
         <p class="section-description">
-
-            Des espaces adaptés aux enseignants
-            du collège et du lycée au Maroc.
-
+            Sélectionnez votre catégorie d'enseignement
+            ou accédez directement à votre niveau scolaire.
         </p>
 
         <div class="levels-grid">
 
-            <article class="level-card" id="classique">
+            <article class="level-card">
 
                 <div class="card-icon">▤</div>
 
                 <h3>Collège classique</h3>
 
                 <p>
-
-                    Cours, exercices, fiches pédagogiques,
-                    expériences et évaluations adaptés
-                    à l'enseignement classique.
-
+                    Cours, exercices, contrôles et ressources
+                    pour l'enseignement classique.
                 </p>
 
                 <div class="level-tags">
 
-                    <span>1AC</span>
-                    <span>2AC</span>
-                    <span>3AC</span>
+                    <button onclick="browseLevel('Collège classique','1AC')">
+                        1AC
+                    </button>
+
+                    <button onclick="browseLevel('Collège classique','2AC')">
+                        2AC
+                    </button>
+
+                    <button onclick="browseLevel('Collège classique','3AC')">
+                        3AC
+                    </button>
 
                 </div>
 
-                <button
-                    class="card-link"
-                    onclick="openResource('classique')">
-
-                    Accéder à cet espace →
-
+                <button class="card-link"
+                        onclick="browseCategory('Collège classique')">
+                    Explorer cet espace →
                 </button>
 
             </article>
 
-            <article class="level-card" id="pionniers">
+            <article class="level-card">
 
                 <div class="card-icon">☆</div>
 
                 <h3>Collèges pionniers</h3>
 
                 <p>
-
                     Enseignement explicite, activités,
-                    soutien, remédiation, ressources
-                    pédagogiques et évaluations.
-
+                    soutien, remédiation et évaluations.
                 </p>
 
                 <div class="level-tags">
 
-                    <span>1AC</span>
-                    <span>2AC</span>
-                    <span>3AC</span>
+                    <button onclick="browseLevel('Collèges pionniers','1AC')">
+                        1AC
+                    </button>
+
+                    <button onclick="browseLevel('Collèges pionniers','2AC')">
+                        2AC
+                    </button>
+
+                    <button onclick="browseLevel('Collèges pionniers','3AC')">
+                        3AC
+                    </button>
 
                 </div>
 
-                <button
-                    class="card-link"
-                    onclick="openResource('pionniers')">
-
-                    Accéder à cet espace →
-
+                <button class="card-link"
+                        onclick="browseCategory('Collèges pionniers')">
+                    Explorer cet espace →
                 </button>
 
             </article>
 
-            <article class="level-card" id="lycee">
+            <article class="level-card">
 
                 <div class="card-icon">◇</div>
 
                 <h3>Lycée qualifiant</h3>
 
                 <p>
-
-                    Ressources scientifiques, cours,
-                    exercices approfondis, contrôles
-                    et préparation aux examens.
-
+                    Cours, exercices approfondis,
+                    évaluations et préparation aux examens.
                 </p>
 
                 <div class="level-tags">
 
-                    <span>Tronc commun</span>
-                    <span>1BAC</span>
-                    <span>2BAC</span>
+                    <button onclick="browseLevel('Lycée qualifiant','TC')">
+                        Tronc commun
+                    </button>
+
+                    <button onclick="browseLevel('Lycée qualifiant','1BAC')">
+                        1BAC
+                    </button>
+
+                    <button onclick="browseLevel('Lycée qualifiant','2BAC')">
+                        2BAC
+                    </button>
 
                 </div>
 
-                <button
-                    class="card-link"
-                    onclick="openResource('lycee')">
-
-                    Accéder à cet espace →
-
+                <button class="card-link"
+                        onclick="browseCategory('Lycée qualifiant')">
+                    Explorer cet espace →
                 </button>
 
             </article>
@@ -2272,266 +2461,517 @@ dialog::backdrop {
 
 </section>
 
-<!-- RESSOURCES PREMIUM -->
+<!-- ==========================================
+     BIBLIOTHÈQUE INTELLIGENTE
+========================================== -->
+
+<section class="section library-section" id="bibliotheque">
+
+    <div class="container">
+
+        <div class="library-heading">
+
+            <div>
+
+                <span class="section-label">
+                    KenzLibrary
+                </span>
+
+                <h2 class="section-title">
+                    Bibliothèque pédagogique
+                </h2>
+
+                <p class="section-description">
+                    Retrouvez vos ressources de physique-chimie
+                    grâce à une recherche simple, rapide et organisée.
+                </p>
+
+            </div>
+
+            <span class="library-badge">
+                ✦ COLLECTION PREMIUM
+            </span>
+
+        </div>
+
+        <div class="demo-banner">
+
+            Contenu de démonstration : ces fiches illustrent
+            la future bibliothèque. Aucun fichier n'est encore
+            téléchargeable dans cette version.
+
+        </div>
+
+        <div class="filter-panel">
+
+            <div class="filter-header">
+
+                <h3>⚲ Rechercher et filtrer</h3>
+
+                <button class="reset-button"
+                        onclick="resetFilters()">
+                    ↻ Réinitialiser
+                </button>
+
+            </div>
+
+            <div class="filter-grid">
+
+                <!-- RECHERCHE -->
+
+                <div class="filter-field search-field">
+
+                    <label for="librarySearch">
+                        Rechercher une ressource
+                    </label>
+
+                    <div class="filter-search-box">
+
+                        <span>⌕</span>
+
+                        <input
+                            type="search"
+                            id="librarySearch"
+                            placeholder="Chapitre, leçon, titre...">
+
+                    </div>
+
+                </div>
+
+                <!-- CATÉGORIE -->
+
+                <div class="filter-field">
+
+                    <label for="categoryFilter">
+                        Catégorie
+                    </label>
+
+                    <select id="categoryFilter">
+
+                        <option value="">
+                            Toutes les catégories
+                        </option>
+
+                        <option value="Collège classique">
+                            Collège classique
+                        </option>
+
+                        <option value="Collèges pionniers">
+                            Collèges pionniers
+                        </option>
+
+                        <option value="Lycée qualifiant">
+                            Lycée qualifiant
+                        </option>
+
+                        <option value="Tous enseignants">
+                            Outils communs
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- NIVEAU -->
+
+                <div class="filter-field">
+
+                    <label for="levelFilter">
+                        Niveau scolaire
+                    </label>
+
+                    <select id="levelFilter"></select>
+
+                </div>
+
+                <!-- TYPE DE RESSOURCE -->
+
+                <div class="filter-field type-field">
+
+                    <label for="typeFilter">
+                        Type de ressource
+                    </label>
+
+                    <select id="typeFilter">
+
+                        <option value="">
+                            Tous les types
+                        </option>
+
+                        <option>Cours</option>
+
+                        <option>Exercices et corrections</option>
+
+                        <option>Contrôles continus</option>
+
+                        <option>Examens</option>
+
+                        <option>Fiches pédagogiques</option>
+
+                        <option>Présentations PowerPoint</option>
+
+                        <option>Documents Word</option>
+
+                        <option>Documents PDF</option>
+
+                        <option>Fichiers Excel</option>
+
+                        <option>Planifications annuelles</option>
+
+                        <option>Cahiers de textes</option>
+
+                        <option>Activités de soutien et de remédiation</option>
+
+                        <option>Simulations interactives</option>
+
+                        <option>Vidéos expérimentales</option>
+
+                    </select>
+
+                </div>
+
+                <!-- DISCIPLINE -->
+
+                <div class="filter-field">
+
+                    <label for="subjectFilter">
+                        Discipline
+                    </label>
+
+                    <select id="subjectFilter">
+
+                        <option value="">
+                            Physique et chimie
+                        </option>
+
+                        <option value="Physique">
+                            Physique
+                        </option>
+
+                        <option value="Chimie">
+                            Chimie
+                        </option>
+
+                        <option value="Gestion pédagogique">
+                            Gestion pédagogique
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- SEMESTRE -->
+
+                <div class="filter-field">
+
+                    <label for="semesterFilter">
+                        Semestre
+                    </label>
+
+                    <select id="semesterFilter">
+
+                        <option value="">Tous les semestres</option>
+
+                        <option value="S1">Semestre 1</option>
+
+                        <option value="S2">Semestre 2</option>
+
+                        <option value="Année">Année complète</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <!-- ACCÈS RAPIDE -->
+
+            <div class="quick-filters">
+
+                <button class="quick-filter"
+                        data-type=""
+                        onclick="quickFilter('')">
+                    Tout
+                </button>
+
+                <button class="quick-filter"
+                        data-type="Cours"
+                        onclick="quickFilter('Cours')">
+                    Cours
+                </button>
+
+                <button class="quick-filter"
+                        data-type="Contrôles continus"
+                        onclick="quickFilter('Contrôles continus')">
+                    Contrôles
+                </button>
+
+                <button class="quick-filter"
+                        data-type="Simulations interactives"
+                        onclick="quickFilter('Simulations interactives')">
+                    Simulations
+                </button>
+
+                <button class="quick-filter"
+                        data-type="Présentations PowerPoint"
+                        onclick="quickFilter('Présentations PowerPoint')">
+                    PowerPoint
+                </button>
+
+                <button class="quick-filter"
+                        data-type="Fichiers Excel"
+                        onclick="quickFilter('Fichiers Excel')">
+                    Excel
+                </button>
+
+                <button class="quick-filter"
+                        data-type="Fiches pédagogiques"
+                        onclick="quickFilter('Fiches pédagogiques')">
+                    Fiches
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- RÉSULTATS -->
+
+        <div class="results-header">
+
+            <div id="resultCount"
+                 class="result-count"
+                 aria-live="polite">
+            </div>
+
+            <select id="sortFilter"
+                    class="sort-select"
+                    aria-label="Trier les ressources">
+
+                <option value="recent">
+                    Plus récentes
+                </option>
+
+                <option value="az">
+                    Titre : A à Z
+                </option>
+
+                <option value="za">
+                    Titre : Z à A
+                </option>
+
+                <option value="level">
+                    Par niveau
+                </option>
+
+            </select>
+
+        </div>
+
+        <div id="activeFilters"
+             class="active-filters"
+             hidden>
+        </div>
+
+        <div id="resourcesGrid"
+             class="resources-grid">
+        </div>
+
+        <div id="emptyState"
+             class="empty-state"
+             hidden>
+
+            <h3>Aucune ressource trouvée</h3>
+
+            <p>
+                Essayez un autre mot-clé ou modifiez vos filtres.
+            </p>
+
+            <button class="btn btn-cyan"
+                    onclick="resetFilters()">
+                Réinitialiser les filtres
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ==========================================
+     ESPACES ET OUTILS PREMIUM
+========================================== -->
 
 <section class="section tools-section" id="outils">
 
     <div class="container">
 
-        <span class="section-label">
-
-            Votre boîte à outils
-
-        </span>
+        <span class="section-label">Votre boîte à outils</span>
 
         <h2 class="section-title">
-
-            Bien plus que des ressources.
-
+            Bien plus qu'une bibliothèque.
         </h2>
 
         <p class="section-description">
-
-            Un environnement pédagogique pour enseigner,
-            expérimenter, évaluer et organiser.
-
+            Un environnement pédagogique conçu pour accompagner
+            chaque étape du travail de l'enseignant.
         </p>
 
         <div class="tools-grid">
 
-            <article class="tool-card" id="lab">
+            <article class="tool-card">
 
                 <div class="card-icon">⚗</div>
 
-                <div class="tool-content">
+                <span class="badge">PREMIUM</span>
 
-                    <span class="badge premium-badge">
-                        PREMIUM
-                    </span>
+                <h3>KenzLab</h3>
 
-                    <h3>KenzLab</h3>
+                <p>
+                    Laboratoire virtuel et simulations
+                    interactives contrôlées par l'enseignant.
+                </p>
 
-                    <p>
-                        Laboratoire virtuel, simulations
-                        interactives et expériences contrôlées
-                        par l'enseignant.
-                    </p>
-
-                    <button
-                        class="card-link"
-                        onclick="openResource('lab')">
-
-                        Explorer KenzLab →
-
-                    </button>
-
-                </div>
+                <button class="card-link"
+                        onclick="browseType('Simulations interactives')">
+                    Explorer KenzLab →
+                </button>
 
             </article>
 
-            <article class="tool-card" id="cours">
+            <article class="tool-card">
 
                 <div class="card-icon">▤</div>
 
-                <div class="tool-content">
+                <span class="badge">PREMIUM</span>
 
-                    <span class="badge premium-badge">
-                        PREMIUM
-                    </span>
+                <h3>KenzCours</h3>
 
-                    <h3>KenzCours</h3>
+                <p>
+                    Cours, exercices, corrections,
+                    activités et présentations.
+                </p>
 
-                    <p>
-                        Cours, exercices, corrections,
-                        activités et présentations PowerPoint.
-                    </p>
-
-                    <button
-                        class="card-link"
-                        onclick="openResource('cours')">
-
-                        Explorer KenzCours →
-
-                    </button>
-
-                </div>
+                <button class="card-link"
+                        onclick="browseType('Cours')">
+                    Explorer KenzCours →
+                </button>
 
             </article>
 
-            <article class="tool-card" id="examens">
+            <article class="tool-card">
 
                 <div class="card-icon">✓</div>
 
-                <div class="tool-content">
+                <span class="badge">PREMIUM</span>
 
-                    <span class="badge premium-badge">
-                        PREMIUM
-                    </span>
+                <h3>KenzExam</h3>
 
-                    <h3>KenzExam</h3>
+                <p>
+                    Contrôles, devoirs, examens,
+                    barèmes et corrections.
+                </p>
 
-                    <p>
-                        Contrôles continus, devoirs,
-                        examens, corrections, barèmes
-                        et grilles d'évaluation.
-                    </p>
-
-                    <button
-                        class="card-link"
-                        onclick="openResource('examens')">
-
-                        Explorer KenzExam →
-
-                    </button>
-
-                </div>
+                <button class="card-link"
+                        onclick="browseType('Contrôles continus')">
+                    Explorer KenzExam →
+                </button>
 
             </article>
 
-            <article class="tool-card" id="gestion">
+            <article class="tool-card">
 
                 <div class="card-icon">▥</div>
 
-                <div class="tool-content">
+                <span class="badge">PREMIUM</span>
 
-                    <span class="badge premium-badge">
-                        PREMIUM
-                    </span>
+                <h3>KenzGestion</h3>
 
-                    <h3>KenzGestion</h3>
+                <p>
+                    Fichiers Excel, notes, absences,
+                    observations et statistiques.
+                </p>
 
-                    <p>
-                        Fichiers Excel professionnels,
-                        notes, moyennes, absences,
-                        observations et suivi des élèves.
-                    </p>
-
-                    <button
-                        class="card-link"
-                        onclick="openResource('gestion')">
-
-                        Explorer KenzGestion →
-
-                    </button>
-
-                </div>
+                <button class="card-link"
+                        onclick="browseType('Fichiers Excel')">
+                    Explorer KenzGestion →
+                </button>
 
             </article>
 
-            <article class="tool-card" id="documents">
+            <article class="tool-card">
 
                 <div class="card-icon">▧</div>
 
-                <div class="tool-content">
+                <span class="badge">PREMIUM</span>
 
-                    <span class="badge premium-badge">
-                        PREMIUM
-                    </span>
+                <h3>KenzDoc</h3>
 
-                    <h3>KenzDoc</h3>
+                <p>
+                    Fiches pédagogiques, planifications
+                    et documents professionnels.
+                </p>
 
-                    <p>
-                        Fiches pédagogiques, planifications,
-                        cahiers de textes et documents
-                        professionnels modifiables.
-                    </p>
-
-                    <button
-                        class="card-link"
-                        onclick="openResource('documents')">
-
-                        Explorer KenzDoc →
-
-                    </button>
-
-                </div>
+                <button class="card-link"
+                        onclick="browseType('Fiches pédagogiques')">
+                    Explorer KenzDoc →
+                </button>
 
             </article>
 
-            <article class="tool-card" id="kenztools">
+            <article class="tool-card">
 
                 <div class="card-icon">⚙</div>
 
-                <div class="tool-content">
+                <span class="badge">PROCHAINEMENT</span>
 
-                    <span class="badge premium-badge">
-                        PREMIUM
-                    </span>
+                <h3>KenzTools</h3>
 
-                    <h3>KenzTools</h3>
+                <p>
+                    Générateurs de contrôles et outils
+                    numériques pour les enseignants.
+                </p>
 
-                    <p>
-                        Générateurs de contrôles,
-                        analyse des résultats et outils
-                        numériques pédagogiques.
-                    </p>
-
-                    <button
-                        class="card-link"
-                        onclick="openResource('kenztools')">
-
-                        Explorer KenzTools →
-
-                    </button>
-
-                </div>
+                <button class="card-link"
+                        onclick="showInfo(
+                            'KenzTools',
+                            'Les outils numériques sont en préparation.'
+                        )">
+                    Découvrir le projet →
+                </button>
 
             </article>
 
         </div>
 
-        <!-- APERÇU EXCEL -->
+        <!-- KENZGESTION -->
 
-        <div class="gestion-demo">
+        <div class="gestion-demo" id="gestion">
 
-            <div class="gestion-header">
+            <span class="section-label">
+                Aperçu KenzGestion
+            </span>
 
-                <div>
+            <h3>Le suivi des élèves, simplifié.</h3>
 
-                    <span class="section-label">
-
-                        KenzGestion
-
-                    </span>
-
-                    <h3>Gérez vos classes autrement.</h3>
-
-                    <p>
-
-                        Aperçu d'un tableau de suivi des élèves.
-
-                    </p>
-
-                </div>
-
-                <span class="badge">DÉMONSTRATION</span>
-
-            </div>
+            <p>
+                Exemple de tableau de bord Excel avec données fictives.
+            </p>
 
             <div class="stats-grid">
 
                 <div class="stat-card">
-
                     <small>Effectif</small>
-
                     <strong>4</strong>
-
                 </div>
 
                 <div class="stat-card">
-
                     <small>Moyenne de classe</small>
-
                     <strong>11,67</strong>
-
                 </div>
 
                 <div class="stat-card">
-
                     <small>Réussite ≥ 10/20</small>
-
                     <strong>50%</strong>
-
                 </div>
 
             </div>
@@ -2543,7 +2983,6 @@ dialog::backdrop {
                     <thead>
 
                         <tr>
-
                             <th>Élève</th>
                             <th>CC1</th>
                             <th>CC2</th>
@@ -2551,7 +2990,6 @@ dialog::backdrop {
                             <th>Moyenne</th>
                             <th>Absences</th>
                             <th>Observation</th>
-
                         </tr>
 
                     </thead>
@@ -2559,7 +2997,6 @@ dialog::backdrop {
                     <tbody>
 
                         <tr>
-
                             <td>Élève 01</td>
                             <td>15</td>
                             <td>17</td>
@@ -2567,11 +3004,9 @@ dialog::backdrop {
                             <td class="good">16</td>
                             <td>0</td>
                             <td>Excellent travail</td>
-
                         </tr>
 
                         <tr>
-
                             <td>Élève 02</td>
                             <td>8</td>
                             <td>10</td>
@@ -2579,11 +3014,9 @@ dialog::backdrop {
                             <td class="warning">9</td>
                             <td>2</td>
                             <td>Besoin de soutien</td>
-
                         </tr>
 
                         <tr>
-
                             <td>Élève 03</td>
                             <td>12</td>
                             <td>14</td>
@@ -2591,11 +3024,9 @@ dialog::backdrop {
                             <td class="good">14</td>
                             <td>1</td>
                             <td>En progression</td>
-
                         </tr>
 
                         <tr>
-
                             <td>Élève 04</td>
                             <td>5</td>
                             <td>8</td>
@@ -2603,7 +3034,6 @@ dialog::backdrop {
                             <td class="danger">7,67</td>
                             <td>4</td>
                             <td>Difficultés persistantes</td>
-
                         </tr>
 
                     </tbody>
@@ -2612,12 +3042,12 @@ dialog::backdrop {
 
             </div>
 
-            <p class="demo-note">
+            <br>
 
-                Exemple utilisant des données fictives.
-                Les modèles Excel seront ajoutés progressivement.
-
-            </p>
+            <button class="btn btn-primary"
+                    onclick="browseType('Fichiers Excel')">
+                Découvrir les modèles Excel →
+            </button>
 
         </div>
 
@@ -2625,29 +3055,25 @@ dialog::backdrop {
 
 </section>
 
-<!-- ABONNEMENTS -->
+<!-- ==========================================
+     ABONNEMENTS PREMIUM
+========================================== -->
 
 <section class="section pricing-section" id="tarifs">
 
     <div class="container">
 
         <span class="section-label">
-
             ✦ PhysiKenz Premium
-
         </span>
 
         <h2 class="section-title">
-
             Un abonnement. Toutes vos ressources.
-
         </h2>
 
         <p class="section-description">
-
-            Des tarifs accessibles, conçus pour accompagner
+            Des tarifs accessibles pour accompagner
             les enseignants tout au long de l'année scolaire.
-
         </p>
 
         <div id="pricingGrid" class="pricing-grid"></div>
@@ -2657,44 +3083,36 @@ dialog::backdrop {
             <div>
 
                 <h3>
-
                     Offre de lancement :
                     <span id="launchPrice">99</span> DH / an
-
                 </h3>
 
                 <p>
-
-                    Découvrez l'offre annuelle envisagée
-                    pour le lancement de PhysiKenz.
-
+                    Une offre annuelle envisagée pour
+                    le lancement de PhysiKenz.
                 </p>
 
             </div>
 
-            <button
-                class="btn btn-light"
-                onclick="selectPlan('launch')">
-
+            <button class="btn btn-cyan"
+                    onclick="selectPlan('launch')">
                 Découvrir l'offre →
-
             </button>
 
         </div>
 
         <p class="pricing-note">
-
-            Tarifs prévisionnels. Les abonnements ne sont
-            pas encore ouverts. Aucun paiement n'est
-            effectué sur cette version.
-
+            Tarifs prévisionnels. Les abonnements ne sont pas
+            encore ouverts. Aucun paiement n'est effectué.
         </p>
 
     </div>
 
 </section>
 
-<!-- FAQ -->
+<!-- ==========================================
+     FAQ
+========================================== -->
 
 <section class="section" id="faq">
 
@@ -2702,22 +3120,14 @@ dialog::backdrop {
 
         <div>
 
-            <span class="section-label">
-
-                Questions fréquentes
-
-            </span>
+            <span class="section-label">Questions fréquentes</span>
 
             <h2 class="section-title">
-
                 Une plateforme pensée pour vous.
-
             </h2>
 
             <p class="section-description">
-
                 Tout ce qu'il faut savoir sur PhysiKenz.
-
             </p>
 
         </div>
@@ -2727,17 +3137,13 @@ dialog::backdrop {
             <details>
 
                 <summary>
-
                     À qui s'adresse PhysiKenz ?
-
                 </summary>
 
                 <p>
-
-                    Aux enseignants de physique-chimie
-                    au Maroc, dans les collèges classiques,
-                    les collèges pionniers et les lycées.
-
+                    Aux enseignants de physique-chimie au Maroc,
+                    dans les collèges classiques, les collèges
+                    pionniers et les lycées qualifiants.
                 </p>
 
             </details>
@@ -2745,17 +3151,13 @@ dialog::backdrop {
             <details>
 
                 <summary>
-
-                    Que comprend l'abonnement Premium ?
-
+                    Comment rechercher une ressource ?
                 </summary>
 
                 <p>
-
-                    L'accès à l'ensemble du catalogue
-                    Premium disponible : cours, simulations,
-                    évaluations, documents et fichiers Excel.
-
+                    Utilisez la bibliothèque et filtrez les
+                    ressources par catégorie, niveau, semestre,
+                    discipline et type de document.
                 </p>
 
             </details>
@@ -2763,18 +3165,13 @@ dialog::backdrop {
             <details>
 
                 <summary>
-
-                    Puis-je contrôler les simulations ?
-
+                    Les simulations sont-elles interactives ?
                 </summary>
 
                 <p>
-
                     Les simulations prévues permettront
-                    de manipuler les expériences virtuelles
-                    et d'afficher progressivement les
-                    observations et les conclusions.
-
+                    aux enseignants de contrôler les expériences
+                    et d'afficher progressivement les observations.
                 </p>
 
             </details>
@@ -2782,17 +3179,13 @@ dialog::backdrop {
             <details>
 
                 <summary>
-
-                    Puis-je utiliser PhysiKenz en classe ?
-
+                    Que comprend l'abonnement Premium ?
                 </summary>
 
                 <p>
-
-                    La plateforme est conçue pour une
-                    utilisation sur ordinateur, tablette
-                    et vidéoprojecteur.
-
+                    L'accès au catalogue Premium disponible :
+                    cours, exercices, simulations, évaluations,
+                    documents et outils Excel.
                 </p>
 
             </details>
@@ -2800,18 +3193,13 @@ dialog::backdrop {
             <details>
 
                 <summary>
-
                     Comment utiliser les fichiers Excel ?
-
                 </summary>
 
                 <p>
-
-                    Les modèles seront téléchargeables
-                    et modifiables sur votre ordinateur.
-                    Les données des élèves pourront rester
-                    enregistrées localement.
-
+                    Les modèles seront téléchargeables et
+                    modifiables sur votre ordinateur afin de
+                    gérer les notes et le suivi des élèves.
                 </p>
 
             </details>
@@ -2819,17 +3207,13 @@ dialog::backdrop {
             <details>
 
                 <summary>
-
                     PhysiKenz est-elle une plateforme officielle ?
-
                 </summary>
 
                 <p>
-
                     Non. PhysiKenz est un projet éducatif
                     indépendant, sans affiliation officielle
                     au ministère de l'Éducation nationale.
-
                 </p>
 
             </details>
@@ -2837,18 +3221,13 @@ dialog::backdrop {
             <details>
 
                 <summary>
-
-                    Puis-je déjà m'abonner ?
-
+                    Puis-je déjà créer un compte ?
                 </summary>
 
                 <p>
-
-                    La plateforme est en développement.
-                    Les abonnements seront ouverts après
-                    l'intégration et les tests des comptes,
-                    des paiements et de la protection des ressources.
-
+                    Les comptes et abonnements seront disponibles
+                    après l'intégration et les tests du système
+                    d'authentification sécurisé.
                 </p>
 
             </details>
@@ -2861,7 +3240,9 @@ dialog::backdrop {
 
 </main>
 
-<!-- FOOTER -->
+<!-- ==========================================
+     FOOTER
+========================================== -->
 
 <footer>
 
@@ -2876,9 +3257,7 @@ dialog::backdrop {
                     <img src="logo.png" alt="PhysiKenz">
 
                     <div class="brand-name">
-
                         Physi<span>Kenz</span>
-
                     </div>
 
                 </a>
@@ -2886,8 +3265,8 @@ dialog::backdrop {
                 <p class="footer-description">
 
                     La plateforme numérique indépendante
-                    dédiée aux enseignants de
-                    physique-chimie au Maroc.
+                    dédiée aux enseignants de physique-chimie
+                    au Maroc.
 
                     <br><br>
 
@@ -2901,11 +3280,15 @@ dialog::backdrop {
 
                 <h3>Explorer</h3>
 
-                <a href="#classique">Collège classique</a>
-                <a href="#pionniers">Collèges pionniers</a>
-                <a href="#lycee">Lycée qualifiant</a>
-                <a href="#lab">KenzLab</a>
+                <a href="#bibliotheque">Bibliothèque</a>
+
+                <a href="#espaces">Niveaux scolaires</a>
+
+                <a href="#outils">Outils pédagogiques</a>
+
                 <a href="#gestion">KenzGestion</a>
+
+                <a href="#tarifs">Premium</a>
 
             </div>
 
@@ -2913,25 +3296,21 @@ dialog::backdrop {
 
                 <h3>Informations</h3>
 
-                <a href="#tarifs">Abonnements</a>
                 <a href="#faq">Questions fréquentes</a>
 
                 <button onclick="showContact()">
-
                     Nous contacter
-
                 </button>
 
-                <button onclick="showPrivacy()">
-
+                <button onclick="showInfo(
+                    'Confidentialité',
+                    'Cette version ne collecte ni mots de passe ni données personnelles des élèves.'
+                )">
                     Confidentialité
-
                 </button>
 
                 <button onclick="openAuth('login')">
-
                     Mon compte
-
                 </button>
 
             </div>
@@ -2941,16 +3320,12 @@ dialog::backdrop {
         <div class="footer-bottom">
 
             <span>
-
                 © <span id="currentYear"></span>
                 PhysiKenz. Tous droits réservés.
-
             </span>
 
             <span>
-
                 Projet éducatif indépendant · Maroc
-
             </span>
 
         </div>
@@ -2959,7 +3334,9 @@ dialog::backdrop {
 
 </footer>
 
-<!-- LOGIN ET SIGN UP -->
+<!-- ==========================================
+     LOGIN / SIGN UP
+========================================== -->
 
 <dialog id="authDialog" aria-labelledby="authTitle">
 
@@ -2969,44 +3346,29 @@ dialog::backdrop {
 
             <img src="logo.png" alt="PhysiKenz">
 
-            <div class="section-label">
-
-                Espace enseignant
-
-            </div>
-
             <h2 id="authTitle">Bienvenue</h2>
 
         </div>
 
-        <button
-            class="close-button"
-            onclick="closeDialog('authDialog')"
-            aria-label="Fermer">
-
+        <button class="close-button"
+                onclick="authDialog.close()"
+                aria-label="Fermer">
             ×
-
         </button>
 
     </div>
 
     <div class="auth-tabs">
 
-        <button
-            id="loginTab"
-            class="active"
-            onclick="switchAuth('login')">
-
+        <button id="loginTab"
+                class="active"
+                onclick="switchAuth('login')">
             Connexion
-
         </button>
 
-        <button
-            id="signupTab"
-            onclick="switchAuth('signup')">
-
+        <button id="signupTab"
+                onclick="switchAuth('signup')">
             Inscription
-
         </button>
 
     </div>
@@ -3018,10 +3380,10 @@ dialog::backdrop {
             <label for="fullName">Nom complet</label>
 
             <input
-                id="fullName"
                 type="text"
-                placeholder="Votre nom complet"
+                id="fullName"
                 autocomplete="name"
+                placeholder="Votre nom complet"
                 disabled>
 
         </div>
@@ -3031,10 +3393,10 @@ dialog::backdrop {
             <label for="email">Adresse e-mail</label>
 
             <input
-                id="email"
                 type="email"
-                placeholder="exemple@gmail.com"
+                id="email"
                 autocomplete="email"
+                placeholder="exemple@gmail.com"
                 disabled>
 
         </div>
@@ -3044,50 +3406,47 @@ dialog::backdrop {
             <label for="password">Mot de passe</label>
 
             <input
-                id="password"
                 type="password"
-                placeholder="••••••••"
+                id="password"
                 autocomplete="current-password"
+                placeholder="••••••••"
                 disabled>
 
         </div>
 
         <button
-            class="btn btn-primary full-width"
-            id="authSubmit"
             type="submit"
+            id="authSubmit"
+            class="btn btn-primary full-width"
             disabled>
-
             Se connecter
-
         </button>
 
         <div class="separator">OU</div>
 
-        <button
-            class="google-button"
-            type="button"
-            disabled>
+        <button class="google-button"
+                type="button"
+                disabled>
 
-            <span class="google-icon">G</span>
+            <span>G</span>
 
             Continuer avec Google
 
         </button>
 
         <div class="notice">
-
-            La connexion et l'inscription seront disponibles
+            L'inscription et la connexion seront activées
             après l'intégration du système sécurisé de comptes.
             Aucun mot de passe n'est collecté actuellement.
-
         </div>
 
     </form>
 
 </dialog>
 
-<!-- MODAL INFORMATIONS -->
+<!-- ==========================================
+     FENÊTRE D'INFORMATION
+========================================== -->
 
 <dialog id="infoDialog" aria-labelledby="infoTitle">
 
@@ -3095,19 +3454,18 @@ dialog::backdrop {
 
         <div>
 
-            <span class="section-label">PhysiKenz</span>
+            <span class="section-label">
+                PhysiKenz
+            </span>
 
             <h2 id="infoTitle"></h2>
 
         </div>
 
-        <button
-            class="close-button"
-            onclick="closeDialog('infoDialog')"
-            aria-label="Fermer">
-
+        <button class="close-button"
+                onclick="infoDialog.close()"
+                aria-label="Fermer">
             ×
-
         </button>
 
     </div>
@@ -3116,35 +3474,35 @@ dialog::backdrop {
 
     <div id="infoNotice" class="notice"></div>
 
-    <button
-        class="btn btn-primary full-width"
-        onclick="closeDialog('infoDialog')">
-
+    <button class="btn btn-primary full-width"
+            onclick="infoDialog.close()">
         Compris
-
     </button>
 
 </dialog>
 
-<!-- JAVASCRIPT -->
+<!-- ==========================================
+     JAVASCRIPT
+========================================== -->
 
 <script>
 
 "use strict";
 
-/* =========================================
-   CONFIGURATION DU SITE
-========================================= */
+/* ==========================================
+   01. CONFIGURATION DU SITE
+========================================== */
 
 const CONFIG = {
 
     siteName: "PhysiKenz",
 
-    // Ajouter ici votre email professionnel public.
+    // Ajouter votre adresse professionnelle publique.
 
     contactEmail: "",
 
-    // Exemple : videos/presentation.mp4
+    // Ajouter le fichier vidéo dans GitHub.
+    // Exemple : "videos/presentation.mp4"
 
     introVideo: "",
 
@@ -3156,27 +3514,21 @@ const CONFIG = {
             id: "month",
             name: "Mensuel",
             price: 19,
-            duration: "1 mois",
-            description: "Découvrez la plateforme.",
-            featured: false
+            duration: "1 mois"
         },
 
         {
             id: "quarter",
             name: "Trimestriel",
             price: 49,
-            duration: "3 mois",
-            description: "Préparez votre trimestre.",
-            featured: false
+            duration: "3 mois"
         },
 
         {
             id: "semester",
             name: "Semestriel",
             price: 79,
-            duration: "6 mois",
-            description: "Avancez à votre rythme.",
-            featured: false
+            duration: "6 mois"
         },
 
         {
@@ -3184,7 +3536,6 @@ const CONFIG = {
             name: "Annuel",
             price: 129,
             duration: "12 mois",
-            description: "Une année complète de ressources.",
             featured: true
         }
 
@@ -3192,137 +3543,305 @@ const CONFIG = {
 
 };
 
-/* =========================================
-   CATALOGUE
-========================================= */
+/* ==========================================
+   02. CATALOGUE DES RESSOURCES
 
-const catalogue = [
+   Toutes les ressources sont organisées ici.
+
+   Pour ajouter une nouvelle fiche,
+   copier un objet et modifier ses informations.
+
+   Ne pas ajouter de fichiers Premium privés
+   dans un repository public.
+========================================== */
+
+const resources = [
 
     {
-        id: "classique",
-        title: "Collège classique",
-        description: "Ressources 1AC, 2AC et 3AC.",
-        keywords: "college classique normal 1ac 2ac 3ac physique chimie إعدادي عادي"
+        id: 1,
+        title: "L'eau dans notre environnement",
+        category: "Collège classique",
+        level: "1AC",
+        semester: "S1",
+        subject: "Chimie",
+        type: "Cours",
+        format: "PDF",
+        description: "Cours sur l'eau, ses états physiques et son cycle dans la nature.",
+        keywords: "eau cycle matière états الماء",
+        date: "2026-12-12"
     },
 
     {
-        id: "pionniers",
-        title: "Collèges pionniers",
-        description: "Enseignement explicite et remédiation.",
-        keywords: "raida riyada pionnier tarl 1ac 2ac 3ac modelage soutien الريادة"
+        id: 2,
+        title: "Reconnaissance de l'eau",
+        category: "Collège classique",
+        level: "1AC",
+        semester: "S1",
+        subject: "Chimie",
+        type: "Simulations interactives",
+        format: "HTML",
+        description: "Expérience virtuelle utilisant le sulfate de cuivre anhydre.",
+        keywords: "eau sulfate cuivre laboratoire expérience",
+        date: "2026-12-12"
     },
 
     {
-        id: "lycee",
-        title: "Lycée qualifiant",
-        description: "Tronc commun, 1BAC et 2BAC.",
-        keywords: "lycee tc tronc commun bac sciences ثانوي"
+        id: 3,
+        title: "Les états physiques de la matière",
+        category: "Collège classique",
+        level: "1AC",
+        semester: "S1",
+        subject: "Chimie",
+        type: "Présentations PowerPoint",
+        format: "PPTX",
+        description: "Présentation des propriétés des solides, des liquides et des gaz.",
+        keywords: "matière solide liquide gaz",
+        date: "2026-12-12"
     },
 
     {
-        id: "lab",
-        title: "KenzLab — Laboratoire virtuel",
-        description: "Simulations et expériences interactives.",
-        keywords: "simulation experience laboratoire video html eau acide dilution ph electricite محاكاة تجربة"
+        id: 4,
+        title: "La mesure du volume",
+        category: "Collège classique",
+        level: "1AC",
+        semester: "S1",
+        subject: "Physique",
+        type: "Exercices et corrections",
+        format: "PDF",
+        description: "Exercices de lecture des graduations et de mesure du volume.",
+        keywords: "volume éprouvette mesure",
+        date: "2026-12-12"
     },
 
     {
-        id: "cours",
-        title: "KenzCours — Cours et exercices",
-        description: "Cours, exercices, PPT et corrections.",
-        keywords: "cours exercice serie correction powerpoint ppt pdf دروس تمارين"
+        id: 5,
+        title: "Les propriétés de l'air",
+        category: "Collège classique",
+        level: "2AC",
+        semester: "S1",
+        subject: "Chimie",
+        type: "Simulations interactives",
+        format: "HTML",
+        description: "Compression et détente de l'air à l'aide d'une seringue virtuelle.",
+        keywords: "air pression seringue compression الهواء",
+        date: "2026-12-12"
     },
 
     {
-        id: "examens",
-        title: "KenzExam — Évaluations",
-        description: "Contrôles, devoirs et examens.",
-        keywords: "controle examen evaluation devoir bareme فروض امتحانات"
+        id: 6,
+        title: "Les combustions",
+        category: "Collège classique",
+        level: "2AC",
+        semester: "S1",
+        subject: "Chimie",
+        type: "Contrôles continus",
+        format: "PDF",
+        description: "Modèle de contrôle avec exercices d'application et situation-problème.",
+        keywords: "combustion dioxygène carbone butane",
+        date: "2026-12-12"
     },
 
     {
-        id: "gestion",
-        title: "KenzGestion — Excel",
-        description: "Notes, absences et suivi des élèves.",
-        keywords: "excel xlsx massar notes moyenne absence observation classe نقط غياب ملاحظات"
+        id: 7,
+        title: "Le pH et la dilution",
+        category: "Collège classique",
+        level: "3AC",
+        semester: "S1",
+        subject: "Chimie",
+        type: "Simulations interactives",
+        format: "HTML",
+        description: "Étudier l'effet de la dilution sur le pH d'une solution.",
+        keywords: "ph dilution acide basique solution hcl",
+        date: "2026-12-12"
     },
 
     {
-        id: "documents",
-        title: "KenzDoc — Documents",
-        description: "Fiches, planifications et cahiers de textes.",
-        keywords: "fiche pedagogique document word planning جذاذات وثائق"
+        id: 8,
+        title: "Action des acides sur les métaux",
+        category: "Collège classique",
+        level: "3AC",
+        semester: "S1",
+        subject: "Chimie",
+        type: "Simulations interactives",
+        format: "HTML",
+        description: "Expérience comparative et interprétation des réactions chimiques.",
+        keywords: "acide métal fer aluminium zinc cuivre hydrogène",
+        date: "2026-12-12"
     },
 
     {
-        id: "kenztools",
-        title: "KenzTools — Outils numériques",
-        description: "Générateurs et outils pédagogiques.",
-        keywords: "generateur outil statistique analyse numerique"
+        id: 9,
+        title: "Activité sur les mélanges",
+        category: "Collèges pionniers",
+        level: "1AC",
+        semester: "S1",
+        subject: "Chimie",
+        type: "Fiches pédagogiques",
+        format: "DOCX",
+        description: "Exemple de ressource originale structurée autour de l'enseignement explicite.",
+        keywords: "pionnier raida modelage pratique guidée الريادة",
+        date: "2026-12-12"
     },
 
     {
-        id: "tarifs",
-        title: "PhysiKenz Premium",
-        description: "Abonnements et tarifs.",
-        keywords: "prix abonnement premium tarif dh mad paiement اشتراك ثمن"
+        id: 10,
+        title: "Soutien et consolidation des acquis",
+        category: "Collèges pionniers",
+        level: "2AC",
+        semester: "S1",
+        subject: "Chimie",
+        type: "Activités de soutien et de remédiation",
+        format: "PDF",
+        description: "Activités progressives de soutien et de consolidation.",
+        keywords: "soutien remédiation consolidation raida",
+        date: "2026-12-12"
+    },
+
+    {
+        id: 11,
+        title: "Les solutions acides et basiques",
+        category: "Collèges pionniers",
+        level: "3AC",
+        semester: "S1",
+        subject: "Chimie",
+        type: "Présentations PowerPoint",
+        format: "PPTX",
+        description: "Exemple de présentation pédagogique structurée.",
+        keywords: "acide base ph pionnier",
+        date: "2026-12-12"
+    },
+
+    {
+        id: 12,
+        title: "Le mouvement et le référentiel",
+        category: "Lycée qualifiant",
+        level: "TC",
+        semester: "S1",
+        subject: "Physique",
+        type: "Cours",
+        format: "PDF",
+        description: "Présentation des notions de mouvement et de référentiel.",
+        keywords: "mécanique mouvement vitesse référentiel",
+        date: "2026-12-12"
+    },
+
+    {
+        id: 13,
+        title: "Travail et énergie",
+        category: "Lycée qualifiant",
+        level: "1BAC",
+        semester: "S1",
+        subject: "Physique",
+        type: "Exercices et corrections",
+        format: "PDF",
+        description: "Exercices d'application sur le travail et l'énergie.",
+        keywords: "énergie travail mécanique force",
+        date: "2026-12-12"
+    },
+
+    {
+        id: 14,
+        title: "Les transformations nucléaires",
+        category: "Lycée qualifiant",
+        level: "2BAC",
+        semester: "S1",
+        subject: "Physique",
+        type: "Exercices et corrections",
+        format: "PDF",
+        description: "Exemple de série sur la radioactivité et les transformations nucléaires.",
+        keywords: "radioactivité nucléaire noyau examen",
+        date: "2026-12-12"
+    },
+
+    {
+        id: 15,
+        title: "Gestion des notes et des moyennes",
+        category: "Tous enseignants",
+        level: "Tous niveaux",
+        semester: "Année",
+        subject: "Gestion pédagogique",
+        type: "Fichiers Excel",
+        format: "XLSX",
+        description: "Modèle prévu pour gérer les contrôles, moyennes et résultats des élèves.",
+        keywords: "excel massar notes moyenne statistiques النقط",
+        date: "2026-12-12"
+    },
+
+    {
+        id: 16,
+        title: "Suivi des absences et observations",
+        category: "Tous enseignants",
+        level: "Tous niveaux",
+        semester: "Année",
+        subject: "Gestion pédagogique",
+        type: "Fichiers Excel",
+        format: "XLSX",
+        description: "Tableau de suivi des absences, retards, participation et observations.",
+        keywords: "excel absences comportement participation suivi غياب",
+        date: "2026-12-12"
+    },
+
+    {
+        id: 17,
+        title: "Planification annuelle du professeur",
+        category: "Tous enseignants",
+        level: "Tous niveaux",
+        semester: "Année",
+        subject: "Gestion pédagogique",
+        type: "Planifications annuelles",
+        format: "XLSX",
+        description: "Modèle de planification et de suivi de l'avancement pédagogique.",
+        keywords: "planning annuel planification calendrier",
+        date: "2026-12-12"
+    },
+
+    {
+        id: 18,
+        title: "Cahier de textes numérique",
+        category: "Tous enseignants",
+        level: "Tous niveaux",
+        semester: "Année",
+        subject: "Gestion pédagogique",
+        type: "Cahiers de textes",
+        format: "XLSX",
+        description: "Modèle de suivi des séances, activités et devoirs.",
+        keywords: "cahier textes séances classe",
+        date: "2026-12-12"
     }
 
 ];
 
-/* =========================================
-   MENU LATÉRAL
-========================================= */
+/* ==========================================
+   03. OUTILS DOM
+========================================== */
 
-function openMenu() {
+const $ = id => document.getElementById(id);
 
-    const sidebar = document.getElementById("sidebar");
+const authDialog = $("authDialog");
 
-    sidebar.inert = false;
-    sidebar.classList.add("active");
+const infoDialog = $("infoDialog");
 
-    document.getElementById("overlay").hidden = false;
+const filters = {
 
-    document.getElementById("menuButton")
-        .setAttribute("aria-expanded", "true");
+    search: $("librarySearch"),
 
-    document.body.style.overflow = "hidden";
+    category: $("categoryFilter"),
 
-    sidebar.querySelector(".close-button").focus();
+    level: $("levelFilter"),
 
-}
+    type: $("typeFilter"),
 
-function closeMenu() {
+    subject: $("subjectFilter"),
 
-    const sidebar = document.getElementById("sidebar");
+    semester: $("semesterFilter"),
 
-    sidebar.classList.remove("active");
-    sidebar.inert = true;
+    sort: $("sortFilter")
 
-    document.getElementById("overlay").hidden = true;
+};
 
-    document.getElementById("menuButton")
-        .setAttribute("aria-expanded", "false");
-
-    document.body.style.overflow = "";
-
-    document.getElementById("menuButton").focus();
-
-}
-
-document.querySelectorAll("#sidebar a").forEach(link => {
-
-    link.addEventListener("click", closeMenu);
-
-});
-
-/* =========================================
-   RECHERCHE
-========================================= */
-
-const searchInput = document.getElementById("searchInput");
-
-const searchResults = document.getElementById("searchResults");
+const levelOrder = [
+    "1AC","2AC","3AC","TC","1BAC","2BAC","Tous niveaux"
+];
 
 function normalizeText(value) {
 
@@ -3330,7 +3849,7 @@ function normalizeText(value) {
 
         .normalize("NFD")
 
-        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[\u0300-\u036f]/g,"")
 
         .toLowerCase()
 
@@ -3338,205 +3857,757 @@ function normalizeText(value) {
 
 }
 
-function closeSearch() {
+function escapeHTML(value) {
 
-    searchResults.hidden = true;
+    return String(value).replace(/[&<>"']/g,char => ({
 
-    searchInput.setAttribute("aria-expanded", "false");
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
 
-}
-
-function searchResources() {
-
-    const query = normalizeText(searchInput.value);
-
-    searchResults.replaceChildren();
-
-    if (!query) {
-
-        closeSearch();
-
-        return;
-
-    }
-
-    const words = query.split(/\s+/);
-
-    const matches = catalogue.filter(item => {
-
-        const text = normalizeText(
-
-            item.title + " " +
-            item.description + " " +
-            item.keywords
-
-        );
-
-        return words.every(word => text.includes(word));
-
-    });
-
-    searchResults.hidden = false;
-
-    searchInput.setAttribute("aria-expanded", "true");
-
-    if (!matches.length) {
-
-        const message = document.createElement("p");
-
-        message.className = "search-empty";
-
-        message.textContent =
-            "Aucun résultat. Essayez Excel, 1AC ou simulation.";
-
-        searchResults.appendChild(message);
-
-        return;
-
-    }
-
-    matches.forEach(item => {
-
-        const link = document.createElement("a");
-
-        link.className = "search-result";
-
-        link.href = "#" + item.id;
-
-        const title = document.createElement("strong");
-
-        title.textContent = item.title;
-
-        const description = document.createElement("small");
-
-        description.textContent = item.description;
-
-        link.append(title, description);
-
-        link.addEventListener("click", () => {
-
-            searchInput.value = "";
-
-            closeSearch();
-
-        });
-
-        searchResults.appendChild(link);
-
-    });
+    })[char]);
 
 }
 
-searchInput.addEventListener("input", searchResources);
+/* ==========================================
+   04. NIVEAUX DYNAMIQUES
 
-searchInput.addEventListener("focus", searchResources);
+   Les niveaux changent automatiquement
+   selon la catégorie choisie.
+========================================== */
 
-searchInput.addEventListener("keydown", event => {
+function updateLevels() {
 
-    if (event.key === "Enter" ||
-        event.key === "ArrowDown") {
+    const previous = filters.level.value;
 
-        const first = searchResults.querySelector("a");
+    const category = filters.category.value;
 
-        if (first && !searchResults.hidden) {
-
-            event.preventDefault();
-
-            if (event.key === "Enter") {
-
-                first.click();
-
-            } else {
-
-                first.focus();
-
-            }
-
-        }
-
-    }
-
-});
-
-document.addEventListener("click", event => {
-
-    if (!event.target.closest("#searchContainer")) {
-
-        closeSearch();
-
-    }
-
-});
-
-document.addEventListener("keydown", event => {
+    let levels;
 
     if (
 
-        (event.ctrlKey || event.metaKey) &&
+        category === "Collège classique" ||
 
-        event.key.toLowerCase() === "k" &&
-
-        !document.querySelector("dialog[open]") &&
-
-        !document.getElementById("sidebar")
-            .classList.contains("active")
+        category === "Collèges pionniers"
 
     ) {
 
-        event.preventDefault();
+        levels = ["1AC","2AC","3AC"];
 
-        searchInput.focus();
+    } else if (category === "Lycée qualifiant") {
 
-    }
+        levels = ["TC","1BAC","2BAC"];
 
-    if (event.key === "Escape") {
+    } else if (category === "Tous enseignants") {
 
-        closeSearch();
+        levels = ["Tous niveaux"];
 
-        if (document.getElementById("sidebar")
-            .classList.contains("active")) {
+    } else {
 
-            closeMenu();
-
-        }
+        levels = levelOrder;
 
     }
 
-});
+    filters.level.replaceChildren();
 
-/* =========================================
-   FENÊTRES MODALES
-========================================= */
+    filters.level.add(
+        new Option("Tous les niveaux","")
+    );
 
-function showDialog(id) {
+    levels.forEach(level => {
 
-    document.querySelectorAll("dialog[open]").forEach(dialog => {
+        filters.level.add(
 
-        if (dialog.id !== id) {
+            new Option(
 
-            dialog.close();
+                level === "TC" ? "Tronc commun" : level,
 
-        }
+                level
+
+            )
+
+        );
 
     });
 
-    const dialog = document.getElementById(id);
+    if (levels.includes(previous)) {
 
-    if (!dialog.open) {
-
-        dialog.showModal();
+        filters.level.value = previous;
 
     }
 
 }
 
-function closeDialog(id) {
+/* ==========================================
+   05. FILTRAGE MULTICRITÈRE
+========================================== */
 
-    const dialog = document.getElementById(id);
+function getFilteredResources() {
 
-    if (dialog.open) {
+    const query = normalizeText(filters.search.value);
 
-        dialog.close();
+    const words = query.split(/\s+/).filter(Boolean);
+
+    const results = resources.filter(resource => {
+
+        const searchable = normalizeText(
+
+            resource.title + " " +
+
+            resource.description + " " +
+
+            resource.keywords + " " +
+
+            resource.category + " " +
+
+            resource.level + " " +
+
+            resource.type + " " +
+
+            resource.subject + " " +
+
+            resource.format
+
+        );
+
+        const matchesSearch = words.every(
+
+            word => searchable.includes(word)
+
+        );
+
+        return (
+
+            matchesSearch &&
+
+            (!filters.category.value ||
+             resource.category === filters.category.value) &&
+
+            (!filters.level.value ||
+             resource.level === filters.level.value) &&
+
+            (!filters.type.value ||
+             resource.type === filters.type.value) &&
+
+            (!filters.subject.value ||
+             resource.subject === filters.subject.value) &&
+
+            (!filters.semester.value ||
+             resource.semester === filters.semester.value)
+
+        );
+
+    });
+
+    if (filters.sort.value === "az") {
+
+        results.sort((a,b) =>
+
+            a.title.localeCompare(b.title,"fr")
+
+        );
+
+    } else if (filters.sort.value === "za") {
+
+        results.sort((a,b) =>
+
+            b.title.localeCompare(a.title,"fr")
+
+        );
+
+    } else if (filters.sort.value === "level") {
+
+        results.sort((a,b) =>
+
+            levelOrder.indexOf(a.level) -
+
+            levelOrder.indexOf(b.level)
+
+        );
+
+    } else {
+
+        results.sort((a,b) =>
+
+            b.date.localeCompare(a.date) || b.id-a.id
+
+        );
+
+    }
+
+    return results;
+
+}
+
+/* ==========================================
+   06. ICÔNES SELON LE FORMAT
+========================================== */
+
+function getResourceIcon(format) {
+
+    const icons = {
+
+        PDF: {
+            icon: "PDF",
+            className: "pdf"
+        },
+
+        PPTX: {
+            icon: "P",
+            className: "ppt"
+        },
+
+        DOCX: {
+            icon: "W",
+            className: "word"
+        },
+
+        XLSX: {
+            icon: "X",
+            className: "excel"
+        },
+
+        HTML: {
+            icon: "⚗",
+            className: ""
+        },
+
+        MP4: {
+            icon: "▶",
+            className: ""
+        }
+
+    };
+
+    return icons[format] || {
+
+        icon: "▤",
+
+        className: ""
+
+    };
+
+}
+
+/* ==========================================
+   07. AFFICHAGE DES RESSOURCES
+========================================== */
+
+function renderResources() {
+
+    const results = getFilteredResources();
+
+    const grid = $("resourcesGrid");
+
+    $("resultCount").innerHTML =
+
+        "<strong>" + results.length + "</strong> " +
+
+        (results.length === 1 ? "ressource" : "ressources") +
+
+        " sur " + resources.length;
+
+    grid.replaceChildren();
+
+    $("emptyState").hidden = results.length !== 0;
+
+    results.forEach(resource => {
+
+        const format = getResourceIcon(resource.format);
+
+        const card = document.createElement("article");
+
+        card.className = "resource-card";
+
+        card.innerHTML = `
+
+            <div class="resource-top">
+
+                <div class="resource-icon ${format.className}">
+
+                    ${format.icon}
+
+                </div>
+
+                <span class="resource-premium">
+
+                    ✦ PREMIUM
+
+                </span>
+
+            </div>
+
+            <div class="resource-category">
+
+                ${escapeHTML(resource.category)}
+
+            </div>
+
+            <h3>${escapeHTML(resource.title)}</h3>
+
+            <p>${escapeHTML(resource.description)}</p>
+
+            <div class="resource-meta">
+
+                <span>${escapeHTML(resource.level)}</span>
+
+                <span>${escapeHTML(resource.semester)}</span>
+
+                <span>${escapeHTML(resource.subject)}</span>
+
+                <span>${escapeHTML(resource.type)}</span>
+
+            </div>
+
+            <div class="resource-bottom">
+
+                <span class="resource-format">
+
+                    ${escapeHTML(resource.format)} · Démo
+
+                </span>
+
+                <button class="resource-button">
+
+                    Voir la fiche →
+
+                </button>
+
+            </div>
+
+        `;
+
+        card.querySelector(".resource-button")
+
+            .addEventListener("click",() => {
+
+                openResource(resource.id);
+
+            });
+
+        grid.appendChild(card);
+
+    });
+
+    renderActiveFilters();
+
+    updateQuickFilters();
+
+}
+
+/* ==========================================
+   08. FILTRES ACTIFS
+========================================== */
+
+function renderActiveFilters() {
+
+    const container = $("activeFilters");
+
+    container.replaceChildren();
+
+    const fields = [
+
+        ["search","Recherche"],
+
+        ["category","Catégorie"],
+
+        ["level","Niveau"],
+
+        ["type","Type"],
+
+        ["subject","Discipline"],
+
+        ["semester","Semestre"]
+
+    ];
+
+    fields.forEach(([key,label]) => {
+
+        const field = filters[key];
+
+        if (!field.value) return;
+
+        const chip = document.createElement("span");
+
+        chip.className = "filter-chip";
+
+        const displayValue =
+
+            field.tagName === "SELECT"
+
+            ? field.options[field.selectedIndex].text
+
+            : field.value;
+
+        const text = document.createElement("span");
+
+        text.textContent = label + " : " + displayValue;
+
+        const button = document.createElement("button");
+
+        button.textContent = "×";
+
+        button.setAttribute(
+
+            "aria-label",
+
+            "Supprimer le filtre " + label
+
+        );
+
+        button.addEventListener("click",() => {
+
+            field.value = "";
+
+            if (key === "category") {
+
+                filters.level.value = "";
+
+                updateLevels();
+
+            }
+
+            renderResources();
+
+        });
+
+        chip.append(text,button);
+
+        container.appendChild(chip);
+
+    });
+
+    container.hidden = !container.children.length;
+
+}
+
+function updateQuickFilters() {
+
+    document.querySelectorAll(".quick-filter")
+
+        .forEach(button => {
+
+            const active =
+
+                button.dataset.type === filters.type.value;
+
+            button.classList.toggle("active",active);
+
+            button.setAttribute("aria-pressed",String(active));
+
+        });
+
+}
+
+/* ==========================================
+   09. ACTIONS DE RECHERCHE
+========================================== */
+
+function resetFilters() {
+
+    filters.search.value = "";
+
+    filters.category.value = "";
+
+    filters.level.value = "";
+
+    filters.type.value = "";
+
+    filters.subject.value = "";
+
+    filters.semester.value = "";
+
+    filters.sort.value = "recent";
+
+    updateLevels();
+
+    renderResources();
+
+}
+
+function scrollToLibrary() {
+
+    $("bibliotheque").scrollIntoView({
+
+        behavior: "smooth"
+
+    });
+
+}
+
+function browseCategory(category) {
+
+    resetFilters();
+
+    filters.category.value = category;
+
+    updateLevels();
+
+    renderResources();
+
+    scrollToLibrary();
+
+}
+
+function browseLevel(category,level) {
+
+    resetFilters();
+
+    filters.category.value = category;
+
+    updateLevels();
+
+    filters.level.value = level;
+
+    renderResources();
+
+    scrollToLibrary();
+
+}
+
+function browseType(type) {
+
+    resetFilters();
+
+    filters.type.value = type;
+
+    renderResources();
+
+    scrollToLibrary();
+
+}
+
+function quickFilter(type) {
+
+    filters.type.value = type;
+
+    renderResources();
+
+}
+
+/* ==========================================
+   10. ÉVÉNEMENTS DES FILTRES
+========================================== */
+
+filters.search.addEventListener(
+
+    "input",
+
+    renderResources
+
+);
+
+filters.category.addEventListener("change",() => {
+
+    updateLevels();
+
+    renderResources();
+
+});
+
+[
+
+    filters.level,
+
+    filters.type,
+
+    filters.subject,
+
+    filters.semester,
+
+    filters.sort
+
+].forEach(field => {
+
+    field.addEventListener("change",renderResources);
+
+});
+
+$("globalSearchForm").addEventListener("submit",event => {
+
+    event.preventDefault();
+
+    const query = $("globalSearch").value.trim();
+
+    resetFilters();
+
+    filters.search.value = query;
+
+    renderResources();
+
+    scrollToLibrary();
+
+});
+
+/* ==========================================
+   11. APERÇU D'UNE RESSOURCE
+========================================== */
+
+function openResource(id) {
+
+    const resource = resources.find(
+
+        item => item.id === id
+
+    );
+
+    if (!resource) return;
+
+    showInfo(
+
+        resource.title,
+
+        resource.description +
+
+        "\n\nCatégorie : " + resource.category +
+
+        "\nNiveau : " + resource.level +
+
+        "\nSemestre : " + resource.semester +
+
+        "\nDiscipline : " + resource.subject +
+
+        "\nType : " + resource.type +
+
+        "\nFormat : " + resource.format,
+
+        "Fiche de démonstration. Le fichier sera ajouté " +
+
+        "avant l'ouverture du catalogue Premium."
+
+    );
+
+}
+
+/* ==========================================
+   12. MENU LATÉRAL
+========================================== */
+
+function openMenu() {
+
+    $("sidebar").inert = false;
+
+    $("sidebar").classList.add("active");
+
+    $("overlay").hidden = false;
+
+    $("menuButton").setAttribute("aria-expanded","true");
+
+    document.body.style.overflow = "hidden";
+
+    $("sidebar").querySelector(".close-button").focus();
+
+}
+
+function closeMenu() {
+
+    $("sidebar").classList.remove("active");
+
+    $("sidebar").inert = true;
+
+    $("overlay").hidden = true;
+
+    $("menuButton").setAttribute("aria-expanded","false");
+
+    document.body.style.overflow = "";
+
+    $("menuButton").focus();
+
+}
+
+document.querySelectorAll("#sidebar a").forEach(link => {
+
+    link.addEventListener("click",closeMenu);
+
+});
+
+document.addEventListener("keydown",event => {
+
+    if (
+
+        event.key === "Escape" &&
+
+        $("sidebar").classList.contains("active")
+
+    ) {
+
+        closeMenu();
+
+    }
+
+});
+
+/* ==========================================
+   13. LOGIN ET INSCRIPTION
+========================================== */
+
+function openAuth(mode) {
+
+    if (infoDialog.open) infoDialog.close();
+
+    switchAuth(mode);
+
+    if (!authDialog.open) {
+
+        authDialog.showModal();
+
+    }
+
+}
+
+function switchAuth(mode) {
+
+    const signup = mode === "signup";
+
+    $("authTitle").textContent =
+
+        signup ? "Créer un compte" : "Bienvenue";
+
+    $("nameGroup").hidden = !signup;
+
+    $("loginTab").classList.toggle("active",!signup);
+
+    $("signupTab").classList.toggle("active",signup);
+
+    $("authSubmit").textContent =
+
+        signup ? "Créer mon compte" : "Se connecter";
+
+    $("password").autocomplete =
+
+        signup ? "new-password" : "current-password";
+
+}
+
+$("authForm").addEventListener("submit",event => {
+
+    event.preventDefault();
+
+});
+
+/* ==========================================
+   14. FENÊTRES D'INFORMATION
+========================================== */
+
+function showInfo(title,text,notice = "") {
+
+    if (authDialog.open) authDialog.close();
+
+    $("infoTitle").textContent = title;
+
+    $("infoText").textContent = text;
+
+    $("infoText").style.whiteSpace = "pre-line";
+
+    $("infoNotice").textContent =
+
+        notice || "PhysiKenz est actuellement en développement.";
+
+    if (!infoDialog.open) {
+
+        infoDialog.showModal();
 
     }
 
@@ -3544,7 +4615,7 @@ function closeDialog(id) {
 
 document.querySelectorAll("dialog").forEach(dialog => {
 
-    dialog.addEventListener("click", event => {
+    dialog.addEventListener("click",event => {
 
         if (event.target !== dialog) return;
 
@@ -3570,93 +4641,13 @@ document.querySelectorAll("dialog").forEach(dialog => {
 
 });
 
-/* =========================================
-   LOGIN ET INSCRIPTION
-========================================= */
-
-function openAuth(mode) {
-
-    switchAuth(mode);
-
-    showDialog("authDialog");
-
-}
-
-function switchAuth(mode) {
-
-    const signup = mode === "signup";
-
-    document.getElementById("authTitle").textContent =
-
-        signup ? "Créer un compte" : "Bienvenue";
-
-    document.getElementById("nameGroup").hidden = !signup;
-
-    document.getElementById("loginTab")
-        .classList.toggle("active", !signup);
-
-    document.getElementById("signupTab")
-        .classList.toggle("active", signup);
-
-    document.getElementById("authSubmit").textContent =
-
-        signup ? "Créer mon compte" : "Se connecter";
-
-    document.getElementById("password").autocomplete =
-
-        signup ? "new-password" : "current-password";
-
-}
-
-document.getElementById("authForm")
-    .addEventListener("submit", event => {
-
-        event.preventDefault();
-
-    });
-
-/* =========================================
-   INFORMATIONS ET RESSOURCES
-========================================= */
-
-function showInformation(title, text, notice) {
-
-    document.getElementById("infoTitle").textContent = title;
-
-    document.getElementById("infoText").textContent = text;
-
-    document.getElementById("infoNotice").textContent = notice;
-
-    showDialog("infoDialog");
-
-}
-
-function openResource(id) {
-
-    const item = catalogue.find(resource => resource.id === id);
-
-    if (!item) return;
-
-    showInformation(
-
-        item.title,
-
-        item.description,
-
-        "Cet espace est en cours de préparation. " +
-        "Les ressources seront ajoutées progressivement."
-
-    );
-
-}
-
-/* =========================================
-   ABONNEMENTS
-========================================= */
+/* ==========================================
+   15. ABONNEMENTS
+========================================== */
 
 function renderPrices() {
 
-    const grid = document.getElementById("pricingGrid");
+    const grid = $("pricingGrid");
 
     grid.replaceChildren();
 
@@ -3670,94 +4661,63 @@ function renderPrices() {
 
             : "price-card";
 
-        const badge = document.createElement("span");
+        card.innerHTML = `
 
-        badge.className = "badge";
+            <span class="badge">
 
-        badge.textContent = plan.featured
+                ${plan.featured
+                    ? "MEILLEURE VALEUR"
+                    : plan.duration}
 
-            ? "MEILLEURE VALEUR"
+            </span>
 
-            : plan.duration;
+            <h3>${plan.name}</h3>
 
-        const title = document.createElement("h3");
+            <div class="price">
 
-        title.textContent = plan.name;
+                ${plan.price} <small>DH</small>
 
-        const price = document.createElement("div");
+            </div>
 
-        price.className = "price";
+            <p>${plan.duration} d'accès au catalogue Premium.</p>
 
-        price.append(document.createTextNode(plan.price + " "));
+            <ul>
 
-        const unit = document.createElement("small");
+                <li>✓ Ressources pédagogiques</li>
 
-        unit.textContent = "DH";
+                <li>✓ Simulations interactives</li>
 
-        price.appendChild(unit);
+                <li>✓ Contrôles et évaluations</li>
 
-        const description = document.createElement("p");
+                <li>✓ Fichiers Excel</li>
 
-        description.className = "price-description";
+                <li>✓ Catalogue Premium disponible</li>
 
-        description.textContent = plan.description;
+            </ul>
 
-        const features = document.createElement("ul");
+            <button class="btn ${plan.featured
+                ? "btn-primary"
+                : "btn-cyan"}">
 
-        [
+                Choisir cette formule
 
-            "✓ Ressources pédagogiques",
-            "✓ Laboratoire interactif",
-            "✓ Contrôles et évaluations",
-            "✓ Fichiers Excel",
-            "✓ Catalogue Premium disponible"
+            </button>
 
-        ].forEach(feature => {
+        `;
 
-            const li = document.createElement("li");
+        card.querySelector("button")
 
-            li.textContent = feature;
+            .addEventListener("click",() => {
 
-            features.appendChild(li);
+                selectPlan(plan.id);
 
-        });
-
-        const button = document.createElement("button");
-
-        button.className = plan.featured
-
-            ? "btn btn-primary full-width"
-
-            : "btn btn-light full-width";
-
-        button.type = "button";
-
-        button.textContent = "Choisir cette formule";
-
-        button.addEventListener("click", () => {
-
-            selectPlan(plan.id);
-
-        });
-
-        card.append(
-
-            badge,
-            title,
-            price,
-            description,
-            features,
-            button
-
-        );
+            });
 
         grid.appendChild(card);
 
     });
 
-    document.getElementById("launchPrice").textContent =
-
-        CONFIG.launchPrice;
+    $("launchPrice").textContent = CONFIG.launchPrice;
 
 }
 
@@ -3765,11 +4725,12 @@ function selectPlan(id) {
 
     if (id === "launch") {
 
-        showInformation(
+        showInfo(
 
             "Offre de lancement",
 
             CONFIG.launchPrice +
+
             " DH pour une année d'accès au catalogue Premium.",
 
             "Offre prévisionnelle. Aucun paiement n'est demandé."
@@ -3780,101 +4741,81 @@ function selectPlan(id) {
 
     }
 
-    const plan = CONFIG.plans.find(item => item.id === id);
+    const plan = CONFIG.plans.find(
+
+        item => item.id === id
+
+    );
 
     if (!plan) return;
 
-    showInformation(
+    showInfo(
 
         "Abonnement " + plan.name,
 
         plan.price + " DH pour " + plan.duration + " d'accès.",
 
-        "Les abonnements seront ouverts après " +
-        "la mise en place du système de paiement."
+        "Les abonnements seront ouverts après la mise en place " +
+
+        "du système sécurisé de paiement."
 
     );
 
 }
 
-/* =========================================
-   VIDÉO
-========================================= */
+/* ==========================================
+   16. VIDÉO ET CONTACT
+========================================== */
 
 function initializeVideo() {
 
-    const video = document.getElementById("introVideo");
+    if (!CONFIG.introVideo.trim()) return;
 
-    const placeholder =
-        document.getElementById("videoPlaceholder");
+    const video = $("introVideo");
 
-    if (CONFIG.introVideo.trim()) {
+    video.addEventListener("error",() => {
 
-        video.addEventListener("error", () => {
+        video.hidden = true;
 
-            video.hidden = true;
+        $("videoPlaceholder").hidden = false;
 
-            placeholder.hidden = false;
+    });
 
-        });
+    video.src = CONFIG.introVideo;
 
-        video.src = CONFIG.introVideo;
+    video.hidden = false;
 
-        video.hidden = false;
-
-        placeholder.hidden = true;
-
-    }
+    $("videoPlaceholder").hidden = true;
 
 }
-
-/* =========================================
-   CONTACT
-========================================= */
 
 function showContact() {
 
-    const message = CONFIG.contactEmail
-
-        ? "Adresse de contact : " + CONFIG.contactEmail
-
-        : "Notre adresse professionnelle sera ajoutée prochainement.";
-
-    showInformation(
+    showInfo(
 
         "Nous contacter",
 
-        message,
+        CONFIG.contactEmail
 
-        "PhysiKenz est actuellement en développement."
+        ? "Adresse professionnelle : " + CONFIG.contactEmail
 
-    );
-
-}
-
-function showPrivacy() {
-
-    showInformation(
-
-        "Confidentialité",
-
-        "Cette version ne collecte pas les identifiants, " +
-        "mots de passe ou informations personnelles des élèves.",
-
-        "Une politique de confidentialité complète sera publiée " +
-        "avant l'ouverture des comptes."
+        : "Notre adresse professionnelle sera ajoutée prochainement."
 
     );
 
 }
 
-/* =========================================
-   INITIALISATION
-========================================= */
+/* ==========================================
+   17. INITIALISATION
+========================================== */
 
-document.getElementById("currentYear").textContent =
+$("currentYear").textContent =
 
     new Date().getFullYear();
+
+updateLevels();
+
+renderResources();
 
 renderPrices();
 
