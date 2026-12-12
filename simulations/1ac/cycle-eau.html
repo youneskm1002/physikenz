@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KenzLab 3D — Le cycle de l'eau</title>
+<link rel="icon" href="../../logo.png">
+
+<style>
+:root{
+    --bg:#060D21;
+    --surface:#101C35;
+    --surface2:#172641;
+    --border:#2B4160;
+    --cyan:#5DE0E6;
+    --blue:#004BAD;
+    --text:#EDF6FF;
+    --muted:#A6BDD7;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Segoe UI",Arial,sans-serif;
+    line-height:1.6;
+}
+button,select,textarea{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+button:focus-visible,a:focus-visible{
+    outline:3px solid var(--cyan);
+    outline-offset:3px
+}
+a{text-decoration:none;color:inherit}
+[hidden]{display:none!important}
+.container{width:min(1450px,94%);margin:auto}
+header{
+    background:#07152F;
+    border-bottom:1px solid var(--border);
+    padding:16px 0
+}
+.header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    flex-wrap:wrap
+}
+.brand{display:flex;align-items:center;gap:13px}
+.brand img{width:52px;border-radius:12px}
+.brand h2{font-size:24px}
+.brand span{color:var(--cyan)}
+.brand small{color:var(--muted);font-size:11px}
+main{padding:30px 0;background:var(--bg)}
+main:fullscreen{overflow:auto}
+.badge{
+    display:inline-block;
+    background:#5DE0E615;
+    border:1px solid #5DE0E640;
+    color:var(--cyan);
+    padding:6px 12px;
+    border-radius:30px;
+    font-size:11px;
+    font-weight:750
+}
+h1{
+    font-size:clamp(28px,4vw,43px);
+    margin:12px 0;
+    letter-spacing:-1px
+}
+p{color:var(--muted)}
+.btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:11px 17px;
+    border-radius:10px;
+    border:1px solid var(--border);
+    background:var(--surface2);
+    color:white;
+    font-size:13px;
+    font-weight:700
+}
+.btn:hover:not(:disabled){border-color:var(--cyan)}
+.primary{background:var(--blue);border-color:var(--blue)}
+.cyan{background:var(--cyan);color:#07152F}
+.steps{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:10px;
+    margin:25px 0
+}
+.step{
+    background:var(--surface);
+    border:1px solid var(--border);
+    color:var(--muted);
+    padding:13px;
+    border-radius:12px;
+    text-align:left;
+    font-weight:650;
+    font-size:13px
+}
+.step strong{
+    color:var(--cyan);
+    display:block;
+    font-size:20px
+}
+.step.active{background:var(--blue);color:white}
+.panel{
+    border:1px solid var(--border);
+    background:var(--surface);
+    border-radius:18px;
+    padding:25px;
+    margin-bottom:20px
+}
+.panel h2{margin-bottom:15px;font-size:25px}
+.panel p{margin:12px 0}
+.question{
+    background:#004BAD25;
+    border-left:4px solid var(--cyan);
+    padding:20px;
+    margin:20px 0;
+    border-radius:10px;
+    font-size:19px
+}
+textarea{
+    width:100%;
+    min-height:130px;
+    background:var(--bg);
+    color:white;
+    border:1px solid var(--border);
+    padding:15px;
+    border-radius:12px;
+    margin:15px 0;
+    resize:vertical
+}
+.actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:20px
+}
+.lab-layout{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 310px;
+    gap:20px
+}
+.lab-main{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:18px;
+    overflow:hidden;
+    min-width:0
+}
+.toolbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    padding:13px;
+    flex-wrap:wrap
+}
+#viewer{
+    position:relative;
+    height:clamp(430px,65vh,720px);
+    background:#BAE3FA;
+    overflow:hidden
+}
+#viewer canvas{
+    display:block;
+    width:100%;
+    height:100%;
+    touch-action:none
+}
+.viewer-label{
+    position:absolute;
+    top:15px;
+    left:15px;
+    padding:8px 13px;
+    background:#07152FE0;
+    border-radius:20px;
+    color:white;
+    font-size:11px;
+    z-index:2;
+    pointer-events:none
+}
+#loading{
+    position:absolute;
+    inset:0;
+    display:grid;
+    place-content:center;
+    text-align:center;
+    background:#DCEFF8;
+    color:#07152F;
+    padding:25px;
+    z-index:3
+}
+.help{
+    position:absolute;
+    bottom:12px;
+    left:12px;
+    right:12px;
+    background:#07152FD9;
+    color:white;
+    padding:10px;
+    text-align:center;
+    border-radius:9px;
+    font-size:11px;
+    pointer-events:none
+}
+.status{padding:20px;min-height:90px}
+.status h3{color:var(--cyan);font-size:17px}
+.status p{font-size:13px;margin-top:7px}
+.controls{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:20px
+}
+.controls h3{margin-bottom:17px}
+.phase-button{
+    display:block;
+    text-align:left;
+    width:100%;
+    background:var(--surface2);
+    color:white;
+    border:1px solid var(--border);
+    padding:13px;
+    border-radius:10px;
+    margin:9px 0
+}
+.phase-button strong{display:block;font-size:14px}
+.phase-button small{color:var(--muted)}
+.phase-button.active{
+    border-color:var(--cyan);
+    background:#004BAD35
+}
+.controls .btn{width:100%;margin-top:9px}
+input[type=range]{width:100%;accent-color:var(--cyan)}
+.label{
+    display:block;
+    color:var(--muted);
+    font-size:12px;
+    font-weight:700;
+    margin-top:20px;
+    margin-bottom:8px
+}
+.progress{
+    background:var(--surface2);
+    height:6px;
+    border-radius:20px;
+    margin-top:12px;
+    overflow:hidden
+}
+#progressBar{height:100%;width:0;background:var(--cyan)}
+.table-wrap{
+    overflow-x:auto;
+    border:1px solid var(--border);
+    border-radius:12px;
+    margin:20px 0
+}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{
+    text-align:left;
+    padding:14px;
+    border-bottom:1px solid var(--border);
+    font-size:14px
+}
+th{background:var(--blue);color:white}
+tbody tr:nth-child(even){background:var(--surface2)}
+.result{
+    background:#5DE0E610;
+    border:1px solid #5DE0E650;
+    border-radius:15px;
+    padding:24px;
+    margin-top:20px
+}
+.result p{color:var(--text);font-size:17px}
+.cycle{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:15px;
+    padding:30px 0
+}
+.cycle div{
+    padding:20px;
+    background:var(--surface2);
+    border:1px solid var(--border);
+    border-radius:13px;
+    text-align:center;
+    font-weight:700
+}
+.cycle span{font-size:25px;color:var(--cyan)}
+fieldset{
+    border:1px solid var(--border);
+    border-radius:13px;
+    padding:18px;
+    margin:18px 0
+}
+legend{font-weight:700;padding:0 5px}
+fieldset label{
+    display:block;
+    background:var(--surface2);
+    padding:12px;
+    border-radius:8px;
+    margin-top:8px;
+    cursor:pointer
+}
+input[type=radio]{accent-color:var(--cyan);margin-right:8px}
+footer{
+    text-align:center;
+    border-top:1px solid var(--border);
+    padding:25px;
+    color:var(--muted);
+    font-size:12px
+}
+@media(max-width:950px){
+    .lab-layout{grid-template-columns:1fr}
+    .steps{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:550px){
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .panel{padding:17px}
+    #viewer{height:440px}
+}
+</style>
+
+<script type="importmap">
+{
+    "imports":{
+        "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+}
+</script>
+
+</head>
+<body>
+
+<header>
+<div class="container header">
+    <a class="brand" href="../../index.html">
+        <img src="../../logo.png" alt="PhysiKenz">
+        <div>
+            <h2>Kenz<span>Lab</span> 3D</h2>
+            <small>LABORATOIRE VIRTUEL INTERACTIF</small>
+        </div>
+    </a>
+    <a class="btn" href="../../index.html">
+        ← Retour à PhysiKenz
+    </a>
+</div>
+</header>
+
+<main id="application">
+<div class="container">
+
+<span class="badge">1AC</span>
+<span class="badge">SEMESTRE 1</span>
+<span class="badge">CHIMIE</span>
+<span class="badge">EXPÉRIENCE 02</span>
+
+<h1>Le cycle de l'eau dans la nature</h1>
+
+<p>
+    Chapitre : L'eau dans notre environnement —
+    Simulation tridimensionnelle
+</p>
+
+<nav class="steps">
+    <button class="step active" data-step="0">
+        <strong>01</strong>Situation de départ
+    </button>
+    <button class="step" data-step="1">
+        <strong>02</strong>Exploration 3D
+    </button>
+    <button class="step" data-step="2">
+        <strong>03</strong>Observations
+    </button>
+    <button class="step" data-step="3">
+        <strong>04</strong>Conclusion
+    </button>
+    <button class="step" data-step="4">
+        <strong>05</strong>Évaluation
+    </button>
+</nav>
+
+<!-- SITUATION DE DÉPART -->
+
+<section class="panel stage" id="stage0">
+
+    <span class="badge">DÉMARCHE D'INVESTIGATION</span>
+
+    <h2 style="margin-top:15px">
+        D'où vient l'eau de pluie ?
+    </h2>
+
+    <p>
+        Après une journée ensoleillée, les flaques d'eau
+        disparaissent progressivement. Quelques jours plus
+        tard, il peut pleuvoir à nouveau.
+    </p>
+
+    <div class="question">
+        Comment l'eau circule-t-elle dans la nature ?
+    </div>
+
+    <h3>Questions d'investigation</h3>
+
+    <p>1. Que devient l'eau sous l'action du Soleil ?</p>
+    <p>2. Comment se forment les nuages ?</p>
+    <p>3. Comment l'eau revient-elle vers les mers et les océans ?</p>
+
+    <label for="hypotheses">
+        Hypothèses proposées par les élèves :
+    </label>
+
+    <textarea id="hypotheses"
+        placeholder="Noter les propositions des élèves..."></textarea>
+
+    <button class="btn cyan" onclick="showStep(1)">
+        Observer le cycle en 3D →
+    </button>
+
+</section>
+
+<!-- LABORATOIRE 3D -->
+
+<section class="stage" id="stage1" hidden>
+
+<div class="lab-layout">
+
+    <div class="lab-main">
+
+        <div class="toolbar">
+            <strong>Environnement naturel 3D</strong>
+            <div class="actions" style="margin:0">
+                <button class="btn" id="cameraReset">
+                    Caméra
+                </button>
+                <button class="btn" id="fullscreen">
+                    ⛶ Plein écran
+                </button>
+            </div>
+        </div>
+
+        <div id="viewer">
+
+            <div id="loading">
+                Chargement de l'environnement 3D...
+            </div>
+
+            <div class="viewer-label">
+                ● KENZLAB — CYCLE DE L'EAU
+            </div>
+
+            <div class="help">
+                Glisser : tourner la caméra ·
+                Molette : zoom ·
+                Écran tactile : pincer pour zoomer
+            </div>
+
+        </div>
+
+        <div class="status">
+
+            <h3 id="phaseTitle">
+                Situation initiale
+            </h3>
+
+            <p id="phaseDescription" aria-live="polite">
+                Observez la mer, le relief et le Soleil.
+            </p>
+
+            <div class="progress">
+                <div id="progressBar"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <aside class="controls">
+
+        <h3>Contrôle de la simulation</h3>
+
+        <p style="font-size:12px">
+            Sélectionnez une étape du cycle.
+        </p>
+
+        <button class="phase-button" data-phase="0" disabled>
+            <strong>01 — Évaporation</strong>
+            <small>Eau liquide → vapeur d'eau</small>
+        </button>
+
+        <button class="phase-button" data-phase="1" disabled>
+            <strong>02 — Condensation</strong>
+            <small>Formation des nuages</small>
+        </button>
+
+        <button class="phase-button" data-phase="2" disabled>
+            <strong>03 — Précipitations</strong>
+            <small>Retour de l'eau vers le sol</small>
+        </button>
+
+        <button class="phase-button" data-phase="3" disabled>
+            <strong>04 — Ruissellement</strong>
+            <small>Retour vers la mer</small>
+        </button>
+
+        <label class="label" for="speed">
+            Vitesse de simulation
+        </label>
+
+        <input type="range" id="speed"
+            min=".5" max="2" step=".25" value="1">
+
+        <p id="speedValue">1×</p>
+
+        <button class="btn cyan" id="playAll" disabled>
+            ▶ Cycle complet
+        </button>
+
+        <button class="btn" id="pause" disabled>
+            ⏸ Pause
+        </button>
+
+        <button class="btn" id="reset" disabled>
+            ↻ Réinitialiser
+        </button>
+
+        <button class="btn primary" onclick="showStep(2)">
+            Observations →
+        </button>
+
+    </aside>
+
+</div>
+
+<p style="font-size:12px;margin-top:15px">
+    Modèle pédagogique : les particules et les flèches
+    matérialisent les déplacements de l'eau.
+    La vapeur d'eau réelle est invisible.
+    Les dimensions et les durées sont illustratives.
+</p>
+
+</section>
+
+<!-- OBSERVATIONS -->
+
+<section class="panel stage" id="stage2" hidden>
+
+<h2>Observations et interprétation</h2>
+
+<p>Observez les étapes réalisées, puis complétez oralement le tableau.</p>
+
+<div class="table-wrap">
+<table>
+    <thead>
+        <tr>
+            <th>Étape</th>
+            <th>Observation</th>
+            <th>Transformation ou déplacement</th>
+        </tr>
+    </thead>
+    <tbody id="observations"></tbody>
+</table>
+</div>
+
+<div class="question">
+    Pourquoi parle-t-on d'un cycle de l'eau ?
+</div>
+
+<div class="actions">
+    <button class="btn" onclick="showStep(1)">
+        ← Retour à la simulation
+    </button>
+
+    <button class="btn cyan" onclick="showStep(3)">
+        Formuler la conclusion →
+    </button>
+</div>
+
+</section>
+
+<!-- CONCLUSION -->
+
+<section class="panel stage" id="stage3" hidden>
+
+<h2>Le cycle naturel de l'eau</h2>
+
+<p>
+    L'eau circule continuellement entre la surface
+    de la Terre et l'atmosphère.
+</p>
+
+<button class="btn primary" id="conclusionButton"
+    onclick="toggleConclusion()">
+    Afficher la trace écrite
+</button>
+
+<div id="conclusion" hidden>
+
+    <div class="cycle">
+
+        <div>Évaporation</div>
+        <span>→</span>
+        <div>Condensation</div>
+        <span>→</span>
+        <div>Précipitations</div>
+        <span>→</span>
+        <div>Ruissellement</div>
+        <span>↻</span>
+
+    </div>
+
+    <div class="result">
+
+        <h3>À retenir</h3>
+
+        <p>
+            Sous l'action du Soleil, une partie de l'eau
+            liquide s'évapore et se transforme en vapeur d'eau.
+        </p>
+
+        <p>
+            En se refroidissant, la vapeur d'eau se condense
+            en fines gouttelettes qui participent à la
+            formation des nuages.
+        </p>
+
+        <p>
+            L'eau retombe sous forme de précipitations.
+            Une partie ruisselle vers les rivières et les mers,
+            tandis qu'une autre partie s'infiltre dans le sol.
+        </p>
+
+        <p>
+            L'ensemble de ces phénomènes constitue
+            le cycle de l'eau dans la nature.
+        </p>
+
+    </div>
+
+</div>
+
+<button class="btn cyan" style="margin-top:20px"
+    onclick="showStep(4)">
+    Passer à l'évaluation →
+</button>
+
+</section>
+
+<!-- ÉVALUATION -->
+
+<section class="panel stage" id="stage4" hidden>
+
+<h2>Évaluation formative</h2>
+
+<form id="quiz">
+
+<fieldset>
+    <legend>
+        1. Comment appelle-t-on le passage de l'eau
+        liquide à l'état gazeux ?
+    </legend>
+    <label><input required type="radio" name="q1" value="a">
+        La condensation
+    </label>
+    <label><input type="radio" name="q1" value="b">
+        L'évaporation
+    </label>
+    <label><input type="radio" name="q1" value="c">
+        La solidification
+    </label>
+</fieldset>
+
+<fieldset>
+    <legend>
+        2. La formation des gouttelettes des nuages
+        est liée principalement à :
+    </legend>
+    <label><input required type="radio" name="q2" value="a">
+        La condensation
+    </label>
+    <label><input type="radio" name="q2" value="b">
+        La fusion
+    </label>
+    <label><input type="radio" name="q2" value="c">
+        L'ébullition
+    </label>
+</fieldset>
+
+<fieldset>
+    <legend>
+        3. Le ruissellement correspond :
+    </legend>
+    <label><input required type="radio" name="q3" value="a">
+        Au passage de l'eau à l'état gazeux
+    </label>
+    <label><input type="radio" name="q3" value="b">
+        À la formation des nuages
+    </label>
+    <label><input type="radio" name="q3" value="c">
+        À l'écoulement de l'eau à la surface du sol
+    </label>
+</fieldset>
+
+<fieldset>
+    <legend>
+        4. Quelle est la principale source d'énergie
+        du cycle naturel de l'eau ?
+    </legend>
+    <label><input required type="radio" name="q4" value="a">
+        Le Soleil
+    </label>
+    <label><input type="radio" name="q4" value="b">
+        La Lune
+    </label>
+    <label><input type="radio" name="q4" value="c">
+        Les nuages
+    </label>
+</fieldset>
+
+<button type="submit" class="btn cyan">
+    Corriger les réponses
+</button>
+
+<button type="reset" class="btn">
+    Recommencer
+</button>
+
+</form>
+
+<div id="quizResult" class="result" hidden></div>
+
+<div class="actions">
+    <button class="btn" onclick="showStep(1)">
+        Revenir à la simulation
+    </button>
+    <a class="btn primary" href="../../index.html">
+        Retour à PhysiKenz
+    </a>
+</div>
+
+</section>
+
+</div>
+</main>
+
+<footer>
+    © PhysiKenz — KenzLab 3D · Expérience 02
+    <br>
+    Simulation pédagogique du cycle naturel de l'eau.
+</footer>
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+let currentStep=0;
+
+const completed=[false,false,false,false];
+
+const phases=[
+    {
+        title:"Évaporation",
+        description:"Sous l'action du Soleil, une partie de l'eau liquide se transforme en vapeur d'eau.",
+        observation:"L'eau passe progressivement à l'état gazeux.",
+        transformation:"Liquide → gaz"
+    },
+    {
+        title:"Condensation",
+        description:"En altitude, le refroidissement de l'air humide favorise la condensation et la formation des nuages.",
+        observation:"De fines gouttelettes d'eau forment un nuage.",
+        transformation:"Gaz → liquide"
+    },
+    {
+        title:"Précipitations",
+        description:"Lorsque les gouttelettes deviennent suffisamment grosses, elles peuvent tomber sous forme de pluie.",
+        observation:"Des gouttes d'eau tombent vers le sol.",
+        transformation:"Déplacement de l'eau liquide"
+    },
+    {
+        title:"Ruissellement",
+        description:"Une partie de l'eau s'écoule à la surface du sol vers les cours d'eau et la mer.",
+        observation:"L'eau s'écoule en suivant les pentes.",
+        transformation:"Déplacement de l'eau liquide"
+    }
+];
+
+function showStep(index){
+
+    currentStep=index;
+
+    document.querySelectorAll(".stage").forEach((s,i)=>{
+        s.hidden=i!==index;
+    });
+
+    document.querySelectorAll(".step").forEach((b,i)=>{
+        b.classList.toggle("active",i===index);
+    });
+
+    if(index===1){
+        requestAnimationFrame(()=>window.resizeLab?.());
+    }
+
+    if(index===2)renderObservations();
+
+    if(document.fullscreenElement){
+        $("application").scrollTop=0;
+    }else{
+        window.scrollTo({top:0,behavior:"smooth"});
+    }
+}
+
+document.querySelectorAll(".step").forEach(button=>{
+    button.onclick=()=>showStep(Number(button.dataset.step));
+});
+
+function renderObservations(){
+
+    $("observations").replaceChildren();
+
+    phases.forEach((phase,i)=>{
+
+        const row=document.createElement("tr");
+
+        [
+            phase.title,
+            completed[i]?phase.observation:"Étape non réalisée",
+            completed[i]?phase.transformation:"À déterminer"
+        ].forEach(text=>{
+
+            const cell=document.createElement("td");
+            cell.textContent=text;
+            row.appendChild(cell);
+
+        });
+
+        $("observations").appendChild(row);
+    });
+}
+
+function toggleConclusion(){
+
+    $("conclusion").hidden=!$("conclusion").hidden;
+
+    $("conclusionButton").textContent=
+        $("conclusion").hidden?
+        "Afficher la trace écrite":
+        "Masquer la trace écrite";
+}
+
+$("fullscreen").onclick=async()=>{
+
+    try{
+        if(document.fullscreenElement){
+            await document.exitFullscreen();
+        }else{
+            await $("application").requestFullscreen();
+        }
+    }catch{
+        $("phaseDescription").textContent=
+            "Le plein écran n'est pas disponible.";
+    }
+};
+
+$("speed").oninput=()=>{
+    $("speedValue").textContent=$("speed").value+"×";
+};
+
+$("quiz").onsubmit=event=>{
+
+    event.preventDefault();
+
+    const form=new FormData(event.target);
+    const correct=["b","a","c","a"];
+
+    const explanations=[
+        "L'évaporation est le passage de l'état liquide à l'état gazeux.",
+        "La condensation forme de fines gouttelettes d'eau.",
+        "Le ruissellement est l'écoulement de l'eau à la surface du sol.",
+        "Le Soleil fournit l'énergie nécessaire à l'évaporation."
+    ];
+
+    let score=0;
+
+    const result=$("quizResult");
+    result.replaceChildren();
+
+    const title=document.createElement("h3");
+    result.appendChild(title);
+
+    correct.forEach((answer,i)=>{
+
+        const valid=form.get("q"+(i+1))===answer;
+
+        if(valid)score++;
+
+        const p=document.createElement("p");
+
+        p.textContent=
+            `Question ${i+1} : ${valid?"✓ Correct":"✗ Incorrect"} — ${explanations[i]}`;
+
+        result.appendChild(p);
+    });
+
+    title.textContent="Résultat : "+score+"/4";
+    result.hidden=false;
+};
+
+$("quiz").onreset=()=>{
+    $("quizResult").hidden=true;
+};
+
+renderObservations();
+
+</script>
+
+<!-- MOTEUR GRAPHIQUE 3D -->
+
+<script type="module">
+
+async function init(){
+
+const THREE=await import("three");
+
+const {OrbitControls}=await import(
+    "three/addons/controls/OrbitControls.js"
+);
+
+const viewer=$("viewer");
+
+const scene=new THREE.Scene();
+
+scene.background=new THREE.Color(0xB6E1F8);
+
+scene.fog=new THREE.Fog(0xB6E1F8,32,65);
+
+const camera=new THREE.PerspectiveCamera(
+    42,1,.1,120
+);
+
+const renderer=new THREE.WebGLRenderer({
+    antialias:true
+});
+
+renderer.setPixelRatio(
+    Math.min(devicePixelRatio,2)
+);
+
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.15;
+
+viewer.appendChild(renderer.domElement);
+
+const orbit=new OrbitControls(
+    camera,renderer.domElement
+);
+
+orbit.enableDamping=true;
+orbit.minDistance=7;
+orbit.maxDistance=38;
+orbit.maxPolarAngle=Math.PI/2.05;
+
+function resetCamera(){
+    camera.position.set(13,12,21);
+    orbit.target.set(0,2,0);
+    orbit.update();
+}
+
+resetCamera();
+
+scene.add(new THREE.HemisphereLight(
+    0xFFFFFF,0x7799AA,2.4
+));
+
+const sunlight=new THREE.DirectionalLight(
+    0xFFF0BE,3.1
+);
+
+sunlight.position.set(-9,14,7);
+sunlight.castShadow=true;
+
+sunlight.shadow.mapSize.set(2048,2048);
+
+sunlight.shadow.camera.left=-14;
+sunlight.shadow.camera.right=14;
+sunlight.shadow.camera.top=14;
+sunlight.shadow.camera.bottom=-14;
+sunlight.shadow.normalBias=.03;
+
+scene.add(sunlight);
+
+function mat(color,roughness=.7){
+
+    return new THREE.MeshStandardMaterial({
+        color,roughness
+    });
+}
+
+function mesh(geometry,material,x,y,z,parent=scene){
+
+    const m=new THREE.Mesh(geometry,material);
+
+    m.position.set(x,y,z);
+    m.castShadow=true;
+    m.receiveShadow=true;
+
+    parent.add(m);
+    return m;
+}
+
+/* SOCLE */
+
+mesh(
+    new THREE.BoxGeometry(19,1,12),
+    mat(0x735D43),
+    0,-.65,0
+);
+
+/* OCÉAN */
+
+const oceanMaterial=new THREE.MeshPhysicalMaterial({
+    color:0x087FB8,
+    roughness:.22,
+    metalness:.1,
+    clearcoat:.8
+});
+
+const ocean=mesh(
+    new THREE.PlaneGeometry(8.5,11.8,48,48),
+    oceanMaterial,
+    -5.15,.03,0
+);
+
+ocean.rotation.x=-Math.PI/2;
+
+const wavePositions=ocean.geometry.attributes.position;
+
+const originalWave=Float32Array.from(
+    wavePositions.array
+);
+
+/* TERRAIN */
+
+function height(x,z){
+
+    const mountain1=4.7*Math.exp(
+        -((x-5.5)**2/5+(z+1.7)**2/5)
+    );
+
+    const mountain2=2.6*Math.exp(
+        -((x-5)**2/6+(z-2.5)**2/6)
+    );
+
+    const coast=Math.max(0,Math.min(1,(x+.9)/2));
+
+    return .09+coast*(mountain1+mountain2+.2);
+}
+
+const terrainGeometry=new THREE.PlaneGeometry(
+    10.4,11.8,85,85
+);
+
+terrainGeometry.rotateX(-Math.PI/2);
+
+const positions=terrainGeometry.attributes.position;
+
+const colors=[];
+
+for(let i=0;i<positions.count;i++){
+
+    const x=positions.getX(i)+4.3;
+    const z=positions.getZ(i);
+    const y=height(x,z);
+
+    positions.setXYZ(i,x,y,z);
+
+    let color;
+
+    if(x<-.4){
+        color=new THREE.Color(0xE1C58B);
+    }else if(y<1.1){
+        color=new THREE.Color(0x72AD54);
+    }else if(y<2.8){
+        color=new THREE.Color(0x508446);
+    }else if(y<4){
+        color=new THREE.Color(0x84918A);
+    }else{
+        color=new THREE.Color(0xECF4F5);
+    }
+
+    colors.push(color.r,color.g,color.b);
+}
+
+terrainGeometry.setAttribute(
+    "color",
+    new THREE.Float32BufferAttribute(colors,3)
+);
+
+terrainGeometry.computeVertexNormals();
+
+mesh(
+    terrainGeometry,
+    new THREE.MeshStandardMaterial({
+        vertexColors:true,
+        roughness:.95
+    }),
+    0,0,0
+);
+
+/* RIVIÈRE */
+
+const riverPoints=[];
+
+for(let i=0;i<=75;i++){
+
+    const t=i/75;
+
+    const x=5.7-7.1*t;
+
+    const z=-1.7+2.8*t+
+        .85*Math.sin(t*Math.PI*2);
+
+    riverPoints.push(
+        new THREE.Vector3(
+            x,height(x,z)+.09,z
+        )
+    );
+}
+
+const riverCurve=new THREE.CatmullRomCurve3(
+    riverPoints
+);
+
+mesh(
+    new THREE.TubeGeometry(
+        riverCurve,100,.12,8,false
+    ),
+    new THREE.MeshStandardMaterial({
+        color:0x41B9E6,
+        roughness:.26
+    }),
+    0,0,0
+);
+
+/* ARBRES */
+
+let seed=42;
+
+function random(){
+    seed=(seed*1664525+1013904223)>>>0;
+    return seed/4294967296;
+}
+
+for(let i=0;i<55;i++){
+
+    const x=.5+random()*8;
+    const z=-5.3+random()*10.6;
+    const y=height(x,z);
+
+    if(y>2.9)continue;
+
+    if(riverPoints.some(p=>
+        Math.hypot(p.x-x,p.z-z)<.4
+    ))continue;
+
+    const size=.25+random()*.4;
+
+    mesh(
+        new THREE.CylinderGeometry(.035,.06,size,8),
+        mat(0x765138),
+        x,y+size/2,z
+    );
+
+    mesh(
+        new THREE.ConeGeometry(size*.45,size,12),
+        mat(0x256744),
+        x,y+size,z
+    );
+}
+
+/* SOLEIL */
+
+const sun=mesh(
+    new THREE.SphereGeometry(1,48,32),
+    new THREE.MeshBasicMaterial({
+        color:0xFFCF4E
+    }),
+    -7,9,-3
+);
+
+sun.castShadow=false;
+
+const halo=mesh(
+    new THREE.SphereGeometry(1.22,32,24),
+    new THREE.MeshBasicMaterial({
+        color:0xFFE68A,
+        transparent:true,
+        opacity:.17,
+        depthWrite:false
+    }),
+    -7,9,-3
+);
+
+halo.castShadow=false;
+
+/* NUAGES */
+
+const cloud=new THREE.Group();
+
+scene.add(cloud);
+
+const cloudMaterial=mat(0xF7FCFF,.95);
+
+[
+    [-1,.1,0,.85],
+    [-.4,.4,.05,1.1],
+    [.5,.25,0,1],
+    [1.2,.05,0,.75],
+    [0,0,.5,.85],
+    [.4,0,-.6,.8]
+].forEach(([x,y,z,s])=>{
+
+    mesh(
+        new THREE.SphereGeometry(s,24,18),
+        cloudMaterial,
+        x,y,z,cloud
+    );
+});
+
+cloud.position.set(-2,7,-1);
+cloud.scale.setScalar(.15);
+cloud.visible=false;
+
+/* PARTICULES D'ÉVAPORATION */
+
+const vapor=[];
+
+for(let i=0;i<45;i++){
+
+    const object=mesh(
+        new THREE.SphereGeometry(.065,12,10),
+        new THREE.MeshBasicMaterial({
+            color:0xE6FFFF,
+            transparent:true,
+            opacity:.8
+        }),
+        0,0,0
+    );
+
+    object.visible=false;
+    object.castShadow=false;
+
+    vapor.push({
+        object,
+        offset:random(),
+        x:-8+random()*5,
+        z:-2.5+random()*5
+    });
+}
+
+/* PLUIE */
+
+const rain=[];
+
+for(let i=0;i<85;i++){
+
+    const object=mesh(
+        new THREE.CylinderGeometry(.019,.019,.35,6),
+        new THREE.MeshBasicMaterial({
+            color:0x1684D3,
+            transparent:true,
+            opacity:.8
+        }),
+        0,0,0
+    );
+
+    object.visible=false;
+    object.castShadow=false;
+
+    rain.push({
+        object,
+        x:3+random()*5,
+        z:-3+random()*5,
+        offset:random()
+    });
+}
+
+/* PARTICULES DE RUISSELLEMENT */
+
+const flowing=[];
+
+for(let i=0;i<22;i++){
+
+    const object=mesh(
+        new THREE.SphereGeometry(.115,12,10),
+        new THREE.MeshBasicMaterial({
+            color:0xB7F4FF
+        }),
+        0,0,0
+    );
+
+    object.castShadow=false;
+    object.visible=false;
+
+    flowing.push(object);
+}
+
+/* CONTRÔLE DES PHASES */
+
+let phase=-1;
+let elapsed=0;
+let paused=false;
+let automatic=false;
+let running=false;
+
+const duration=[7,6,7,7];
+
+function hideParticles(){
+
+    vapor.forEach(p=>p.object.visible=false);
+    rain.forEach(p=>p.object.visible=false);
+    flowing.forEach(p=>p.visible=false);
+}
+
+function updateButtons(){
+
+    document.querySelectorAll(".phase-button")
+        .forEach((button,i)=>{
+
+            button.classList.toggle("active",i===phase);
+
+            button.setAttribute(
+                "aria-pressed",String(i===phase)
+            );
+        });
+
+    $("pause").disabled=!running;
+
+    $("pause").textContent=paused?
+        "▶ Reprendre":"⏸ Pause";
+}
+
+function startPhase(index,auto=false){
+
+    phase=index;
+    elapsed=0;
+    paused=false;
+    automatic=auto;
+    running=true;
+
+    hideParticles();
+
+    cloud.visible=index>0;
+
+    cloud.position.set(
+        index>=2?5:-2,7,-1
+    );
+
+    cloud.scale.setScalar(
+        index===1?.15:1
+    );
+
+    $("phaseTitle").textContent=phases[index].title;
+
+    $("phaseDescription").textContent=
+        phases[index].description;
+
+    $("progressBar").style.width="0%";
+
+    updateButtons();
+}
+
+function finishPhase(){
+
+    completed[phase]=true;
+
+    renderObservations();
+
+    if(automatic && phase<3){
+
+        startPhase(phase+1,true);
+
+    }else{
+
+        running=false;
+
+        hideParticles();
+
+        $("progressBar").style.width="100%";
+
+        $("phaseDescription").textContent=
+            phases[phase].description+
+            " — Étape terminée.";
+
+        updateButtons();
+    }
+}
+
+function reset(){
+
+    phase=-1;
+    elapsed=0;
+    running=false;
+    paused=false;
+    automatic=false;
+
+    completed.fill(false);
+
+    hideParticles();
+
+    cloud.visible=false;
+    cloud.position.set(-2,7,-1);
+
+    $("phaseTitle").textContent="Situation initiale";
+
+    $("phaseDescription").textContent=
+        "Observez la mer, le relief et le Soleil.";
+
+    $("progressBar").style.width="0%";
+
+    renderObservations();
+    updateButtons();
+}
+
+document.querySelectorAll(".phase-button")
+    .forEach(button=>{
+
+        button.disabled=false;
+
+        button.onclick=()=>startPhase(
+            Number(button.dataset.phase)
+        );
+    });
+
+$("playAll").disabled=false;
+$("reset").disabled=false;
+
+$("playAll").onclick=()=>{
+    reset();
+    startPhase(0,true);
+};
+
+$("reset").onclick=reset;
+
+$("pause").onclick=()=>{
+    if(!running)return;
+    paused=!paused;
+    updateButtons();
+};
+
+$("cameraReset").onclick=resetCamera;
+
+/* ANIMATIONS */
+
+function animatePhase(dt){
+
+    if(!running||paused)return;
+
+    elapsed+=dt*Number($("speed").value);
+
+    const t=Math.min(1,elapsed/duration[phase]);
+
+    $("progressBar").style.width=(t*100)+"%";
+
+    if(phase===0){
+
+        vapor.forEach(p=>{
+
+            const u=(elapsed*.27+p.offset)%1;
+
+            p.object.visible=true;
+
+            p.object.position.set(
+                p.x+1.8*u,
+                .25+6.3*u,
+                p.z
+            );
+        });
+
+    }
+
+    if(phase===1){
+
+        cloud.visible=true;
+
+        cloud.scale.setScalar(.15+.85*t);
+
+        vapor.forEach(p=>{
+
+            const u=(elapsed*.25+p.offset)%1;
+
+            p.object.visible=true;
+
+            p.object.position.set(
+                THREE.MathUtils.lerp(p.x,-2,u),
+                THREE.MathUtils.lerp(2,7,u),
+                THREE.MathUtils.lerp(p.z,-1,u)
+            );
+        });
+
+        cloud.position.x=-2+7*t;
+
+    }
+
+    if(phase===2){
+
+        cloud.visible=true;
+
+        rain.forEach(p=>{
+
+            const u=(elapsed*.65+p.offset)%1;
+
+            const ground=height(p.x,p.z);
+
+            p.object.position.set(
+                p.x,
+                6.7-u*(6.7-ground),
+                p.z
+            );
+
+            p.object.visible=true;
+
+        });
+    }
+
+    if(phase===3){
+
+        flowing.forEach((object,i)=>{
+
+            const u=(elapsed*.23+i/flowing.length)%1;
+
+            object.position.copy(
+                riverCurve.getPoint(u)
+            );
+
+            object.position.y+=.04;
+
+            object.visible=true;
+        });
+    }
+
+    if(t>=1)finishPhase();
+}
+
+/* RENDERER */
+
+function resize(){
+
+    const w=viewer.clientWidth;
+    const h=viewer.clientHeight;
+
+    if(!w||!h)return;
+
+    camera.aspect=w/h;
+
+    camera.fov=camera.aspect<1?65:42;
+
+    camera.updateProjectionMatrix();
+
+    renderer.setSize(w,h,false);
+}
+
+window.resizeLab=resize;
+
+new ResizeObserver(resize).observe(viewer);
+
+window.addEventListener("resize",resize);
+
+document.addEventListener("fullscreenchange",resize);
+
+let last=performance.now();
+let time=0;
+
+function animate(now){
+
+    requestAnimationFrame(animate);
+
+    const dt=Math.min(.05,(now-last)/1000);
+
+    last=now;
+
+    if(currentStep!==1)return;
+
+    if(!paused){
+
+        time+=dt;
+
+        for(let i=0;i<wavePositions.count;i++){
+
+            const x=originalWave[i*3];
+            const y=originalWave[i*3+1];
+
+            wavePositions.setZ(
+                i,
+                .025*Math.sin(x*2+time*1.8)+
+                .018*Math.sin(y*2.8+time)
+            );
+        }
+
+        wavePositions.needsUpdate=true;
+
+        ocean.geometry.computeVertexNormals();
+    }
+
+    orbit.update();
+
+    animatePhase(dt);
+
+    renderer.render(scene,camera);
+}
+
+$("loading").hidden=true;
+
+requestAnimationFrame(animate);
+
+reset();
+
+}
+
+init().catch(error=>{
+
+    console.error(error);
+
+    $("loading").textContent=
+        "Impossible de charger le moteur 3D. Vérifiez Internet et la compatibilité WebGL de votre navigateur.";
+
+});
+
+</script>
+
+</body>
+</html>
