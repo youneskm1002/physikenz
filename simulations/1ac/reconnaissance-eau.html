@@ -1,0 +1,3017 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>KenzLab 3D — Reconnaissance de l'eau</title>
+
+<link rel="icon" href="../../logo.png">
+
+<style>
+
+:root {
+    --blue:#004BAD;
+    --cyan:#5DE0E6;
+    --navy:#07152F;
+    --background:#060D21;
+    --surface:#101C35;
+    --surface2:#172641;
+    --border:#2B4160;
+    --text:#EDF6FF;
+    --muted:#A6BDD7;
+    --green:#66DFB1;
+}
+
+* {
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body {
+    background:var(--background);
+    color:var(--text);
+    font-family:"Segoe UI",Arial,sans-serif;
+    line-height:1.6;
+}
+
+button,input,textarea,select {
+    font:inherit;
+}
+
+button {
+    cursor:pointer;
+}
+
+button:disabled {
+    opacity:.45;
+    cursor:not-allowed;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline:3px solid var(--cyan);
+    outline-offset:3px;
+}
+
+a {
+    color:inherit;
+    text-decoration:none;
+}
+
+[hidden] {
+    display:none !important;
+}
+
+.container {
+    width:min(1500px,95%);
+    margin:auto;
+}
+
+header {
+    background:var(--navy);
+    border-bottom:1px solid var(--border);
+    padding:16px 0;
+}
+
+.header-content {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.brand {
+    display:flex;
+    align-items:center;
+    gap:13px;
+}
+
+.brand img {
+    width:55px;
+    height:55px;
+    border-radius:13px;
+}
+
+.brand h2 {
+    font-size:23px;
+}
+
+.brand span {
+    color:var(--cyan);
+}
+
+.brand p {
+    font-size:11px;
+    color:var(--muted);
+    letter-spacing:1px;
+}
+
+.btn {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:12px 19px;
+    border:1px solid var(--border);
+    background:var(--surface2);
+    color:white;
+    border-radius:10px;
+    font-size:13px;
+    font-weight:700;
+    transition:.2s;
+}
+
+.btn:hover:not(:disabled) {
+    border-color:var(--cyan);
+}
+
+.btn-primary {
+    background:var(--blue);
+    border-color:var(--blue);
+}
+
+.btn-cyan {
+    background:var(--cyan);
+    color:var(--navy);
+    border-color:var(--cyan);
+}
+
+.btn-danger {
+    color:#FFB0B0;
+}
+
+.badge {
+    display:inline-block;
+    background:#5DE0E615;
+    color:var(--cyan);
+    border:1px solid #5DE0E640;
+    padding:6px 12px;
+    border-radius:30px;
+    font-size:11px;
+    font-weight:750;
+}
+
+main {
+    padding:30px 0;
+    background:var(--background);
+}
+
+main:fullscreen {
+    overflow:auto;
+    width:100%;
+    height:100%;
+}
+
+.introduction {
+    margin-bottom:25px;
+}
+
+.introduction h1 {
+    font-size:clamp(27px,4vw,43px);
+    letter-spacing:-1px;
+    margin:12px 0 5px;
+}
+
+.introduction p {
+    color:var(--muted);
+    font-size:14px;
+}
+
+.tags {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+}
+
+/* NAVIGATION PÉDAGOGIQUE */
+
+.steps {
+    display:grid;
+    grid-template-columns:repeat(6,minmax(0,1fr));
+    gap:9px;
+    margin:25px 0;
+}
+
+.step {
+    background:var(--surface);
+    color:var(--muted);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:12px;
+    text-align:left;
+    font-size:12px;
+    font-weight:700;
+}
+
+.step span {
+    display:block;
+    font-size:19px;
+    color:var(--cyan);
+    margin-bottom:4px;
+}
+
+.step.active {
+    background:#004BAD;
+    color:white;
+    border-color:#438CE0;
+}
+
+/* PANNEAUX */
+
+.panel {
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:25px;
+    margin-bottom:20px;
+}
+
+.panel h2 {
+    font-size:24px;
+    margin-bottom:12px;
+}
+
+.panel h3 {
+    margin-bottom:10px;
+}
+
+.panel p {
+    color:var(--muted);
+    margin-bottom:14px;
+}
+
+.question-box {
+    background:#004BAD20;
+    border-left:4px solid var(--cyan);
+    border-radius:10px;
+    padding:20px;
+    margin:18px 0;
+    font-size:19px;
+    font-weight:650;
+}
+
+.situation-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    margin:20px 0;
+}
+
+.situation-card {
+    border:1px solid var(--border);
+    border-radius:14px;
+    background:var(--surface2);
+    padding:25px 15px;
+    text-align:center;
+}
+
+.situation-icon {
+    font-size:48px;
+    display:block;
+    margin-bottom:10px;
+}
+
+.situation-card small {
+    color:var(--muted);
+}
+
+textarea {
+    width:100%;
+    min-height:130px;
+    resize:vertical;
+    border:1px solid var(--border);
+    border-radius:12px;
+    background:var(--background);
+    color:var(--text);
+    padding:15px;
+    margin:12px 0;
+}
+
+.hypothesis-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    margin:20px 0;
+}
+
+.hypothesis-grid label {
+    display:block;
+    font-weight:700;
+    margin-bottom:8px;
+}
+
+select {
+    width:100%;
+    padding:11px;
+    border:1px solid var(--border);
+    border-radius:9px;
+    background:var(--background);
+    color:var(--text);
+    color-scheme:dark;
+}
+
+/* LABORATOIRE 3D */
+
+.lab-layout {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 310px;
+    gap:20px;
+}
+
+.lab-main {
+    min-width:0;
+    overflow:hidden;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:18px;
+}
+
+.lab-toolbar {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding:15px;
+    flex-wrap:wrap;
+}
+
+.lab-toolbar strong {
+    font-size:14px;
+}
+
+.toolbar-actions {
+    display:flex;
+    flex-wrap:wrap;
+    gap:7px;
+}
+
+.toolbar-actions .btn {
+    padding:9px 12px;
+    font-size:12px;
+}
+
+#viewer {
+    position:relative;
+    height:clamp(400px,61vh,680px);
+    background:#DCEAF5;
+    overflow:hidden;
+}
+
+#viewer canvas {
+    display:block;
+    width:100%;
+    height:100%;
+    touch-action:none;
+}
+
+.viewer-badge {
+    position:absolute;
+    top:15px;
+    left:15px;
+    z-index:2;
+    padding:7px 12px;
+    background:#07152FE6;
+    color:white;
+    font-size:10px;
+    font-weight:750;
+    letter-spacing:1px;
+    border-radius:20px;
+    pointer-events:none;
+}
+
+#loading {
+    position:absolute;
+    inset:0;
+    display:grid;
+    place-content:center;
+    text-align:center;
+    padding:25px;
+    background:#E6F0F8;
+    color:var(--navy);
+    z-index:3;
+}
+
+.viewer-help {
+    position:absolute;
+    bottom:12px;
+    left:12px;
+    right:12px;
+    color:#DCEFFF;
+    background:#07152FD9;
+    padding:9px 13px;
+    border-radius:9px;
+    font-size:11px;
+    text-align:center;
+    pointer-events:none;
+}
+
+.lab-bottom {
+    padding:17px;
+    border-top:1px solid var(--border);
+}
+
+.progress-track {
+    height:6px;
+    border-radius:20px;
+    background:var(--surface2);
+    overflow:hidden;
+    margin-top:13px;
+}
+
+.progress-bar {
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,var(--blue),var(--cyan));
+}
+
+#experimentStatus {
+    min-height:45px;
+    font-size:13px;
+    color:var(--muted);
+}
+
+.controls {
+    border:1px solid var(--border);
+    border-radius:18px;
+    background:var(--surface);
+    padding:20px;
+}
+
+.controls h3 {
+    font-size:17px;
+    margin-bottom:14px;
+}
+
+.control-label {
+    font-size:11px;
+    font-weight:750;
+    text-transform:uppercase;
+    color:var(--muted);
+    letter-spacing:1px;
+    margin:20px 0 9px;
+}
+
+.sample {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    width:100%;
+    padding:13px;
+    border:1px solid var(--border);
+    border-radius:11px;
+    background:var(--surface2);
+    color:white;
+    text-align:left;
+    margin-bottom:9px;
+}
+
+.sample.active {
+    border-color:var(--cyan);
+    background:#004BAD38;
+}
+
+.sample-color {
+    width:34px;
+    height:34px;
+    border-radius:10px;
+    flex-shrink:0;
+}
+
+.sample strong {
+    font-size:14px;
+}
+
+.sample small {
+    display:block;
+    font-size:11px;
+    color:var(--muted);
+}
+
+.sample-status {
+    margin-left:auto;
+    font-size:17px;
+    color:var(--green);
+}
+
+.control-buttons {
+    display:grid;
+    gap:9px;
+}
+
+.control-buttons button {
+    width:100%;
+}
+
+input[type=range] {
+    width:100%;
+    accent-color:var(--cyan);
+}
+
+.speed-line {
+    display:flex;
+    justify-content:space-between;
+    font-size:12px;
+    color:var(--muted);
+}
+
+.materials {
+    margin-top:20px;
+    padding:14px;
+    background:var(--background);
+    border-radius:11px;
+    font-size:12px;
+    color:var(--muted);
+}
+
+.materials p {
+    margin-top:7px;
+}
+
+.safety {
+    padding:15px;
+    background:#D9A33B12;
+    border:1px solid #D9A33B45;
+    border-radius:11px;
+    color:#F7DCA2;
+    font-size:12px;
+    margin-top:20px;
+}
+
+/* OBSERVATIONS */
+
+.table-wrapper {
+    overflow-x:auto;
+    border:1px solid var(--border);
+    border-radius:12px;
+    margin:20px 0;
+}
+
+table {
+    border-collapse:collapse;
+    width:100%;
+    min-width:620px;
+    font-size:14px;
+}
+
+th,td {
+    padding:15px;
+    text-align:left;
+    border-bottom:1px solid var(--border);
+}
+
+th {
+    background:#004BAD;
+    color:white;
+}
+
+tbody tr:nth-child(even) {
+    background:var(--surface2);
+}
+
+.color-swatch {
+    display:inline-block;
+    width:19px;
+    height:19px;
+    vertical-align:middle;
+    border-radius:5px;
+    margin-right:8px;
+    border:1px solid #8DAAC6;
+}
+
+.success {
+    color:var(--green);
+    font-weight:750;
+}
+
+.result-box {
+    border:1px solid #5DE0E655;
+    background:#5DE0E610;
+    padding:25px;
+    border-radius:14px;
+    margin:20px 0;
+}
+
+.result-box p {
+    color:var(--text);
+    margin-bottom:0;
+    font-size:18px;
+}
+
+.transformation {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:22px;
+    padding:25px 0;
+}
+
+.chemical-sample {
+    background:var(--surface2);
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:18px;
+    min-width:145px;
+    text-align:center;
+}
+
+.powder {
+    width:85px;
+    height:50px;
+    margin:15px auto;
+    border-radius:50%;
+    box-shadow:inset 0 -7px 12px #0002;
+}
+
+.powder-white {
+    background:#FFFFFF;
+}
+
+.powder-blue {
+    background:#237CD8;
+}
+
+.arrow {
+    font-size:30px;
+    color:var(--cyan);
+}
+
+/* ÉVALUATION */
+
+.quiz-question {
+    background:var(--surface2);
+    border:1px solid var(--border);
+    border-radius:13px;
+    padding:20px;
+    margin:15px 0;
+}
+
+.quiz-question legend {
+    font-weight:700;
+    padding:0 5px;
+}
+
+.quiz-question label {
+    display:block;
+    margin:10px 0;
+    padding:12px;
+    background:var(--surface);
+    border-radius:9px;
+    cursor:pointer;
+}
+
+.quiz-question input {
+    margin-right:9px;
+    accent-color:var(--cyan);
+}
+
+.actions {
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:20px;
+}
+
+footer {
+    text-align:center;
+    color:var(--muted);
+    padding:25px;
+    font-size:12px;
+    border-top:1px solid var(--border);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px) {
+
+    .lab-layout {
+        grid-template-columns:1fr;
+    }
+
+    .steps {
+        grid-template-columns:repeat(3,1fr);
+    }
+
+}
+
+@media(max-width:600px) {
+
+    .situation-grid,
+    .hypothesis-grid {
+        grid-template-columns:1fr;
+    }
+
+    .steps {
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .panel {
+        padding:18px;
+    }
+
+    #viewer {
+        height:440px;
+    }
+
+    .brand img {
+        width:42px;
+        height:42px;
+    }
+
+    .brand h2 {
+        font-size:19px;
+    }
+
+    .header-content .btn {
+        padding:9px;
+        font-size:11px;
+    }
+
+}
+
+</style>
+
+<!-- MOTEUR 3D -->
+
+<script type="importmap">
+{
+    "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+}
+</script>
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="container header-content">
+
+        <a class="brand" href="../../index.html">
+
+            <img src="../../logo.png" alt="PhysiKenz">
+
+            <div>
+                <h2>Kenz<span>Lab</span> 3D</h2>
+                <p>LABORATOIRE VIRTUEL INTERACTIF</p>
+            </div>
+
+        </a>
+
+        <a class="btn" href="../../index.html">
+            ← Retour à PhysiKenz
+        </a>
+
+    </div>
+
+</header>
+
+<main id="application">
+
+<div class="container">
+
+    <section class="introduction">
+
+        <div class="tags">
+
+            <span class="badge">1AC</span>
+            <span class="badge">SEMESTRE 1</span>
+            <span class="badge">CHIMIE</span>
+            <span class="badge">EXPÉRIENCE 01</span>
+            <span class="badge">DÉMONSTRATION 3D</span>
+
+        </div>
+
+        <h1>Reconnaissance de l'eau</h1>
+
+        <p>
+            Chapitre : L'eau dans notre environnement
+            — Démarche d'investigation
+        </p>
+
+    </section>
+
+    <!-- NAVIGATION -->
+
+    <nav class="steps" aria-label="Étapes pédagogiques">
+
+        <button class="step active" data-step="0">
+            <span>01</span>
+            Situation de départ
+        </button>
+
+        <button class="step" data-step="1">
+            <span>02</span>
+            Hypothèses
+        </button>
+
+        <button class="step" data-step="2">
+            <span>03</span>
+            Manipulation 3D
+        </button>
+
+        <button class="step" data-step="3">
+            <span>04</span>
+            Observations
+        </button>
+
+        <button class="step" data-step="4" disabled>
+            <span>05</span>
+            Conclusion
+        </button>
+
+        <button class="step" data-step="5" disabled>
+            <span>06</span>
+            Évaluation
+        </button>
+
+    </nav>
+
+    <!-- ÉTAPE 1 : SITUATION -->
+
+    <section class="panel stage" id="stage0">
+
+        <span class="badge">SITUATION-PROBLÈME</span>
+
+        <br><br>
+
+        <h2>L'eau est-elle toujours visible ?</h2>
+
+        <p>
+            Dans notre vie quotidienne, nous utilisons
+            différents liquides : de l'eau, du jus
+            d'orange et de l'huile.
+            Certains contiennent de l'eau, mais leur
+            apparence ne permet pas toujours de le savoir.
+        </p>
+
+        <div class="situation-grid">
+
+            <div class="situation-card">
+                <span class="situation-icon">💧</span>
+                <h3>Eau</h3>
+                <small>Échantillon A</small>
+            </div>
+
+            <div class="situation-card">
+                <span class="situation-icon">🍊</span>
+                <h3>Jus d'orange</h3>
+                <small>Échantillon B</small>
+            </div>
+
+            <div class="situation-card">
+                <span class="situation-icon">🫗</span>
+                <h3>Huile sèche</h3>
+                <small>Échantillon C</small>
+            </div>
+
+        </div>
+
+        <div class="question-box">
+            Comment peut-on mettre en évidence
+            la présence d'eau dans une substance ?
+        </div>
+
+        <div class="actions">
+
+            <button class="btn btn-cyan"
+                    onclick="showStep(1)">
+                Formuler des hypothèses →
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- ÉTAPE 2 : HYPOTHÈSES -->
+
+    <section class="panel stage" id="stage1" hidden>
+
+        <h2>Formulons nos hypothèses</h2>
+
+        <p>
+            Avant de réaliser l'expérience, proposez
+            une hypothèse pour chaque échantillon.
+        </p>
+
+        <div class="hypothesis-grid">
+
+            <div>
+
+                <label for="hyp0">Échantillon A — Eau</label>
+
+                <select id="hyp0">
+
+                    <option value="">Choisir une hypothèse</option>
+                    <option value="yes">Contient de l'eau</option>
+                    <option value="no">Ne contient pas d'eau</option>
+
+                </select>
+
+            </div>
+
+            <div>
+
+                <label for="hyp1">Échantillon B — Jus</label>
+
+                <select id="hyp1">
+
+                    <option value="">Choisir une hypothèse</option>
+                    <option value="yes">Contient de l'eau</option>
+                    <option value="no">Ne contient pas d'eau</option>
+
+                </select>
+
+            </div>
+
+            <div>
+
+                <label for="hyp2">Échantillon C — Huile sèche</label>
+
+                <select id="hyp2">
+
+                    <option value="">Choisir une hypothèse</option>
+                    <option value="yes">Contient de l'eau</option>
+                    <option value="no">Ne contient pas d'eau</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <label for="hypothesisText">
+
+            Quelle expérience pourrait vérifier
+            nos hypothèses ?
+
+        </label>
+
+        <textarea id="hypothesisText"
+                  placeholder="Noter les propositions des élèves..."></textarea>
+
+        <div class="actions">
+
+            <button class="btn" onclick="showStep(0)">
+                ← Retour
+            </button>
+
+            <button class="btn btn-cyan"
+                    onclick="showStep(2)">
+                Accéder au laboratoire 3D →
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- ÉTAPE 3 : LABORATOIRE -->
+
+    <section class="stage" id="stage2" hidden>
+
+        <div class="lab-layout">
+
+            <div class="lab-main">
+
+                <div class="lab-toolbar">
+
+                    <strong>Laboratoire expérimental</strong>
+
+                    <div class="toolbar-actions">
+
+                        <button class="btn"
+                                id="cameraButton"
+                                disabled>
+                            Réinitialiser la caméra
+                        </button>
+
+                        <button class="btn"
+                                id="fullscreenButton">
+                            ⛶ Plein écran
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div id="viewer">
+
+                    <div id="loading">
+                        Initialisation du laboratoire 3D...
+                    </div>
+
+                    <div class="viewer-badge">
+                        ● KENZLAB · 3D
+                    </div>
+
+                    <div class="viewer-help">
+                        Glisser : tourner la caméra
+                        · Molette ou pincement : zoom
+                    </div>
+
+                </div>
+
+                <div class="lab-bottom">
+
+                    <div id="experimentStatus"
+                         aria-live="polite">
+
+                        Sélectionnez un échantillon
+                        pour commencer l'expérience.
+
+                    </div>
+
+                    <div class="progress-track">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <aside class="controls">
+
+                <h3>Contrôle de l'expérience</h3>
+
+                <p class="control-label">Échantillon à tester</p>
+
+                <button class="sample active"
+                        data-sample="0"
+                        aria-pressed="true">
+
+                    <span class="sample-color"
+                          style="background:#BFEAFF"></span>
+
+                    <span>
+                        <strong>A — Eau</strong>
+                        <small>Liquide incolore</small>
+                    </span>
+
+                    <span class="sample-status" id="status0"></span>
+
+                </button>
+
+                <button class="sample"
+                        data-sample="1"
+                        aria-pressed="false">
+
+                    <span class="sample-color"
+                          style="background:#F49A24"></span>
+
+                    <span>
+                        <strong>B — Jus d'orange</strong>
+                        <small>Échantillon alimentaire</small>
+                    </span>
+
+                    <span class="sample-status" id="status1"></span>
+
+                </button>
+
+                <button class="sample"
+                        data-sample="2"
+                        aria-pressed="false">
+
+                    <span class="sample-color"
+                          style="background:#E6C34A"></span>
+
+                    <span>
+                        <strong>C — Huile sèche</strong>
+                        <small>Échantillon sans eau ajoutée</small>
+                    </span>
+
+                    <span class="sample-status" id="status2"></span>
+
+                </button>
+
+                <p class="control-label">Vitesse de manipulation</p>
+
+                <input type="range"
+                       id="speed"
+                       min="0.5"
+                       max="2"
+                       step="0.25"
+                       value="1"
+                       aria-label="Vitesse de simulation">
+
+                <div class="speed-line">
+                    <span>0,5×</span>
+                    <strong id="speedValue">1×</strong>
+                    <span>2×</span>
+                </div>
+
+                <p class="control-label">Actions</p>
+
+                <div class="control-buttons">
+
+                    <button class="btn btn-cyan"
+                            id="testButton"
+                            disabled>
+                        ▶ Réaliser le test
+                    </button>
+
+                    <button class="btn"
+                            id="pauseButton"
+                            disabled>
+                        ⏸ Pause
+                    </button>
+
+                    <button class="btn"
+                            id="resetSampleButton">
+                        ↻ Refaire cet échantillon
+                    </button>
+
+                    <button class="btn btn-danger"
+                            id="resetButton">
+                        Réinitialiser les trois tests
+                    </button>
+
+                    <button class="btn btn-primary"
+                            onclick="showStep(3)">
+                        Tableau des observations →
+                    </button>
+
+                </div>
+
+                <div class="materials">
+
+                    <strong>Matériel utilisé</strong>
+
+                    <p>• Trois coupelles</p>
+                    <p>• Pipette virtuelle</p>
+                    <p>• Sulfate de cuivre anhydre</p>
+                    <p>• Trois liquides à tester</p>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+        <div class="safety">
+
+            <strong>Sécurité :</strong>
+            cette expérience virtuelle représente une manipulation
+            à effectuer en laboratoire sous la responsabilité de
+            l'enseignant. Le sulfate de cuivre ne doit pas être
+            ingéré. Porter les protections adaptées et ne pas
+            consommer les substances utilisées.
+
+        </div>
+
+    </section>
+
+    <!-- ÉTAPE 4 : OBSERVATIONS -->
+
+    <section class="panel stage" id="stage3" hidden>
+
+        <h2>Observations expérimentales</h2>
+
+        <p>
+            Comparez la couleur du sulfate de cuivre
+            avant et après chaque test.
+        </p>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Substance testée</th>
+                        <th>Couleur initiale</th>
+                        <th>Couleur finale</th>
+                        <th>Présence d'eau</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="observationBody"></tbody>
+
+            </table>
+
+        </div>
+
+        <div class="question-box">
+
+            Que remarquez-vous lorsqu'on met
+            le sulfate de cuivre anhydre
+            en contact avec les différents liquides ?
+
+        </div>
+
+        <button class="btn"
+                id="interpretationButton"
+                onclick="toggleInterpretation()"
+                disabled>
+
+            Afficher l'interprétation du tableau
+
+        </button>
+
+        <p id="interpretationNotice"
+           style="margin-top:12px">
+
+            Réalisez les trois tests pour interpréter les résultats.
+
+        </p>
+
+        <div class="result-box"
+             id="interpretation"
+             hidden>
+
+            <p>
+
+                Le changement de couleur observé avec
+                l'eau et le jus d'orange indique la présence
+                d'eau dans ces deux substances.
+
+                Aucun changement n'est observé avec
+                l'échantillon d'huile sèche.
+
+            </p>
+
+        </div>
+
+        <div class="actions">
+
+            <button class="btn" onclick="showStep(2)">
+                ← Retour au laboratoire
+            </button>
+
+            <button class="btn btn-cyan"
+                    id="nextConclusion"
+                    onclick="showStep(4)"
+                    disabled>
+
+                Formuler la conclusion →
+
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- ÉTAPE 5 : CONCLUSION -->
+
+    <section class="panel stage" id="stage4" hidden>
+
+        <h2>Interprétation et conclusion</h2>
+
+        <p>
+            Formulons ensemble une règle permettant
+            de reconnaître la présence d'eau.
+        </p>
+
+        <div class="transformation">
+
+            <div class="chemical-sample">
+
+                <div class="powder powder-white"></div>
+
+                <strong>Sulfate de cuivre anhydre</strong>
+
+                <br>
+
+                <small>Blanc</small>
+
+            </div>
+
+            <div class="arrow">+</div>
+
+            <div class="chemical-sample">
+
+                <div style="font-size:45px">💧</div>
+
+                <strong>Eau</strong>
+
+            </div>
+
+            <div class="arrow">→</div>
+
+            <div class="chemical-sample">
+
+                <div class="powder powder-blue"></div>
+
+                <strong>Sulfate de cuivre hydraté</strong>
+
+                <br>
+
+                <small>Bleu</small>
+
+            </div>
+
+        </div>
+
+        <button class="btn btn-primary"
+                id="conclusionButton"
+                onclick="toggleConclusion()">
+
+            Afficher la trace écrite
+
+        </button>
+
+        <div class="result-box"
+             id="conclusionText"
+             hidden>
+
+            <h3>À retenir</h3>
+
+            <p>
+
+                Le sulfate de cuivre anhydre est une poudre
+                blanche qui devient bleue en présence d'eau.
+
+                Il permet de mettre en évidence la présence
+                d'eau dans une substance.
+
+            </p>
+
+        </div>
+
+        <div class="actions">
+
+            <button class="btn" onclick="showStep(3)">
+                ← Observations
+            </button>
+
+            <button class="btn btn-cyan"
+                    onclick="showStep(5)">
+
+                Passer à l'évaluation →
+
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- ÉTAPE 6 : ÉVALUATION -->
+
+    <section class="panel stage" id="stage5" hidden>
+
+        <span class="badge">ÉVALUATION FORMATIVE</span>
+
+        <br><br>
+
+        <h2>Vérifions nos acquis</h2>
+
+        <form id="quizForm">
+
+            <fieldset class="quiz-question">
+
+                <legend>
+                    1. Quelle est la couleur du sulfate
+                    de cuivre anhydre ?
+                </legend>
+
+                <label>
+                    <input type="radio" name="q1" value="a" required>
+                    Bleue
+                </label>
+
+                <label>
+                    <input type="radio" name="q1" value="b">
+                    Blanche
+                </label>
+
+                <label>
+                    <input type="radio" name="q1" value="c">
+                    Verte
+                </label>
+
+            </fieldset>
+
+            <fieldset class="quiz-question">
+
+                <legend>
+                    2. Le sulfate de cuivre anhydre devient bleu
+                    lorsqu'il est en contact avec :
+                </legend>
+
+                <label>
+                    <input type="radio" name="q2" value="a" required>
+                    L'huile sèche
+                </label>
+
+                <label>
+                    <input type="radio" name="q2" value="b">
+                    Le sucre sec
+                </label>
+
+                <label>
+                    <input type="radio" name="q2" value="c">
+                    L'eau
+                </label>
+
+            </fieldset>
+
+            <fieldset class="quiz-question">
+
+                <legend>
+                    3. Le sulfate de cuivre anhydre devient bleu
+                    au contact du jus d'orange. On peut conclure que :
+                </legend>
+
+                <label>
+                    <input type="radio" name="q3" value="a" required>
+                    Le jus contient de l'eau.
+                </label>
+
+                <label>
+                    <input type="radio" name="q3" value="b">
+                    Le jus est constitué uniquement d'eau.
+                </label>
+
+                <label>
+                    <input type="radio" name="q3" value="c">
+                    Le jus ne contient pas d'eau.
+                </label>
+
+            </fieldset>
+
+            <button class="btn btn-cyan" type="submit">
+                Corriger les réponses
+            </button>
+
+            <button class="btn" type="reset">
+                Recommencer le QCM
+            </button>
+
+        </form>
+
+        <div id="quizResult"
+             class="result-box"
+             aria-live="polite"
+             hidden></div>
+
+        <div class="actions">
+
+            <button class="btn" onclick="showStep(2)">
+                Revenir au laboratoire
+            </button>
+
+            <a class="btn btn-primary" href="../../index.html">
+                Retour à PhysiKenz
+            </a>
+
+        </div>
+
+    </section>
+
+</div>
+
+</main>
+
+<footer>
+
+    © PhysiKenz — KenzLab 3D · Expérience 01
+
+    <br>
+
+    Simulation pédagogique qualitative.
+    Les dimensions et la vitesse des transformations sont illustratives.
+
+</footer>
+
+<script>
+
+/* ======================================
+   LOGIQUE PÉDAGOGIQUE
+====================================== */
+
+const $ = id => document.getElementById(id);
+
+const samples = [
+
+    {
+        name:"Eau",
+        color:0xC7EEFF,
+        containsWater:true
+    },
+
+    {
+        name:"Jus d'orange",
+        color:0xF69B24,
+        containsWater:true
+    },
+
+    {
+        name:"Huile sèche",
+        color:0xE6C34A,
+        containsWater:false
+    }
+
+];
+
+const results = [false,false,false];
+
+let currentStep = 0;
+let selectedSample = 0;
+let experimentRunning = false;
+let labReady = false;
+
+function showStep(index) {
+
+    if(index < 0 || index > 5) return;
+
+    if(index >= 4 && !results.every(Boolean)) return;
+
+    currentStep = index;
+
+    document.querySelectorAll(".stage").forEach((stage,i) => {
+
+        stage.hidden = i !== index;
+
+    });
+
+    document.querySelectorAll(".step").forEach((button,i) => {
+
+        button.classList.toggle("active",i === index);
+
+        if(i === index) {
+
+            button.setAttribute("aria-current","step");
+
+        } else {
+
+            button.removeAttribute("aria-current");
+
+        }
+
+    });
+
+    if(index === 2) {
+
+        requestAnimationFrame(() => {
+
+            window.resizeLab?.();
+
+        });
+
+    }
+
+    if(index === 3) updateObservations();
+
+    if(document.fullscreenElement) {
+
+        $("application").scrollTop = 0;
+
+    } else {
+
+        window.scrollTo({
+            top:0,
+            behavior:"smooth"
+        });
+
+    }
+
+}
+
+document.querySelectorAll(".step").forEach(button => {
+
+    button.addEventListener("click",() => {
+
+        showStep(Number(button.dataset.step));
+
+    });
+
+});
+
+function updateControls() {
+
+    $("testButton").disabled =
+        !labReady ||
+        experimentRunning ||
+        results[selectedSample];
+
+    $("resetSampleButton").disabled = experimentRunning;
+
+    document.querySelectorAll(".sample").forEach(button => {
+
+        button.disabled = experimentRunning;
+
+    });
+
+    samples.forEach((sample,i) => {
+
+        $("status"+i).textContent = results[i] ? "✓" : "";
+
+    });
+
+    const complete = results.every(Boolean);
+
+    document.querySelector('[data-step="4"]').disabled = !complete;
+
+    document.querySelector('[data-step="5"]').disabled = !complete;
+
+    $("nextConclusion").disabled = !complete;
+
+    $("interpretationButton").disabled = !complete;
+
+    $("interpretationNotice").hidden = complete;
+
+    if(!complete) {
+
+        $("interpretation").hidden = true;
+
+        $("interpretationButton").textContent =
+            "Afficher l'interprétation du tableau";
+
+        $("conclusionText").hidden = true;
+
+        $("conclusionButton").textContent =
+            "Afficher la trace écrite";
+
+        $("quizResult").hidden = true;
+
+        $("quizForm").reset();
+
+    }
+
+    updateObservations();
+
+}
+
+document.querySelectorAll(".sample").forEach(button => {
+
+    button.addEventListener("click",() => {
+
+        if(experimentRunning) return;
+
+        selectedSample = Number(button.dataset.sample);
+
+        document.querySelectorAll(".sample").forEach(b => {
+
+            const active = b === button;
+
+            b.classList.toggle("active",active);
+
+            b.setAttribute("aria-pressed",String(active));
+
+        });
+
+        $("experimentStatus").textContent =
+
+            results[selectedSample]
+
+            ? "Cet échantillon a déjà été testé."
+
+            : "Échantillon sélectionné : " +
+              samples[selectedSample].name +
+              ". La pipette virtuelle est prête.";
+
+        window.selectLabSample?.(selectedSample);
+
+        updateControls();
+
+    });
+
+});
+
+function updateObservations() {
+
+    const body = $("observationBody");
+
+    body.replaceChildren();
+
+    samples.forEach((sample,i) => {
+
+        const row = document.createElement("tr");
+
+        const observation = !results[i]
+
+            ? "Non testé"
+
+            : sample.containsWater
+                ? "Bleue"
+                : "Blanche";
+
+        const presence = !results[i]
+
+            ? "À déterminer"
+
+            : sample.containsWater
+                ? "Oui"
+                : "Non détectée";
+
+        row.innerHTML = `
+
+            <td>${sample.name}</td>
+
+            <td>
+                <span class="color-swatch"
+                      style="background:white"></span>
+                Blanche
+            </td>
+
+            <td>
+                ${results[i]
+                    ? `<span class="color-swatch"
+                        style="background:${sample.containsWater
+                            ? "#237CD8"
+                            : "#FFFFFF"}"></span>`
+                    : ""}
+                ${observation}
+            </td>
+
+            <td class="${results[i] ? "success" : ""}">
+                ${presence}
+            </td>
+
+        `;
+
+        body.appendChild(row);
+
+    });
+
+}
+
+function toggleInterpretation() {
+
+    if(!results.every(Boolean)) return;
+
+    $("interpretation").hidden = !$("interpretation").hidden;
+
+    $("interpretationButton").textContent =
+
+        $("interpretation").hidden
+
+        ? "Afficher l'interprétation du tableau"
+
+        : "Masquer l'interprétation";
+
+}
+
+function toggleConclusion() {
+
+    $("conclusionText").hidden = !$("conclusionText").hidden;
+
+    $("conclusionButton").textContent =
+
+        $("conclusionText").hidden
+
+        ? "Afficher la trace écrite"
+
+        : "Masquer la trace écrite";
+
+}
+
+$("speed").addEventListener("input",() => {
+
+    $("speedValue").textContent =
+        $("speed").value + "×";
+
+});
+
+$("fullscreenButton").addEventListener("click",async () => {
+
+    try {
+
+        if(document.fullscreenElement) {
+
+            await document.exitFullscreen();
+
+        } else {
+
+            await $("application").requestFullscreen();
+
+        }
+
+    } catch {
+
+        $("experimentStatus").textContent =
+            "Le plein écran n'est pas disponible sur cet appareil.";
+
+    }
+
+});
+
+document.addEventListener("fullscreenchange",() => {
+
+    $("fullscreenButton").textContent =
+
+        document.fullscreenElement
+
+        ? "Quitter le plein écran"
+
+        : "⛶ Plein écran";
+
+    window.resizeLab?.();
+
+});
+
+$("quizForm").addEventListener("submit",event => {
+
+    event.preventDefault();
+
+    const data = new FormData(event.target);
+
+    const answers = [
+        data.get("q1"),
+        data.get("q2"),
+        data.get("q3")
+    ];
+
+    const correct = ["b","c","a"];
+
+    const explanations = [
+
+        "Le sulfate de cuivre anhydre est blanc.",
+
+        "Le sulfate de cuivre anhydre devient bleu en présence d'eau.",
+
+        "Le test indique la présence d'eau, mais ne prouve pas que le jus est constitué uniquement d'eau."
+
+    ];
+
+    let score = 0;
+
+    const feedback = answers.map((answer,i) => {
+
+        const valid = answer === correct[i];
+
+        if(valid) score++;
+
+        return `<p style="margin:12px 0">
+
+            <strong>
+                Question ${i+1} :
+                ${valid ? "✓ Correct" : "✗ Incorrect"}
+            </strong>
+
+            <br>${explanations[i]}
+
+        </p>`;
+
+    });
+
+    $("quizResult").innerHTML =
+
+        `<h3>Résultat : ${score}/3</h3>` +
+
+        feedback.join("");
+
+    $("quizResult").hidden = false;
+
+});
+
+$("quizForm").addEventListener("reset",() => {
+
+    $("quizResult").hidden = true;
+
+});
+
+updateControls();
+
+</script>
+
+<!-- ======================================
+     MOTEUR DU LABORATOIRE 3D
+======================================= -->
+
+<script type="module">
+
+async function initializeLab() {
+
+    const THREE = await import("three");
+
+    const {OrbitControls} = await import(
+        "three/addons/controls/OrbitControls.js"
+    );
+
+    const viewer = document.getElementById("viewer");
+
+    /* SCÈNE */
+
+    const scene = new THREE.Scene();
+
+    scene.background = new THREE.Color(0xDFEBF5);
+
+    scene.fog = new THREE.Fog(0xDFEBF5,22,48);
+
+    const camera = new THREE.PerspectiveCamera(
+        40,1,0.1,100
+    );
+
+    const renderer = new THREE.WebGLRenderer({
+
+        antialias:true,
+
+        alpha:false
+
+    });
+
+    renderer.setPixelRatio(
+        Math.min(window.devicePixelRatio,2)
+    );
+
+    renderer.shadowMap.enabled = true;
+
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+
+    renderer.toneMappingExposure = 1.15;
+
+    viewer.appendChild(renderer.domElement);
+
+    const orbit = new OrbitControls(
+        camera,renderer.domElement
+    );
+
+    orbit.enableDamping = true;
+
+    orbit.dampingFactor = 0.08;
+
+    orbit.minDistance = 4;
+
+    orbit.maxDistance = 25;
+
+    orbit.maxPolarAngle = Math.PI / 2.15;
+
+    orbit.target.set(0,0.7,0);
+
+    function resetCamera() {
+
+        camera.position.set(5,5.8,10.8);
+
+        orbit.target.set(0,0.7,0);
+
+        orbit.update();
+
+    }
+
+    resetCamera();
+
+    /* ÉCLAIRAGE */
+
+    scene.add(new THREE.HemisphereLight(
+
+        0xFFFFFF,
+
+        0x91A4BC,
+
+        2.2
+
+    ));
+
+    const mainLight = new THREE.DirectionalLight(
+
+        0xFFF7E8,3
+
+    );
+
+    mainLight.position.set(-4,9,5);
+
+    mainLight.castShadow = true;
+
+    mainLight.shadow.mapSize.set(2048,2048);
+
+    mainLight.shadow.camera.left = -8;
+    mainLight.shadow.camera.right = 8;
+    mainLight.shadow.camera.top = 8;
+    mainLight.shadow.camera.bottom = -8;
+    mainLight.shadow.camera.near = 0.5;
+    mainLight.shadow.camera.far = 30;
+
+    mainLight.shadow.normalBias = 0.03;
+
+    scene.add(mainLight);
+
+    const fillLight = new THREE.DirectionalLight(
+
+        0xA8D7FF,1.5
+
+    );
+
+    fillLight.position.set(5,5,-4);
+
+    scene.add(fillLight);
+
+    /* MATÉRIAUX */
+
+    function material(color,roughness=0.4,metalness=0) {
+
+        return new THREE.MeshStandardMaterial({
+
+            color,
+            roughness,
+            metalness
+
+        });
+
+    }
+
+    const glassMaterial = new THREE.MeshPhysicalMaterial({
+
+        color:0xD8F4FF,
+
+        transparent:true,
+
+        opacity:0.25,
+
+        roughness:0.12,
+
+        metalness:0.05,
+
+        depthWrite:false,
+
+        side:THREE.DoubleSide,
+
+        clearcoat:1
+
+    });
+
+    const ceramic = material(0xF7FAFF,0.22);
+
+    const steel = material(0xBAC8D6,0.24,0.65);
+
+    const darkBlue = material(0x004BAD,0.35);
+
+    function mesh(geometry,mat,x=0,y=0,z=0,parent=scene) {
+
+        const object = new THREE.Mesh(geometry,mat);
+
+        object.position.set(x,y,z);
+
+        object.castShadow = !mat.transparent;
+
+        object.receiveShadow = true;
+
+        parent.add(object);
+
+        return object;
+
+    }
+
+    /* PAILLASSE */
+
+    mesh(
+
+        new THREE.BoxGeometry(10,0.3,5.5),
+
+        material(0xF1F5F8,0.45),
+
+        0,-0.15,0
+
+    );
+
+    mesh(
+
+        new THREE.BoxGeometry(10.03,0.08,5.53),
+
+        darkBlue,
+
+        0,-0.33,0
+
+    );
+
+    [-4.5,4.5].forEach(x => {
+
+        [-2.1,2.1].forEach(z => {
+
+            mesh(
+
+                new THREE.BoxGeometry(0.18,1.8,0.18),
+
+                steel,
+
+                x,-1.2,z
+
+            );
+
+        });
+
+    });
+
+    mesh(
+
+        new THREE.BoxGeometry(10,1.25,0.15),
+
+        material(0xC6D6E5),
+
+        0,0.48,-2.75
+
+    );
+
+    const floor = mesh(
+
+        new THREE.PlaneGeometry(100,100),
+
+        material(0xC4D3E2,0.8),
+
+        0,-2.12,0
+
+    );
+
+    floor.rotation.x = -Math.PI/2;
+
+    /* ÉTIQUETTES 3D */
+
+    function makeLabel(text,subtext="") {
+
+        const canvas = document.createElement("canvas");
+
+        canvas.width = 768;
+
+        canvas.height = 240;
+
+        const ctx = canvas.getContext("2d");
+
+        ctx.fillStyle = "#FFFFFF";
+
+        ctx.fillRect(0,0,768,240);
+
+        ctx.fillStyle = "#004BAD";
+
+        ctx.fillRect(0,0,768,18);
+
+        ctx.textAlign = "center";
+
+        ctx.fillStyle = "#07152F";
+
+        ctx.font = "bold 65px Arial";
+
+        ctx.fillText(text,384,111);
+
+        ctx.fillStyle = "#456584";
+
+        ctx.font = "36px Arial";
+
+        ctx.fillText(subtext,384,178);
+
+        const texture = new THREE.CanvasTexture(canvas);
+
+        texture.colorSpace = THREE.SRGBColorSpace;
+
+        return new THREE.MeshBasicMaterial({
+
+            map:texture,
+
+            side:THREE.DoubleSide
+
+        });
+
+    }
+
+    /* FLACONS */
+
+    const positions = [-2.5,0,2.5];
+
+    function createBottle(x,liquidColor,title,letter) {
+
+        const group = new THREE.Group();
+
+        group.position.set(x,0,-1.05);
+
+        scene.add(group);
+
+        const liquidMat = new THREE.MeshPhysicalMaterial({
+
+            color:liquidColor,
+
+            roughness:0.18,
+
+            transparent:true,
+
+            opacity:0.88,
+
+            depthWrite:false,
+
+            clearcoat:0.6
+
+        });
+
+        mesh(
+
+            new THREE.CylinderGeometry(
+                0.46,0.46,1.18,64
+            ),
+
+            liquidMat,
+
+            0,0.65,0,group
+
+        );
+
+        mesh(
+
+            new THREE.CylinderGeometry(
+                0.5,0.5,1.6,64,1,true
+            ),
+
+            glassMaterial,
+
+            0,0.84,0,group
+
+        );
+
+        mesh(
+
+            new THREE.CylinderGeometry(
+                0.26,0.5,0.28,64
+            ),
+
+            glassMaterial,
+
+            0,1.78,0,group
+
+        );
+
+        mesh(
+
+            new THREE.CylinderGeometry(
+                0.25,0.25,0.27,48
+            ),
+
+            glassMaterial,
+
+            0,2.03,0,group
+
+        );
+
+        mesh(
+
+            new THREE.CylinderGeometry(
+                0.29,0.29,0.22,48
+            ),
+
+            darkBlue,
+
+            0,2.26,0,group
+
+        );
+
+        for(let i=0;i<30;i++) {
+
+            const angle = i/30*Math.PI*2;
+
+            const grip = mesh(
+
+                new THREE.BoxGeometry(
+                    0.025,0.17,0.025
+                ),
+
+                darkBlue,
+
+                Math.cos(angle)*0.288,
+
+                2.26,
+
+                Math.sin(angle)*0.288,
+
+                group
+
+            );
+
+            grip.rotation.y = -angle;
+
+        }
+
+        mesh(
+
+            new THREE.PlaneGeometry(0.84,0.42),
+
+            makeLabel(title,"Échantillon "+letter),
+
+            0,1.03,0.507,group
+
+        );
+
+        return group;
+
+    }
+
+    samples.forEach((sample,i) => {
+
+        createBottle(
+
+            positions[i],
+
+            sample.color,
+
+            sample.name,
+
+            ["A","B","C"][i]
+
+        );
+
+    });
+
+    /* COUPELLES ET POUDRE */
+
+    const dishes = [];
+
+    const powderMaterials = [];
+
+    const powderGeometry = new THREE.IcosahedronGeometry(
+        0.045,0
+    );
+
+    function createDish(x,index) {
+
+        const group = new THREE.Group();
+
+        group.position.set(x,0,0.85);
+
+        scene.add(group);
+
+        mesh(
+
+            new THREE.CylinderGeometry(
+                0.85,0.77,0.13,80
+            ),
+
+            ceramic,
+
+            0,0.07,0,group
+
+        );
+
+        const rim = mesh(
+
+            new THREE.TorusGeometry(
+                0.79,0.075,16,80
+            ),
+
+            ceramic,
+
+            0,0.15,0,group
+
+        );
+
+        rim.rotation.x = Math.PI/2;
+
+        const powderMaterial = material(
+            0xFFFFFF,0.93
+        );
+
+        powderMaterials.push(powderMaterial);
+
+        const mound = mesh(
+
+            new THREE.SphereGeometry(0.49,48,24),
+
+            powderMaterial,
+
+            0,0.16,0,group
+
+        );
+
+        mound.scale.y = 0.18;
+
+        const granules = new THREE.InstancedMesh(
+
+            powderGeometry,
+
+            powderMaterial,
+
+            380
+
+        );
+
+        const dummy = new THREE.Object3D();
+
+        let seed = index+23;
+
+        function random() {
+
+            seed = (seed*1664525+1013904223)>>>0;
+
+            return seed/4294967296;
+
+        }
+
+        for(let i=0;i<380;i++) {
+
+            const angle = random()*Math.PI*2;
+
+            const radius = Math.sqrt(random())*0.48;
+
+            const height =
+
+                0.15 +
+
+                Math.sqrt(
+                    Math.max(0,1-(radius/0.51)**2)
+                )*0.08 +
+
+                random()*0.035;
+
+            dummy.position.set(
+
+                Math.cos(angle)*radius,
+
+                height,
+
+                Math.sin(angle)*radius
+
+            );
+
+            dummy.rotation.set(
+
+                random()*Math.PI,
+
+                random()*Math.PI,
+
+                random()*Math.PI
+
+            );
+
+            const scale = 0.45+random()*0.75;
+
+            dummy.scale.setScalar(scale);
+
+            dummy.updateMatrix();
+
+            granules.setMatrixAt(i,dummy.matrix);
+
+        }
+
+        granules.instanceMatrix.needsUpdate = true;
+
+        granules.castShadow = true;
+
+        granules.receiveShadow = true;
+
+        group.add(granules);
+
+        const label = mesh(
+
+            new THREE.PlaneGeometry(1.65,0.48),
+
+            makeLabel(
+
+                ["TEST A","TEST B","TEST C"][index],
+
+                "Sulfate de cuivre anhydre"
+
+            ),
+
+            0,0.012,1.1,group
+
+        );
+
+        label.rotation.x = -Math.PI/2;
+
+        dishes.push(group);
+
+    }
+
+    positions.forEach((x,i) => createDish(x,i));
+
+    /* SUPPORT DE LA PIPETTE */
+
+    mesh(
+
+        new THREE.BoxGeometry(0.95,0.12,0.7),
+
+        steel,
+
+        4.1,0.06,0.25
+
+    );
+
+    mesh(
+
+        new THREE.CylinderGeometry(
+            0.035,0.035,2.9,24
+        ),
+
+        steel,
+
+        4.1,1.5,0.25
+
+    );
+
+    mesh(
+
+        new THREE.BoxGeometry(0.7,0.08,0.08),
+
+        steel,
+
+        3.8,2.55,0.25
+
+    );
+
+    /* PIPETTE 3D */
+
+    const pipette = new THREE.Group();
+
+    scene.add(pipette);
+
+    mesh(
+
+        new THREE.SphereGeometry(0.17,32,24),
+
+        material(0x167CC9,0.55),
+
+        0,0.56,0,pipette
+
+    ).scale.y = 1.55;
+
+    mesh(
+
+        new THREE.CylinderGeometry(
+            0.09,0.075,0.8,32
+        ),
+
+        glassMaterial,
+
+        0,0.03,0,pipette
+
+    );
+
+    const pipetteLiquidMaterial = new THREE.MeshPhysicalMaterial({
+
+        color:samples[0].color,
+
+        transparent:true,
+
+        opacity:0.8,
+
+        roughness:0.1,
+
+        depthWrite:false
+
+    });
+
+    mesh(
+
+        new THREE.CylinderGeometry(
+            0.057,0.045,0.48,24
+        ),
+
+        pipetteLiquidMaterial,
+
+        0,-0.07,0,pipette
+
+    );
+
+    mesh(
+
+        new THREE.CylinderGeometry(
+            0.075,0.018,0.32,32
+        ),
+
+        glassMaterial,
+
+        0,-0.52,0,pipette
+
+    );
+
+    pipette.position.set(3.65,2.45,0.85);
+
+    /* GOUTTE 3D */
+
+    const dropletMaterial = new THREE.MeshPhysicalMaterial({
+
+        color:0xBDE9FF,
+
+        roughness:0.08,
+
+        transparent:true,
+
+        opacity:0.85,
+
+        clearcoat:1
+
+    });
+
+    const droplet = mesh(
+
+        new THREE.SphereGeometry(0.075,24,20),
+
+        dropletMaterial
+
+    );
+
+    droplet.scale.y = 1.35;
+
+    droplet.visible = false;
+
+    /* SÉLECTION VISUELLE */
+
+    const selectionRing = mesh(
+
+        new THREE.TorusGeometry(
+            0.98,0.025,12,80
+        ),
+
+        new THREE.MeshBasicMaterial({
+
+            color:0x16BFD8
+
+        })
+
+    );
+
+    selectionRing.rotation.x = Math.PI/2;
+
+    function selectSample(index) {
+
+        selectionRing.position.set(
+            positions[index],0.025,0.85
+        );
+
+        pipetteLiquidMaterial.color.setHex(
+            samples[index].color
+        );
+
+    }
+
+    selectSample(0);
+
+    window.selectLabSample = selectSample;
+
+    /* ANIMATION EXPÉRIMENTALE */
+
+    let animation = null;
+
+    let paused = false;
+
+    function setPowderColor(index,amount) {
+
+        const initial = new THREE.Color(0xFFFFFF);
+
+        const hydrated = new THREE.Color(0x2179D2);
+
+        powderMaterials[index].color.copy(
+
+            samples[index].containsWater
+
+            ? initial.lerp(hydrated,amount)
+
+            : initial
+
+        );
+
+    }
+
+    function startExperiment() {
+
+        if(experimentRunning ||
+           results[selectedSample]) return;
+
+        experimentRunning = true;
+
+        paused = false;
+
+        animation = {
+
+            sample:selectedSample,
+
+            elapsed:0,
+
+            previousDrop:-1,
+
+            startX:pipette.position.x,
+
+            startY:pipette.position.y
+
+        };
+
+        dropletMaterial.color.setHex(
+
+            samples[selectedSample].color
+
+        );
+
+        $("pauseButton").disabled = false;
+
+        $("pauseButton").textContent = "⏸ Pause";
+
+        $("experimentStatus").textContent =
+
+            "Placement de la pipette au-dessus de la coupelle...";
+
+        $("progressBar").style.width = "0%";
+
+        updateControls();
+
+    }
+
+    $("testButton").addEventListener(
+        "click",startExperiment
+    );
+
+    $("pauseButton").addEventListener("click",() => {
+
+        if(!animation) return;
+
+        paused = !paused;
+
+        $("pauseButton").textContent =
+
+            paused ? "▶ Reprendre" : "⏸ Pause";
+
+        $("experimentStatus").textContent =
+
+            paused
+
+            ? "Expérience en pause."
+
+            : "Manipulation en cours. Observez la coupelle.";
+
+    });
+
+    function finishExperiment(index) {
+
+        setPowderColor(index,1);
+
+        results[index] = true;
+
+        animation = null;
+
+        experimentRunning = false;
+
+        paused = false;
+
+        droplet.visible = false;
+
+        pipette.position.set(3.65,2.45,0.85);
+
+        $("pauseButton").disabled = true;
+
+        $("pauseButton").textContent = "⏸ Pause";
+
+        $("progressBar").style.width = "100%";
+
+        $("experimentStatus").textContent =
+
+            samples[index].containsWater
+
+            ? "Observation : le sulfate de cuivre anhydre devient bleu."
+
+            : "Observation : le sulfate de cuivre anhydre reste blanc.";
+
+        updateControls();
+
+    }
+
+    function animateExperiment(delta) {
+
+        if(!animation || paused) return;
+
+        animation.elapsed += delta*Number($("speed").value);
+
+        const t = animation.elapsed;
+
+        const index = animation.sample;
+
+        const targetX = positions[index];
+
+        const totalDuration = 4.2;
+
+        $("progressBar").style.width =
+
+            Math.min(100,t/totalDuration*100)+"%";
+
+        if(t < 1) {
+
+            const u = t*t*(3-2*t);
+
+            pipette.position.x = THREE.MathUtils.lerp(
+
+                animation.startX,targetX,u
+
+            );
+
+            pipette.position.y = THREE.MathUtils.lerp(
+
+                animation.startY,2.05,u
+
+            );
+
+            droplet.visible = false;
+
+        } else if(t < 3.4) {
+
+            pipette.position.set(targetX,2.05,0.85);
+
+            const dropTime = t-1;
+
+            const dropIndex = Math.min(
+
+                2,Math.floor(dropTime/0.8)
+
+            );
+
+            const phase = (dropTime%0.8)/0.8;
+
+            $("experimentStatus").textContent =
+
+                "Ajout des gouttes. Observez le changement de couleur.";
+
+            droplet.position.set(
+
+                targetX,
+
+                1.36-1.12*phase*phase,
+
+                0.85
+
+            );
+
+            droplet.visible = phase < 0.95;
+
+            if(phase >= 0.88 &&
+               dropIndex > animation.previousDrop) {
+
+                animation.previousDrop = dropIndex;
+
+                setPowderColor(
+
+                    index,(dropIndex+1)/3
+
+                );
+
+            }
+
+        } else if(t < totalDuration) {
+
+            droplet.visible = false;
+
+            setPowderColor(index,1);
+
+            const u = (t-3.4)/0.8;
+
+            pipette.position.set(
+
+                THREE.MathUtils.lerp(targetX,3.65,u),
+
+                THREE.MathUtils.lerp(2.05,2.45,u),
+
+                0.85
+
+            );
+
+        } else {
+
+            finishExperiment(index);
+
+        }
+
+    }
+
+    /* RÉINITIALISATION */
+
+    function cancelAnimation() {
+
+        animation = null;
+
+        experimentRunning = false;
+
+        paused = false;
+
+        droplet.visible = false;
+
+        pipette.position.set(3.65,2.45,0.85);
+
+        $("pauseButton").disabled = true;
+
+        $("pauseButton").textContent = "⏸ Pause";
+
+        $("progressBar").style.width = "0%";
+
+    }
+
+    $("resetSampleButton").addEventListener("click",() => {
+
+        if(experimentRunning) return;
+
+        results[selectedSample] = false;
+
+        setPowderColor(selectedSample,0);
+
+        $("progressBar").style.width = "0%";
+
+        $("experimentStatus").textContent =
+
+            "Une nouvelle quantité de sulfate de cuivre anhydre est prête.";
+
+        updateControls();
+
+    });
+
+    $("resetButton").addEventListener("click",() => {
+
+        cancelAnimation();
+
+        results.fill(false);
+
+        powderMaterials.forEach(mat => {
+
+            mat.color.setHex(0xFFFFFF);
+
+        });
+
+        $("experimentStatus").textContent =
+
+            "Laboratoire réinitialisé. Choisissez un échantillon.";
+
+        updateControls();
+
+    });
+
+    /* CAMÉRA ET REDIMENSIONNEMENT */
+
+    $("cameraButton").addEventListener(
+        "click",resetCamera
+    );
+
+    function resizeLab() {
+
+        const width = viewer.clientWidth;
+
+        const height = viewer.clientHeight;
+
+        if(!width || !height) return;
+
+        camera.aspect = width/height;
+
+        camera.fov = camera.aspect < 1 ? 63 : 40;
+
+        camera.updateProjectionMatrix();
+
+        renderer.setSize(width,height,false);
+
+    }
+
+    window.resizeLab = resizeLab;
+
+    const observer = new ResizeObserver(resizeLab);
+
+    observer.observe(viewer);
+
+    window.addEventListener("resize",resizeLab);
+
+    /* BOUCLE DE RENDU */
+
+    let last = performance.now();
+
+    function animate(now) {
+
+        requestAnimationFrame(animate);
+
+        const delta = Math.min(
+            (now-last)/1000,0.05
+        );
+
+        last = now;
+
+        if(currentStep !== 2) return;
+
+        orbit.update();
+
+        animateExperiment(delta);
+
+        renderer.render(scene,camera);
+
+    }
+
+    requestAnimationFrame(animate);
+
+    $("loading").hidden = true;
+
+    labReady = true;
+
+    $("cameraButton").disabled = false;
+
+    updateControls();
+
+}
+
+initializeLab().catch(error => {
+
+    console.error(error);
+
+    $("loading").textContent =
+
+        "Impossible de charger le laboratoire 3D. Vérifiez votre connexion Internet et l'activation de WebGL dans Chrome ou Edge.";
+
+    $("experimentStatus").textContent =
+
+        "Le moteur graphique 3D n'est pas disponible.";
+
+    labReady = false;
+
+    updateControls();
+
+});
+
+</script>
+
+</body>
+</html>
