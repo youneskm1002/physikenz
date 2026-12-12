@@ -1,0 +1,4007 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#103d3a">
+
+<title>PhysiKenz | L'univers des professeurs de physique-chimie</title>
+
+<meta name="description" content="PhysiKenz, plateforme numérique indépendante pour les enseignants de physique-chimie au Maroc. Simulations interactives, cours, évaluations, ressources pédagogiques et gestion des classes.">
+
+<style>
+
+/* ==========================================
+   01. COULEURS ET DESIGN GLOBAL
+========================================== */
+
+:root {
+    --primary: #103d3a;
+    --secondary: #16796b;
+    --light-green: #e0f2e9;
+    --gold: #f3c676;
+    --background: #f6f8f5;
+    --white: #ffffff;
+    --text: #16332f;
+    --muted: #647672;
+    --border: #dce7e0;
+    --shadow: 0 12px 40px rgba(16,61,58,0.08);
+    --radius: 20px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 140px;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.65;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+a,
+input {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 4px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.container {
+    width: min(1240px, 92%);
+    margin: auto;
+}
+
+.section {
+    padding: 85px 0;
+}
+
+.section-label {
+    display: inline-block;
+    color: var(--secondary);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.section-heading {
+    margin-bottom: 36px;
+}
+
+.section-heading h2 {
+    font-size: clamp(28px, 4vw, 42px);
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+    margin-bottom: 12px;
+}
+
+.section-heading p {
+    max-width: 720px;
+    color: var(--muted);
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 22px;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: 0.22s;
+    text-align: center;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--secondary);
+}
+
+.btn-outline {
+    background: white;
+    color: var(--primary);
+    border-color: var(--border);
+}
+
+.btn-outline:hover {
+    background: var(--light-green);
+}
+
+.btn-gold {
+    background: var(--gold);
+    color: var(--primary);
+}
+
+.btn-gold:hover {
+    background: #ffdaa0;
+}
+
+.btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+    transform: none;
+}
+
+.full-width {
+    width: 100%;
+}
+
+.badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 30px;
+    background: var(--light-green);
+    color: var(--secondary);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.badge-premium {
+    background: #fff1d7;
+    color: #8b6018;
+}
+
+/* ==========================================
+   02. BARRE D'ANNONCE
+========================================== */
+
+.announcement {
+    background: var(--primary);
+    color: #e2f3ed;
+    text-align: center;
+    padding: 9px 15px;
+    font-size: 12px;
+}
+
+.announcement strong {
+    color: var(--gold);
+}
+
+/* ==========================================
+   03. HEADER - LOGO - RECHERCHE
+========================================== */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.97);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+}
+
+.header-main {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    min-height: 80px;
+}
+
+.menu-button {
+    width: 45px;
+    height: 45px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: white;
+    color: var(--primary);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.menu-button svg {
+    width: 24px;
+    height: 24px;
+}
+
+.menu-button:hover {
+    background: var(--light-green);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    flex-shrink: 0;
+}
+
+.logo-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 13px;
+    background: var(--primary);
+    color: var(--gold);
+    display: grid;
+    place-items: center;
+}
+
+.logo-icon svg {
+    width: 34px;
+    height: 34px;
+}
+
+.logo-name {
+    font-size: 26px;
+    font-weight: 850;
+    letter-spacing: -1.7px;
+    line-height: 1;
+}
+
+.logo-name span {
+    color: var(--secondary);
+}
+
+.logo-subtitle {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 1.8px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.search-container {
+    flex: 1;
+    position: relative;
+    min-width: 0;
+    max-width: 490px;
+    margin-left: auto;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #f3f6f3;
+    border: 1px solid var(--border);
+    padding: 11px 15px;
+    border-radius: 12px;
+}
+
+.search-box:focus-within {
+    border-color: var(--secondary);
+    background: white;
+}
+
+.search-box svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    color: var(--muted);
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+    background: transparent;
+    width: 100%;
+    min-width: 0;
+    color: var(--text);
+    font-size: 14px;
+}
+
+.search-box kbd {
+    color: var(--muted);
+    background: white;
+    border: 1px solid var(--border);
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.search-results {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    padding: 8px;
+    max-height: 350px;
+    overflow-y: auto;
+    z-index: 150;
+}
+
+.search-result {
+    display: block;
+    padding: 12px;
+    border-radius: 9px;
+}
+
+.search-result:hover {
+    background: var(--light-green);
+}
+
+.search-result strong {
+    display: block;
+    font-size: 14px;
+}
+
+.search-result small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.search-empty {
+    padding: 13px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.auth-buttons {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.auth-buttons .btn {
+    padding: 11px 17px;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    min-height: 45px;
+    border-top: 1px solid #eef2ee;
+    white-space: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.navigation::-webkit-scrollbar {
+    display: none;
+}
+
+.navigation a {
+    font-size: 13px;
+    font-weight: 650;
+    transition: 0.2s;
+}
+
+.navigation a:hover {
+    color: var(--secondary);
+}
+
+.navigation .premium-link {
+    color: var(--secondary);
+    font-weight: 800;
+}
+
+/* ==========================================
+   04. MENU LATÉRAL
+========================================== */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(310px, 90vw);
+    background: white;
+    z-index: 500;
+    transform: translateX(-105%);
+    transition: transform 0.3s;
+    overflow-y: auto;
+    padding: 24px;
+    box-shadow: 15px 0 50px rgba(0,0,0,0.1);
+    visibility: hidden;
+}
+
+.sidebar.active {
+    transform: translateX(0);
+    visibility: visible;
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.close-button {
+    background: #edf2ee;
+    border: none;
+    color: var(--text);
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    font-size: 23px;
+    flex-shrink: 0;
+}
+
+.close-button:hover {
+    background: var(--light-green);
+}
+
+.menu-label {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 800;
+    margin: 24px 0 10px;
+}
+
+.sidebar a.menu-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 3px;
+}
+
+.sidebar a.menu-link:hover {
+    background: var(--light-green);
+    color: var(--secondary);
+}
+
+.sidebar-account {
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border);
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10,31,27,0.55);
+    backdrop-filter: blur(3px);
+    z-index: 450;
+}
+
+/* ==========================================
+   05. PAGE D'ACCUEIL
+========================================== */
+
+.hero {
+    padding: 76px 0 55px;
+    background:
+        radial-gradient(
+            ellipse at 85% 25%,
+            #d8efe3,
+            transparent 58%
+        ),
+        var(--background);
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 55px;
+}
+
+.hero-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 13px;
+    background: var(--light-green);
+    border-radius: 30px;
+    color: var(--secondary);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--secondary);
+}
+
+.hero h1 {
+    font-size: clamp(39px, 5.4vw, 70px);
+    letter-spacing: -3px;
+    line-height: 1.08;
+    margin-bottom: 24px;
+    font-weight: 850;
+}
+
+.hero h1 span {
+    color: var(--secondary);
+}
+
+.hero-description {
+    color: var(--muted);
+    font-size: 17px;
+    max-width: 590px;
+    margin-bottom: 28px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.hero-note {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 23px;
+}
+
+.hero-note span {
+    color: var(--secondary);
+    font-weight: 800;
+}
+
+/* ==========================================
+   06. APERÇU VISUEL DE LA PLATEFORME
+========================================== */
+
+.showcase {
+    position: relative;
+}
+
+.showcase::before {
+    content: "";
+    position: absolute;
+    inset: -12px 8px 8px -13px;
+    border: 1px dashed #9cc8b6;
+    border-radius: 32px;
+    transform: rotate(-3deg);
+}
+
+.showcase-window {
+    position: relative;
+    background: var(--primary);
+    color: white;
+    padding: 23px;
+    border-radius: 26px;
+    box-shadow: 0 25px 55px rgba(16,61,58,0.24);
+}
+
+.window-top {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-bottom: 1px solid #ffffff20;
+    padding-bottom: 16px;
+}
+
+.window-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #8ec2ae;
+}
+
+.window-top small {
+    margin-left: auto;
+    color: #b7d7cb;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.window-content {
+    padding-top: 25px;
+}
+
+.window-content .window-label {
+    font-size: 10px;
+    color: #a7cfc0;
+    letter-spacing: 1.6px;
+}
+
+.window-content h2 {
+    font-size: 25px;
+    line-height: 1.3;
+    margin: 8px 0 22px;
+}
+
+.window-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.mini-card {
+    padding: 17px;
+    border-radius: 14px;
+    background: #ffffff0e;
+    border: 1px solid #ffffff19;
+}
+
+.mini-card .mini-icon {
+    font-size: 25px;
+    color: var(--gold);
+    margin-bottom: 8px;
+}
+
+.mini-card strong {
+    font-size: 14px;
+    display: block;
+}
+
+.mini-card small {
+    color: #bdd9ce;
+    font-size: 11px;
+}
+
+.lab-preview {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: #d9efe5;
+    color: var(--primary);
+    padding: 18px;
+    border-radius: 15px;
+}
+
+.lab-preview svg {
+    width: 100px;
+    flex-shrink: 0;
+}
+
+.lab-preview h3 {
+    font-size: 18px;
+}
+
+.lab-preview p {
+    font-size: 12px;
+    color: #4d7165;
+}
+
+.floating-label {
+    position: absolute;
+    bottom: -17px;
+    right: -7px;
+    border: 1px solid var(--border);
+    background: white;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 12px 16px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+/* ==========================================
+   07. AVANTAGES
+========================================== */
+
+.feature-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: white;
+    border: 1px solid var(--border);
+    margin-top: 55px;
+    border-radius: 17px;
+}
+
+.feature {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 23px;
+}
+
+.feature + .feature {
+    border-left: 1px solid var(--border);
+}
+
+.feature-icon {
+    font-size: 26px;
+    color: var(--secondary);
+}
+
+.feature strong {
+    display: block;
+    font-size: 14px;
+}
+
+.feature small {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* ==========================================
+   08. VIDÉO DE PRÉSENTATION
+========================================== */
+
+.video-section {
+    background: white;
+    border-block: 1px solid var(--border);
+}
+
+.video-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 0.65fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.video-frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 24px;
+    background: var(--primary);
+    box-shadow: var(--shadow);
+}
+
+.video-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 22px;
+    background:
+        radial-gradient(circle at 0% 100%, #3c8879, transparent 60%),
+        var(--primary);
+    color: white;
+}
+
+.video-placeholder .video-badge {
+    position: absolute;
+    top: 17px;
+    left: 17px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    background: #ffffff16;
+    padding: 6px 12px;
+    border-radius: 20px;
+}
+
+.play-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #ffffff1a;
+    border: 1px solid #ffffff35;
+    font-size: 27px;
+    color: var(--gold);
+    margin-bottom: 17px;
+}
+
+.video-placeholder h3 {
+    font-size: clamp(18px, 3vw, 28px);
+}
+
+.video-placeholder p {
+    font-size: 12px;
+    color: #b6d9cd;
+    margin-top: 7px;
+}
+
+.video-frame video {
+    width: 100%;
+    height: 100%;
+    background: black;
+    object-fit: contain;
+}
+
+.video-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin: 22px 0;
+}
+
+.step-number {
+    background: var(--light-green);
+    color: var(--secondary);
+    font-weight: 800;
+    font-size: 13px;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.video-step h3 {
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+.video-step p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* ==========================================
+   09. ESPACES PÉDAGOGIQUES
+========================================== */
+
+.levels-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    gap: 20px;
+}
+
+.level-card {
+    background: white;
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 6px 20px rgba(16,61,58,0.03);
+    transition: 0.25s;
+    display: flex;
+    flex-direction: column;
+}
+
+.level-card:hover {
+    transform: translateY(-5px);
+    border-color: #9bc4b5;
+    box-shadow: var(--shadow);
+}
+
+.card-icon {
+    width: 56px;
+    height: 56px;
+    display: grid;
+    place-items: center;
+    background: var(--light-green);
+    border-radius: 15px;
+    font-size: 25px;
+    margin-bottom: 20px;
+    color: var(--secondary);
+    flex-shrink: 0;
+}
+
+.level-card h3 {
+    font-size: 22px;
+    line-height: 1.3;
+    margin-bottom: 12px;
+}
+
+.level-card p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.level-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 23px;
+}
+
+.level-tags span {
+    padding: 6px 11px;
+    background: #f0f5f0;
+    border: 1px solid #e3ebe3;
+    border-radius: 7px;
+    color: #3b6255;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    background: none;
+    color: var(--secondary);
+    text-align: left;
+    font-weight: 750;
+    font-size: 13px;
+}
+
+.card-link:hover {
+    color: var(--primary);
+    text-decoration: underline;
+}
+
+.level-card .card-link {
+    margin-top: auto;
+}
+
+/* ==========================================
+   10. RESSOURCES ET OUTILS
+========================================== */
+
+.tools-section {
+    background: #eef4ee;
+    border-block: 1px solid var(--border);
+}
+
+.tools-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 18px;
+}
+
+.tool-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px;
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    transition: 0.22s;
+}
+
+.tool-card:hover {
+    border-color: #9bc4b5;
+    box-shadow: var(--shadow);
+}
+
+.tool-card .card-icon {
+    margin-bottom: 0;
+    width: 48px;
+    height: 48px;
+    font-size: 23px;
+}
+
+.tool-content {
+    min-width: 0;
+    flex: 1;
+}
+
+.tool-content h3 {
+    font-size: 19px;
+    line-height: 1.3;
+    margin: 7px 0 10px;
+}
+
+.tool-content p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 14px;
+}
+
+/* ==========================================
+   11. APERÇU KENZGESTION
+========================================== */
+
+.gestion-demo {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 27px;
+    margin-top: 30px;
+}
+
+.gestion-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.gestion-top h3 {
+    font-size: 23px;
+}
+
+.gestion-top p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    padding: 16px;
+    background: #f2f7f2;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+}
+
+.stat-card small {
+    color: var(--muted);
+    display: block;
+    font-size: 11px;
+}
+
+.stat-card strong {
+    font-size: 27px;
+    color: var(--primary);
+}
+
+.table-wrapper {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    min-width: 600px;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    background: var(--primary);
+    color: white;
+    font-size: 12px;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:nth-child(even) {
+    background: #f7faf7;
+}
+
+.good {
+    color: #197650;
+    font-weight: 700;
+}
+
+.warning {
+    color: #a16a12;
+    font-weight: 700;
+}
+
+.danger {
+    color: #b34b3c;
+    font-weight: 700;
+}
+
+.demo-note {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 13px;
+}
+
+/* ==========================================
+   12. TARIFS ET ABONNEMENTS
+========================================== */
+
+.pricing-section {
+    background: var(--primary);
+    color: white;
+}
+
+.pricing-section .section-label {
+    color: var(--gold);
+}
+
+.pricing-section .section-heading p {
+    color: #c0d9cf;
+}
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 15px;
+}
+
+.price-card {
+    background: #194b46;
+    border: 1px solid #ffffff20;
+    border-radius: 19px;
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    transition: 0.25s;
+}
+
+.price-card:hover {
+    transform: translateY(-5px);
+}
+
+.price-card.featured {
+    background: #ffffff;
+    color: var(--primary);
+    border: 3px solid var(--gold);
+}
+
+.price-card h3 {
+    font-size: 20px;
+    margin: 16px 0 6px;
+}
+
+.price {
+    font-size: 42px;
+    font-weight: 850;
+    line-height: 1.15;
+    letter-spacing: -2px;
+}
+
+.price small {
+    font-size: 16px;
+    letter-spacing: 0;
+}
+
+.price-description {
+    font-size: 12px;
+    color: #bcd6cb;
+    margin: 12px 0 20px;
+}
+
+.featured .price-description {
+    color: var(--muted);
+}
+
+.price-card .badge {
+    align-self: flex-start;
+}
+
+.price-card .btn {
+    margin-top: auto;
+}
+
+.launch-offer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    border: 1px solid #f3c67660;
+    background: #ffffff09;
+    padding: 24px;
+    border-radius: 17px;
+    margin-top: 24px;
+}
+
+.launch-offer h3 {
+    font-size: 22px;
+    color: var(--gold);
+    margin-bottom: 5px;
+}
+
+.launch-offer p {
+    color: #c6dfd5;
+    font-size: 13px;
+}
+
+.pricing-note {
+    margin-top: 20px;
+    color: #bdd6cb;
+    font-size: 12px;
+}
+
+/* ==========================================
+   13. FAQ
+========================================== */
+
+.faq-grid {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 50px;
+}
+
+.faq-grid h2 {
+    font-size: 35px;
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+    margin-bottom: 15px;
+}
+
+.faq-grid p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+details {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    margin-bottom: 12px;
+}
+
+summary {
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 18px;
+}
+
+details p {
+    padding: 0 18px 18px;
+}
+
+/* ==========================================
+   14. FOOTER
+========================================== */
+
+footer {
+    background: #e8f0e8;
+    border-top: 1px solid var(--border);
+    padding: 50px 0 22px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 35px;
+}
+
+.footer-description {
+    color: var(--muted);
+    font-size: 13px;
+    max-width: 350px;
+    margin-top: 18px;
+}
+
+.footer-column h3 {
+    font-size: 15px;
+    margin-bottom: 17px;
+}
+
+.footer-column a,
+.footer-column button {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 10px;
+    background: none;
+    border: none;
+    text-align: left;
+}
+
+.footer-column a:hover,
+.footer-column button:hover {
+    color: var(--secondary);
+}
+
+.footer-bottom {
+    margin-top: 35px;
+    padding-top: 20px;
+    border-top: 1px solid #cfddd1;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: var(--muted);
+    font-size: 11px;
+    flex-wrap: wrap;
+}
+
+/* ==========================================
+   15. FENÊTRES LOGIN ET SIGN UP
+========================================== */
+
+dialog {
+    border: 1px solid var(--border);
+    border-radius: 23px;
+    width: min(460px, 92vw);
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 28px;
+    margin: auto;
+    background: white;
+    color: var(--text);
+    box-shadow: 0 25px 70px #0003;
+}
+
+dialog::backdrop {
+    background: rgba(10,31,27,0.60);
+    backdrop-filter: blur(4px);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.modal-header h2 {
+    font-size: 27px;
+    letter-spacing: -1px;
+}
+
+.modal-header .section-label {
+    margin-bottom: 5px;
+    font-size: 10px;
+}
+
+.auth-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #eef3ee;
+    padding: 5px;
+    border-radius: 11px;
+    margin-bottom: 22px;
+}
+
+.auth-tabs button {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.auth-tabs button.active {
+    background: white;
+    color: var(--primary);
+    box-shadow: 0 3px 8px #00000008;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.form-group input {
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    width: 100%;
+    background: #f7faf7;
+    font-size: 14px;
+    color: var(--text);
+}
+
+.form-group input:focus {
+    outline: 2px solid #8bc4b0;
+}
+
+.form-group input:disabled {
+    cursor: not-allowed;
+}
+
+.google-button {
+    width: 100%;
+    border: 1px solid var(--border);
+    padding: 12px;
+    background: white;
+    color: var(--text);
+    border-radius: 9px;
+    font-weight: 700;
+    font-size: 13px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.google-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.google-g {
+    font-size: 23px;
+    font-weight: 800;
+    color: #4285f4;
+}
+
+.separator {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 12px;
+    margin: 16px 0;
+}
+
+.separator::before,
+.separator::after {
+    content: "";
+    height: 1px;
+    background: var(--border);
+    flex: 1;
+}
+
+.notice {
+    background: var(--light-green);
+    border-radius: 10px;
+    padding: 13px;
+    color: #356655;
+    font-size: 12px;
+    margin: 18px 0;
+}
+
+.highlight {
+    animation: highlight 1.7s ease;
+}
+
+@keyframes highlight {
+    0%, 100% {
+        outline: 0 solid transparent;
+    }
+
+    40% {
+        outline: 5px solid #8bc9ae;
+    }
+}
+
+/* ==========================================
+   16. RESPONSIVE MOBILE
+========================================== */
+
+@media (max-width: 1000px) {
+
+    .hero-grid {
+        gap: 30px;
+    }
+
+    .header-main {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 13px 0;
+    }
+
+    .search-container {
+        order: 4;
+        flex: 0 0 100%;
+        max-width: none;
+    }
+
+    .auth-buttons {
+        margin-left: auto;
+    }
+
+    .pricing-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+
+@media (max-width: 760px) {
+
+    html {
+        scroll-padding-top: 170px;
+    }
+
+    .section {
+        padding: 55px 0;
+    }
+
+    .hero {
+        padding: 45px 0;
+    }
+
+    .hero-grid,
+    .video-grid,
+    .faq-grid,
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .hero h1 {
+        letter-spacing: -1.7px;
+    }
+
+    .showcase {
+        margin-top: 12px;
+    }
+
+    .feature-strip {
+        grid-template-columns: 1fr;
+    }
+
+    .feature + .feature {
+        border-left: none;
+        border-top: 1px solid var(--border);
+    }
+
+    .levels-grid,
+    .tools-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .launch-offer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .launch-offer .btn {
+        width: 100%;
+    }
+
+    .navigation {
+        gap: 20px;
+    }
+
+    .gestion-demo {
+        padding: 17px;
+    }
+
+    .logo-subtitle {
+        font-size: 7px;
+    }
+}
+
+@media (max-width: 460px) {
+
+    .container {
+        width: 92%;
+    }
+
+    .logo-name {
+        font-size: 21px;
+    }
+
+    .logo-icon {
+        width: 36px;
+        height: 36px;
+    }
+
+    .logo-icon svg {
+        width: 27px;
+    }
+
+    .logo {
+        gap: 7px;
+    }
+
+    .logo-subtitle {
+        display: none;
+    }
+
+    .menu-button {
+        width: 35px;
+        height: 35px;
+    }
+
+    .header-main {
+        gap: 8px;
+    }
+
+    .auth-buttons {
+        gap: 5px;
+    }
+
+    .auth-buttons .btn {
+        padding: 9px 8px;
+        font-size: 11px;
+    }
+
+    .search-box kbd {
+        display: none;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+    }
+
+    .hero-actions .btn {
+        width: 100%;
+    }
+
+    .showcase-window {
+        padding: 17px;
+    }
+
+    .mini-card {
+        padding: 12px;
+    }
+
+    .lab-preview svg {
+        width: 75px;
+    }
+
+    .floating-label {
+        font-size: 10px;
+        right: 0;
+    }
+
+    .pricing-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-card {
+        padding: 10px;
+    }
+
+    .stat-card strong {
+        font-size: 21px;
+    }
+
+    .stat-card small {
+        font-size: 10px;
+    }
+
+    .tool-card {
+        padding: 18px;
+        gap: 11px;
+    }
+
+    .tool-card .card-icon {
+        width: 39px;
+        height: 39px;
+        font-size: 19px;
+    }
+
+    dialog {
+        padding: 22px;
+    }
+}
+
+@media (max-width: 350px) {
+
+    .logo-icon {
+        display: none;
+    }
+
+    .logo-name {
+        font-size: 19px;
+    }
+
+    .header-main {
+        gap: 6px;
+    }
+
+    .auth-buttons .btn {
+        padding: 8px 6px;
+        font-size: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ======================================
+     BARRE D'ANNONCE
+======================================= -->
+
+<div class="announcement">
+    ⚛️ PhysiKenz — Votre futur espace pédagogique.
+    <strong>Plateforme en préparation</strong>
+</div>
+
+<!-- ======================================
+     HEADER
+======================================= -->
+
+<header>
+
+    <div class="container header-main">
+
+        <button
+            class="menu-button"
+            id="menuButton"
+            aria-label="Ouvrir le menu"
+            aria-expanded="false"
+            onclick="openMenu()">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2"
+                 stroke-linecap="round">
+
+                <path d="M4 6H20 M4 12H20 M4 18H20"/>
+
+            </svg>
+
+        </button>
+
+        <a href="#accueil" class="logo">
+
+            <div class="logo-icon">
+
+                <svg viewBox="0 0 40 40">
+
+                    <g fill="none"
+                       stroke="currentColor"
+                       stroke-width="1.7">
+
+                        <ellipse cx="20" cy="20" rx="17" ry="6.5"/>
+
+                        <ellipse cx="20" cy="20" rx="17" ry="6.5"
+                                 transform="rotate(60 20 20)"/>
+
+                        <ellipse cx="20" cy="20" rx="17" ry="6.5"
+                                 transform="rotate(120 20 20)"/>
+
+                    </g>
+
+                    <circle cx="20" cy="20" r="2.8"
+                            fill="currentColor"/>
+
+                </svg>
+
+            </div>
+
+            <div>
+                <div class="logo-name">
+                    Physi<span>Kenz</span>
+                </div>
+
+                <small class="logo-subtitle">
+                    ENSEIGNER AUTREMENT
+                </small>
+            </div>
+
+        </a>
+
+        <!-- Recherche -->
+
+        <div class="search-container" id="searchContainer">
+
+            <div class="search-box">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8">
+
+                    <circle cx="10" cy="10" r="6.5"/>
+                    <path d="M15 15L21 21"/>
+
+                </svg>
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Rechercher un cours, une simulation..."
+                    aria-label="Rechercher sur PhysiKenz"
+                    aria-controls="searchResults"
+                    aria-expanded="false"
+                    autocomplete="off">
+
+                <kbd>Ctrl K</kbd>
+
+            </div>
+
+            <div
+                id="searchResults"
+                class="search-results"
+                aria-live="polite"
+                hidden>
+            </div>
+
+        </div>
+
+        <!-- Connexion et inscription -->
+
+        <div class="auth-buttons">
+
+            <button
+                class="btn btn-outline"
+                onclick="openAuth('login')">
+                Connexion
+            </button>
+
+            <button
+                class="btn btn-primary"
+                onclick="openAuth('signup')">
+                S'inscrire
+            </button>
+
+        </div>
+
+    </div>
+
+    <nav class="container navigation">
+
+        <a href="#accueil">Accueil</a>
+        <a href="#classique">Collège classique</a>
+        <a href="#pionniers">Collèges pionniers</a>
+        <a href="#lycee">Lycée</a>
+        <a href="#lab">Laboratoire</a>
+        <a href="#gestion">Gestion Excel</a>
+        <a href="#documents">Documents</a>
+        <a href="#tarifs" class="premium-link">Premium ✦</a>
+
+    </nav>
+
+</header>
+
+<!-- ======================================
+     MENU LATÉRAL
+======================================= -->
+
+<div
+    class="overlay"
+    id="overlay"
+    onclick="closeMenu()"
+    hidden>
+</div>
+
+<aside
+    class="sidebar"
+    id="sidebar"
+    aria-label="Menu latéral"
+    inert>
+
+    <div class="sidebar-header">
+
+        <div class="logo-name">
+            Physi<span>Kenz</span>
+        </div>
+
+        <button
+            class="close-button"
+            onclick="closeMenu()"
+            aria-label="Fermer le menu">
+            ×
+        </button>
+
+    </div>
+
+    <p class="menu-label">Navigation</p>
+
+    <a class="menu-link" href="#accueil">⌂ Accueil</a>
+
+    <a class="menu-link" href="#presentation">
+        ▷ Présentation
+    </a>
+
+    <p class="menu-label">Niveaux scolaires</p>
+
+    <a class="menu-link" href="#classique">
+        ▤ Collège classique
+    </a>
+
+    <a class="menu-link" href="#pionniers">
+        ☆ Collèges pionniers
+    </a>
+
+    <a class="menu-link" href="#lycee">
+        ◇ Lycée qualifiant
+    </a>
+
+    <p class="menu-label">Ressources et outils</p>
+
+    <a class="menu-link" href="#lab">
+        ⚗ KenzLab
+    </a>
+
+    <a class="menu-link" href="#cours">
+        ▤ KenzCours
+    </a>
+
+    <a class="menu-link" href="#examens">
+        ✓ KenzExam
+    </a>
+
+    <a class="menu-link" href="#gestion">
+        ▥ KenzGestion
+    </a>
+
+    <a class="menu-link" href="#documents">
+        ▧ KenzDoc
+    </a>
+
+    <a class="menu-link" href="#kenztools">
+        ⚙ KenzTools
+    </a>
+
+    <p class="menu-label">Abonnement</p>
+
+    <a class="menu-link" href="#tarifs">
+        ✦ PhysiKenz Premium
+    </a>
+
+    <a class="menu-link" href="#faq">
+        ? Questions fréquentes
+    </a>
+
+    <div class="sidebar-account">
+
+        <button
+            class="btn btn-primary full-width"
+            onclick="closeMenu(); openAuth('login')">
+            Mon espace personnel
+        </button>
+
+    </div>
+
+</aside>
+
+<main>
+
+<!-- ======================================
+     INTRODUCTION
+======================================= -->
+
+<section class="hero" id="accueil">
+
+    <div class="container">
+
+        <div class="hero-grid">
+
+            <div>
+
+                <div class="hero-label">
+                    <span class="status-dot"></span>
+                    Physique-chimie · Maroc
+                </div>
+
+                <h1>
+                    Tout pour enseigner.
+                    <br>
+                    <span>Un seul espace.</span>
+                </h1>
+
+                <p class="hero-description">
+
+                    PhysiKenz est une plateforme numérique
+                    conçue pour accompagner les enseignants
+                    de physique-chimie au Maroc.
+
+                    Retrouvez des ressources pédagogiques,
+                    des expériences interactives et des outils
+                    professionnels pour préparer vos cours,
+                    évaluer et suivre vos élèves.
+
+                </p>
+
+                <div class="hero-actions">
+
+                    <a href="#espaces" class="btn btn-primary">
+                        Explorer la plateforme →
+                    </a>
+
+                    <a href="#presentation" class="btn btn-outline">
+                        ▷ Découvrir en vidéo
+                    </a>
+
+                </div>
+
+                <p class="hero-note">
+                    <span>✓</span>
+                    Collège classique, collèges pionniers
+                    et lycée qualifiant.
+                </p>
+
+            </div>
+
+            <!-- Aperçu de la future plateforme -->
+
+            <div class="showcase">
+
+                <div class="showcase-window">
+
+                    <div class="window-top">
+
+                        <span class="window-dot"></span>
+                        <span class="window-dot"></span>
+                        <span class="window-dot"></span>
+
+                        <small>APERÇU DE LA PLATEFORME</small>
+
+                    </div>
+
+                    <div class="window-content">
+
+                        <span class="window-label">
+                            ESPACE ENSEIGNANT
+                        </span>
+
+                        <h2>Votre univers pédagogique.</h2>
+
+                        <div class="window-grid">
+
+                            <div class="mini-card">
+
+                                <div class="mini-icon">▤</div>
+
+                                <strong>Ressources</strong>
+
+                                <small>Cours · Fiches · PPT</small>
+
+                            </div>
+
+                            <div class="mini-card">
+
+                                <div class="mini-icon">▥</div>
+
+                                <strong>Gestion des classes</strong>
+
+                                <small>Notes · Suivi · Excel</small>
+
+                            </div>
+
+                            <div class="lab-preview">
+
+                                <svg viewBox="0 0 110 90"
+                                     aria-hidden="true">
+
+                                    <path d="M10 80H100"
+                                          stroke="#88ae9d"
+                                          stroke-width="2"/>
+
+                                    <path
+                                        d="M40 8H70 M46 8V35
+                                        L23 68 Q18 79 29 79
+                                        H81 Q92 79 87 68
+                                        L64 35 V8"
+
+                                        fill="#f8fffb"
+                                        stroke="#347e6b"
+                                        stroke-width="2.5"
+                                        stroke-linejoin="round"/>
+
+                                    <path
+                                        d="M33 55H77L86 72
+                                        Q89 77 81 77H29
+                                        Q21 77 25 71Z"
+                                        fill="#6eb99d"/>
+
+                                    <circle cx="43" cy="64" r="3"
+                                            fill="#f3c676"/>
+
+                                    <circle cx="66" cy="68" r="4"
+                                            fill="#f3c676"/>
+
+                                    <circle cx="56" cy="47" r="3"
+                                            fill="#f3c676"/>
+
+                                </svg>
+
+                                <div>
+
+                                    <h3>KenzLab</h3>
+
+                                    <p>
+                                        Manipuler, observer et comprendre.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="floating-label">
+                    ✓ Pensé pour la classe
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="feature-strip">
+
+            <div class="feature">
+
+                <div class="feature-icon">◇</div>
+
+                <div>
+                    <strong>Collège et lycée</strong>
+                    <small>Tous les niveaux, un même espace</small>
+                </div>
+
+            </div>
+
+            <div class="feature">
+
+                <div class="feature-icon">⚗</div>
+
+                <div>
+                    <strong>Laboratoire interactif</strong>
+                    <small>Le professeur pilote l'expérience</small>
+                </div>
+
+            </div>
+
+            <div class="feature">
+
+                <div class="feature-icon">◷</div>
+
+                <div>
+                    <strong>Gagner du temps</strong>
+                    <small>Préparer, évaluer et organiser</small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ======================================
+     VIDÉO DE PRÉSENTATION
+======================================= -->
+
+<section
+    class="section video-section"
+    id="presentation">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="section-label">
+                Découvrez PhysiKenz
+            </span>
+
+            <h2>Votre plateforme, en quelques minutes.</h2>
+
+            <p>
+
+                Découvrez les espaces de PhysiKenz
+                et comment ils sont conçus pour simplifier
+                votre travail au quotidien.
+
+            </p>
+
+        </div>
+
+        <div class="video-grid">
+
+            <div class="video-frame">
+
+                <div
+                    class="video-placeholder"
+                    id="videoPlaceholder">
+
+                    <span class="video-badge">
+                        VIDÉO DE PRÉSENTATION
+                    </span>
+
+                    <div class="play-icon">▶</div>
+
+                    <h3>Bienvenue dans PhysiKenz</h3>
+
+                    <p>Vidéo de présentation à venir</p>
+
+                </div>
+
+                <!--
+                POUR AJOUTER LA VIDÉO :
+
+                Créer un dossier videos sur GitHub.
+                Ajouter presentation.mp4.
+                Modifier CONFIG.introVideo dans le JavaScript.
+                -->
+
+                <video
+                    id="introVideo"
+                    controls
+                    playsinline
+                    preload="metadata"
+                    aria-label="Présentation de PhysiKenz"
+                    hidden>
+                </video>
+
+            </div>
+
+            <div>
+
+                <div class="video-step">
+
+                    <div class="step-number">01</div>
+
+                    <div>
+
+                        <h3>Choisissez votre niveau</h3>
+
+                        <p>
+                            Collège classique, pionnier
+                            ou lycée qualifiant.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="video-step">
+
+                    <div class="step-number">02</div>
+
+                    <div>
+
+                        <h3>Préparez votre séance</h3>
+
+                        <p>
+                            Retrouvez les cours, fiches,
+                            présentations et simulations.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="video-step">
+
+                    <div class="step-number">03</div>
+
+                    <div>
+
+                        <h3>Enseignez et expérimentez</h3>
+
+                        <p>
+                            Pilotez les expériences interactives
+                            directement devant vos élèves.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="video-step">
+
+                    <div class="step-number">04</div>
+
+                    <div>
+
+                        <h3>Évaluez et suivez vos élèves</h3>
+
+                        <p>
+                            Organisez vos notes, observations
+                            et résultats scolaires.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ======================================
+     NIVEAUX SCOLAIRES
+======================================= -->
+
+<section class="section" id="espaces">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="section-label">
+                Espaces pédagogiques
+            </span>
+
+            <h2>À chaque niveau, ses ressources.</h2>
+
+            <p>
+                Des espaces adaptés aux enseignants
+                du collège et du lycée au Maroc.
+            </p>
+
+        </div>
+
+        <div class="levels-grid">
+
+            <!-- Collège classique -->
+
+            <article class="level-card" id="classique">
+
+                <div class="card-icon">▤</div>
+
+                <h3>Collège classique</h3>
+
+                <p>
+                    Cours, exercices, activités expérimentales,
+                    fiches pédagogiques et évaluations pour
+                    l'enseignement classique.
+                </p>
+
+                <div class="level-tags">
+                    <span>1AC</span>
+                    <span>2AC</span>
+                    <span>3AC</span>
+                </div>
+
+                <button
+                    class="card-link"
+                    onclick="openResource('classique')">
+                    Découvrir cet espace →
+                </button>
+
+            </article>
+
+            <!-- Collèges pionniers -->
+
+            <article class="level-card" id="pionniers">
+
+                <div class="card-icon">☆</div>
+
+                <h3>Collèges pionniers</h3>
+
+                <p>
+                    Ressources pour l'enseignement explicite,
+                    activités pédagogiques, soutien,
+                    remédiation et évaluations.
+                </p>
+
+                <div class="level-tags">
+                    <span>1AC</span>
+                    <span>2AC</span>
+                    <span>3AC</span>
+                </div>
+
+                <button
+                    class="card-link"
+                    onclick="openResource('pionniers')">
+                    Découvrir cet espace →
+                </button>
+
+            </article>
+
+            <!-- Lycée -->
+
+            <article class="level-card" id="lycee">
+
+                <div class="card-icon">◇</div>
+
+                <h3>Lycée qualifiant</h3>
+
+                <p>
+                    Ressources de physique et de chimie,
+                    exercices approfondis, évaluations
+                    et préparation aux examens.
+                </p>
+
+                <div class="level-tags">
+                    <span>Tronc commun</span>
+                    <span>1BAC</span>
+                    <span>2BAC</span>
+                </div>
+
+                <button
+                    class="card-link"
+                    onclick="openResource('lycee')">
+                    Découvrir cet espace →
+                </button>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ======================================
+     SERVICES ET OUTILS PÉDAGOGIQUES
+======================================= -->
+
+<section class="section tools-section" id="outils">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="section-label">
+                Votre boîte à outils
+            </span>
+
+            <h2>Bien plus qu'une bibliothèque.</h2>
+
+            <p>
+
+                Tous les outils essentiels pour préparer,
+                enseigner, expérimenter, évaluer
+                et organiser votre travail.
+
+            </p>
+
+        </div>
+
+        <div class="tools-grid">
+
+            <!-- KenzLab -->
+
+            <article class="tool-card" id="lab">
+
+                <div class="card-icon">⚗</div>
+
+                <div class="tool-content">
+
+                    <span class="badge badge-premium">
+                        PREMIUM
+                    </span>
+
+                    <h3>KenzLab</h3>
+
+                    <p>
+                        Laboratoire virtuel, simulations HTML,
+                        expériences interactives, animations
+                        scientifiques et démarche d'investigation.
+                    </p>
+
+                    <button
+                        class="card-link"
+                        onclick="openResource('lab')">
+                        Explorer KenzLab →
+                    </button>
+
+                </div>
+
+            </article>
+
+            <!-- KenzCours -->
+
+            <article class="tool-card" id="cours">
+
+                <div class="card-icon">▤</div>
+
+                <div class="tool-content">
+
+                    <span class="badge badge-premium">
+                        PREMIUM
+                    </span>
+
+                    <h3>KenzCours</h3>
+
+                    <p>
+                        Cours, séries d'exercices, corrections,
+                        activités et présentations PowerPoint.
+                    </p>
+
+                    <button
+                        class="card-link"
+                        onclick="openResource('cours')">
+                        Explorer KenzCours →
+                    </button>
+
+                </div>
+
+            </article>
+
+            <!-- KenzExam -->
+
+            <article class="tool-card" id="examens">
+
+                <div class="card-icon">✓</div>
+
+                <div class="tool-content">
+
+                    <span class="badge badge-premium">
+                        PREMIUM
+                    </span>
+
+                    <h3>KenzExam</h3>
+
+                    <p>
+                        Contrôles continus, devoirs,
+                        examens, barèmes, corrections
+                        et grilles d'évaluation.
+                    </p>
+
+                    <button
+                        class="card-link"
+                        onclick="openResource('examens')">
+                        Explorer KenzExam →
+                    </button>
+
+                </div>
+
+            </article>
+
+            <!-- KenzGestion -->
+
+            <article class="tool-card" id="gestion">
+
+                <div class="card-icon">▥</div>
+
+                <div class="tool-content">
+
+                    <span class="badge badge-premium">
+                        PREMIUM
+                    </span>
+
+                    <h3>KenzGestion</h3>
+
+                    <p>
+                        Fichiers Excel, calcul des moyennes,
+                        absences, observations, suivi des élèves
+                        et analyse des résultats scolaires.
+                    </p>
+
+                    <button
+                        class="card-link"
+                        onclick="openResource('gestion')">
+                        Explorer KenzGestion →
+                    </button>
+
+                </div>
+
+            </article>
+
+            <!-- KenzDoc -->
+
+            <article class="tool-card" id="documents">
+
+                <div class="card-icon">▧</div>
+
+                <div class="tool-content">
+
+                    <span class="badge badge-premium">
+                        PREMIUM
+                    </span>
+
+                    <h3>KenzDoc</h3>
+
+                    <p>
+                        Fiches pédagogiques, planifications,
+                        cahiers de textes, documents administratifs
+                        et modèles modifiables.
+                    </p>
+
+                    <button
+                        class="card-link"
+                        onclick="openResource('documents')">
+                        Explorer KenzDoc →
+                    </button>
+
+                </div>
+
+            </article>
+
+            <!-- KenzTools -->
+
+            <article class="tool-card" id="kenztools">
+
+                <div class="card-icon">⚙</div>
+
+                <div class="tool-content">
+
+                    <span class="badge badge-premium">
+                        PREMIUM
+                    </span>
+
+                    <h3>KenzTools</h3>
+
+                    <p>
+                        Générateurs de contrôles,
+                        outils numériques, statistiques
+                        et aides à la préparation pédagogique.
+                    </p>
+
+                    <button
+                        class="card-link"
+                        onclick="openResource('kenztools')">
+                        Explorer KenzTools →
+                    </button>
+
+                </div>
+
+            </article>
+
+        </div>
+
+        <!-- Aperçu des fichiers Excel -->
+
+        <div class="gestion-demo">
+
+            <div class="gestion-top">
+
+                <div>
+
+                    <span class="section-label">
+                        Aperçu KenzGestion
+                    </span>
+
+                    <h3>Le suivi des élèves, simplifié.</h3>
+
+                    <p>
+                        Exemple de tableau de bord
+                        pour la gestion des notes.
+                    </p>
+
+                </div>
+
+                <span class="badge">DÉMONSTRATION</span>
+
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <small>Élèves</small>
+                    <strong>4</strong>
+                </div>
+
+                <div class="stat-card">
+                    <small>Moyenne de classe</small>
+                    <strong>11,67</strong>
+                </div>
+
+                <div class="stat-card">
+                    <small>Réussite ≥ 10/20</small>
+                    <strong>50%</strong>
+                </div>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Élève</th>
+                            <th>CC1</th>
+                            <th>CC2</th>
+                            <th>CC3</th>
+                            <th>Moyenne</th>
+                            <th>Absences</th>
+                            <th>Observation</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>Élève 01</td>
+                            <td>15</td>
+                            <td>17</td>
+                            <td>16</td>
+                            <td class="good">16</td>
+                            <td>0</td>
+                            <td class="good">Excellent travail</td>
+                        </tr>
+
+                        <tr>
+                            <td>Élève 02</td>
+                            <td>8</td>
+                            <td>10</td>
+                            <td>9</td>
+                            <td class="warning">9</td>
+                            <td>2</td>
+                            <td>Besoin de soutien</td>
+                        </tr>
+
+                        <tr>
+                            <td>Élève 03</td>
+                            <td>12</td>
+                            <td>14</td>
+                            <td>16</td>
+                            <td class="good">14</td>
+                            <td>1</td>
+                            <td>En progression</td>
+                        </tr>
+
+                        <tr>
+                            <td>Élève 04</td>
+                            <td>5</td>
+                            <td>8</td>
+                            <td>10</td>
+                            <td class="danger">7,67</td>
+                            <td>4</td>
+                            <td>Difficultés</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p class="demo-note">
+
+                Données fictives à titre illustratif.
+                Les fichiers Excel téléchargeables seront
+                ajoutés progressivement.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ======================================
+     ABONNEMENTS PREMIUM
+======================================= -->
+
+<section class="section pricing-section" id="tarifs">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="section-label">
+                ✦ PhysiKenz Premium
+            </span>
+
+            <h2>Un abonnement. Tous les espaces.</h2>
+
+            <p>
+
+                Des tarifs accessibles, pensés pour
+                les enseignants. Un seul abonnement
+                pour accéder au catalogue Premium disponible.
+
+            </p>
+
+        </div>
+
+        <!-- Les tarifs sont générés par JavaScript -->
+
+        <div class="pricing-grid" id="pricingGrid"></div>
+
+        <div class="launch-offer">
+
+            <div>
+
+                <h3>
+
+                    Offre de lancement :
+                    <span id="launchPrice">99</span> DH / an
+
+                </h3>
+
+                <p>
+                    Offre annuelle envisagée pour
+                    le lancement de PhysiKenz.
+                </p>
+
+            </div>
+
+            <button
+                class="btn btn-gold"
+                onclick="selectPlan('launch')">
+
+                Découvrir l'offre →
+
+            </button>
+
+        </div>
+
+        <p class="pricing-note">
+
+            Tarifs prévisionnels.
+            Les abonnements ne sont pas encore ouverts.
+            Aucun paiement n'est effectué sur cette version.
+
+        </p>
+
+    </div>
+
+</section>
+
+<!-- ======================================
+     QUESTIONS FRÉQUENTES
+======================================= -->
+
+<section class="section" id="faq">
+
+    <div class="container faq-grid">
+
+        <div>
+
+            <span class="section-label">
+                Questions fréquentes
+            </span>
+
+            <h2>Une plateforme pensée pour vous.</h2>
+
+            <p>
+                Retrouvez les réponses aux principales
+                questions concernant PhysiKenz.
+            </p>
+
+        </div>
+
+        <div>
+
+            <details>
+
+                <summary>
+                    À qui s'adresse PhysiKenz ?
+                </summary>
+
+                <p>
+                    PhysiKenz est destinée aux enseignants
+                    de physique-chimie au Maroc, dans les
+                    collèges classiques, les collèges pionniers
+                    et les lycées qualifiants.
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    Que comprend l'abonnement Premium ?
+                </summary>
+
+                <p>
+                    L'abonnement donnera accès au catalogue
+                    Premium disponible : cours, simulations,
+                    évaluations, documents et fichiers Excel.
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    Les simulations sont-elles interactives ?
+                </summary>
+
+                <p>
+                    Oui, les simulations prévues permettront
+                    aux enseignants de manipuler les outils,
+                    contrôler les expériences et afficher
+                    progressivement les observations et conclusions.
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    Puis-je utiliser PhysiKenz en classe ?
+                </summary>
+
+                <p>
+                    La plateforme est conçue pour faciliter
+                    la projection en classe avec un vidéoprojecteur,
+                    sur ordinateur ou tablette.
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    Comment utiliser les fichiers Excel ?
+                </summary>
+
+                <p>
+                    Les fichiers seront téléchargeables et
+                    modifiables sur votre ordinateur.
+                    Vous pourrez gérer vos notes, absences,
+                    observations et résultats localement.
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    PhysiKenz est-elle une plateforme officielle ?
+                </summary>
+
+                <p>
+                    Non. PhysiKenz est un projet éducatif
+                    indépendant et n'est pas un site officiel
+                    du ministère de l'Éducation nationale.
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    Les abonnements sont-ils déjà disponibles ?
+                </summary>
+
+                <p>
+                    Non. La plateforme est en développement.
+                    Les comptes, abonnements et paiements
+                    seront activés après leur mise en place
+                    et leurs tests de sécurité.
+                </p>
+
+            </details>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+<!-- ======================================
+     FOOTER
+======================================= -->
+
+<footer>
+
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div>
+
+                <div class="logo-name">
+                    Physi<span>Kenz</span>
+                </div>
+
+                <p class="footer-description">
+
+                    La plateforme numérique indépendante
+                    dédiée aux enseignants de
+                    physique-chimie au Maroc.
+
+                    <br><br>
+
+                    Enseigner • Expérimenter • Évaluer • Innover
+
+                </p>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>Explorer</h3>
+
+                <a href="#classique">Collège classique</a>
+                <a href="#pionniers">Collèges pionniers</a>
+                <a href="#lycee">Lycée qualifiant</a>
+                <a href="#lab">Laboratoire virtuel</a>
+                <a href="#gestion">Gestion Excel</a>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>Informations</h3>
+
+                <a href="#tarifs">Abonnements</a>
+                <a href="#faq">Questions fréquentes</a>
+
+                <button onclick="showContact()">
+                    Nous contacter
+                </button>
+
+                <button onclick="showPrivacy()">
+                    Confidentialité
+                </button>
+
+                <button onclick="openAuth('login')">
+                    Mon compte
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <span>
+
+                © <span id="currentYear"></span>
+                PhysiKenz. Tous droits réservés.
+
+            </span>
+
+            <span>
+                Projet éducatif indépendant · Maroc
+            </span>
+
+        </div>
+
+    </div>
+
+</footer>
+
+<!-- ======================================
+     LOGIN ET SIGN UP
+======================================= -->
+
+<dialog id="authDialog" aria-labelledby="authTitle">
+
+    <div class="modal-header">
+
+        <div>
+
+            <span class="section-label">
+                Espace enseignant
+            </span>
+
+            <h2 id="authTitle">Bienvenue</h2>
+
+        </div>
+
+        <button
+            class="close-button"
+            onclick="closeDialog('authDialog')"
+            aria-label="Fermer">
+
+            ×
+
+        </button>
+
+    </div>
+
+    <div class="auth-tabs">
+
+        <button
+            id="loginTab"
+            class="active"
+            onclick="switchAuth('login')">
+
+            Connexion
+
+        </button>
+
+        <button
+            id="signupTab"
+            onclick="switchAuth('signup')">
+
+            Inscription
+
+        </button>
+
+    </div>
+
+    <form id="authForm" onsubmit="return false">
+
+        <div class="form-group" id="nameGroup" hidden>
+
+            <label for="fullName">Nom complet</label>
+
+            <input
+                type="text"
+                id="fullName"
+                placeholder="Votre nom complet"
+                autocomplete="name"
+                disabled>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="email">
+                Adresse e-mail
+            </label>
+
+            <input
+                type="email"
+                id="email"
+                placeholder="exemple@gmail.com"
+                autocomplete="email"
+                disabled>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="password">
+                Mot de passe
+            </label>
+
+            <input
+                type="password"
+                id="password"
+                placeholder="••••••••"
+                autocomplete="current-password"
+                disabled>
+
+        </div>
+
+        <button
+            class="btn btn-primary full-width"
+            type="submit"
+            id="authSubmit"
+            disabled>
+
+            Se connecter
+
+        </button>
+
+        <div class="separator">OU</div>
+
+        <button
+            class="google-button"
+            type="button"
+            disabled>
+
+            <span class="google-g">G</span>
+
+            Continuer avec Google
+
+        </button>
+
+        <div class="notice">
+
+            L'inscription et la connexion seront disponibles
+            après l'intégration d'un système sécurisé
+            d'authentification.
+
+            Aucun identifiant ni mot de passe n'est collecté
+            dans cette version.
+
+        </div>
+
+    </form>
+
+</dialog>
+
+<!-- ======================================
+     FENÊTRE D'INFORMATION
+======================================= -->
+
+<dialog id="infoDialog" aria-labelledby="infoTitle">
+
+    <div class="modal-header">
+
+        <div>
+
+            <span class="section-label">
+                PhysiKenz
+            </span>
+
+            <h2 id="infoTitle"></h2>
+
+        </div>
+
+        <button
+            class="close-button"
+            onclick="closeDialog('infoDialog')"
+            aria-label="Fermer">
+
+            ×
+
+        </button>
+
+    </div>
+
+    <p id="infoText"></p>
+
+    <div class="notice" id="infoNotice"></div>
+
+    <button
+        class="btn btn-primary full-width"
+        onclick="closeDialog('infoDialog')">
+
+        Compris
+
+    </button>
+
+</dialog>
+
+<!-- ======================================
+     JAVASCRIPT
+======================================= -->
+
+<script>
+
+"use strict";
+
+/* ==========================================
+   01. CONFIGURATION DU SITE
+
+   Modifier les informations ici.
+   Ne jamais mettre de mot de passe personnel
+   ou de clé secrète dans ce fichier.
+========================================== */
+
+const CONFIG = {
+
+    siteName: "PhysiKenz",
+
+    // Ajouter ici votre adresse professionnelle publique.
+
+    contactEmail: "",
+
+    // Après avoir ajouté la vidéo sur GitHub :
+    // introVideo: "videos/presentation.mp4",
+
+    introVideo: "",
+
+    launchPrice: 99,
+
+    plans: [
+
+        {
+            id: "month",
+            name: "Mensuel",
+            price: 19,
+            duration: "1 mois",
+            description: "Pour découvrir les ressources.",
+            featured: false
+        },
+
+        {
+            id: "quarter",
+            name: "Trimestriel",
+            price: 49,
+            duration: "3 mois",
+            description: "Pour préparer un trimestre.",
+            featured: false
+        },
+
+        {
+            id: "semester",
+            name: "Semestriel",
+            price: 79,
+            duration: "6 mois",
+            description: "Pour avancer à votre rythme.",
+            featured: false
+        },
+
+        {
+            id: "year",
+            name: "Annuel",
+            price: 129,
+            duration: "12 mois",
+            description: "Pour toute une année d'accès.",
+            featured: true
+        }
+
+    ]
+
+};
+
+/* ==========================================
+   02. CATALOGUE DE RECHERCHE
+
+   Ajouter les futures pages et ressources ici.
+========================================== */
+
+const catalogue = [
+
+    {
+        id: "classique",
+        title: "Collège classique",
+        description: "Cours et ressources 1AC, 2AC, 3AC.",
+        keywords: "collège classique normal 1ac 2ac 3ac physique chimie عادي إعدادي"
+    },
+
+    {
+        id: "pionniers",
+        title: "Collèges pionniers",
+        description: "Enseignement explicite, soutien et remédiation.",
+        keywords: "raida riyada pionnier tarl modelage 1ac 2ac 3ac الريادة إعداديات"
+    },
+
+    {
+        id: "lycee",
+        title: "Lycée qualifiant",
+        description: "Tronc commun, 1BAC et 2BAC.",
+        keywords: "lycée tc tronc commun bac sciences physique chimie ثانوي"
+    },
+
+    {
+        id: "lab",
+        title: "KenzLab — Simulations interactives",
+        description: "Laboratoire virtuel et expériences scientifiques.",
+        keywords: "simulation expérience laboratoire animation vidéo html eau acide dilution ph chimie électricité محاكاة تجربة"
+    },
+
+    {
+        id: "cours",
+        title: "KenzCours — Cours et exercices",
+        description: "Cours, exercices, corrections et PowerPoint.",
+        keywords: "cours exercice série correction ppt powerpoint pdf دروس تمارين"
+    },
+
+    {
+        id: "examens",
+        title: "KenzExam — Évaluations",
+        description: "Contrôles, examens et corrections.",
+        keywords: "contrôle examen devoir note barème évaluation فرض فروض امتحان"
+    },
+
+    {
+        id: "gestion",
+        title: "KenzGestion — Gestion Excel",
+        description: "Notes, moyennes, absences et suivi des élèves.",
+        keywords: "excel xlsx massar note moyenne absence observation comportement élève classe نقط غياب ملاحظات"
+    },
+
+    {
+        id: "documents",
+        title: "KenzDoc — Documents pédagogiques",
+        description: "Fiches, planning et cahier de textes.",
+        keywords: "fiche pédagogique word document cahier textes planification جذاذة وثائق"
+    },
+
+    {
+        id: "kenztools",
+        title: "KenzTools — Outils numériques",
+        description: "Générateurs et outils pour les enseignants.",
+        keywords: "générateur outil statistique analyse numérique"
+    },
+
+    {
+        id: "tarifs",
+        title: "Abonnements Premium",
+        description: "Tarifs et offre de lancement.",
+        keywords: "abonnement premium prix paiement dh mad tarif اشتراك ثمن"
+    }
+
+];
+
+/* ==========================================
+   03. MENU LATÉRAL
+========================================== */
+
+function openMenu() {
+
+    const sidebar = document.getElementById("sidebar");
+
+    sidebar.inert = false;
+    sidebar.classList.add("active");
+
+    document.getElementById("overlay").hidden = false;
+
+    document.getElementById("menuButton")
+        .setAttribute("aria-expanded", "true");
+
+    document.body.style.overflow = "hidden";
+
+    sidebar.querySelector("button").focus();
+
+}
+
+function closeMenu() {
+
+    const sidebar = document.getElementById("sidebar");
+
+    sidebar.classList.remove("active");
+    sidebar.inert = true;
+
+    document.getElementById("overlay").hidden = true;
+
+    document.getElementById("menuButton")
+        .setAttribute("aria-expanded", "false");
+
+    document.body.style.overflow = "";
+
+    document.getElementById("menuButton").focus();
+
+}
+
+document.querySelectorAll(".menu-link").forEach(link => {
+
+    link.addEventListener("click", closeMenu);
+
+});
+
+/* ==========================================
+   04. RECHERCHE INTERACTIVE
+========================================== */
+
+const searchInput = document.getElementById("searchInput");
+
+const searchResults = document.getElementById("searchResults");
+
+function normalizeText(text) {
+
+    return String(text)
+
+        .normalize("NFD")
+
+        .replace(/[\u0300-\u036f]/g, "")
+
+        .toLowerCase()
+
+        .trim();
+
+}
+
+function closeSearch() {
+
+    searchResults.hidden = true;
+
+    searchInput.setAttribute("aria-expanded", "false");
+
+}
+
+function searchResources() {
+
+    const query = normalizeText(searchInput.value);
+
+    searchResults.replaceChildren();
+
+    if (!query) {
+
+        closeSearch();
+
+        return;
+
+    }
+
+    const words = query.split(/\s+/);
+
+    const matches = catalogue.filter(item => {
+
+        const searchableText = normalizeText(
+
+            item.title + " " +
+            item.description + " " +
+            item.keywords
+
+        );
+
+        return words.every(word => searchableText.includes(word));
+
+    });
+
+    searchResults.hidden = false;
+
+    searchInput.setAttribute("aria-expanded", "true");
+
+    if (matches.length === 0) {
+
+        const emptyMessage = document.createElement("p");
+
+        emptyMessage.className = "search-empty";
+
+        emptyMessage.textContent =
+            "Aucun résultat. Essayez Excel, 1AC ou simulation.";
+
+        searchResults.appendChild(emptyMessage);
+
+        return;
+
+    }
+
+    matches.forEach(item => {
+
+        const link = document.createElement("a");
+
+        link.className = "search-result";
+
+        link.href = "#" + item.id;
+
+        const title = document.createElement("strong");
+
+        title.textContent = item.title;
+
+        const description = document.createElement("small");
+
+        description.textContent = item.description;
+
+        link.append(title, description);
+
+        link.addEventListener("click", () => {
+
+            closeSearch();
+
+            searchInput.value = "";
+
+            const target = document.getElementById(item.id);
+
+            if (target) {
+
+                target.classList.remove("highlight");
+
+                void target.offsetWidth;
+
+                target.classList.add("highlight");
+
+            }
+
+        });
+
+        searchResults.appendChild(link);
+
+    });
+
+}
+
+searchInput.addEventListener("input", searchResources);
+
+searchInput.addEventListener("focus", searchResources);
+
+searchInput.addEventListener("keydown", event => {
+
+    if (event.key === "Enter") {
+
+        const firstResult = searchResults.querySelector("a");
+
+        if (firstResult && !searchResults.hidden) {
+
+            event.preventDefault();
+
+            firstResult.click();
+
+        }
+
+    }
+
+    if (event.key === "ArrowDown") {
+
+        const firstResult = searchResults.querySelector("a");
+
+        if (firstResult && !searchResults.hidden) {
+
+            event.preventDefault();
+
+            firstResult.focus();
+
+        }
+
+    }
+
+    if (event.key === "Escape") {
+
+        closeSearch();
+
+    }
+
+});
+
+document.addEventListener("click", event => {
+
+    if (!event.target.closest("#searchContainer")) {
+
+        closeSearch();
+
+    }
+
+});
+
+document.addEventListener("keydown", event => {
+
+    if (
+
+        (event.ctrlKey || event.metaKey) &&
+
+        event.key.toLowerCase() === "k" &&
+
+        !document.querySelector("dialog[open]")
+
+    ) {
+
+        event.preventDefault();
+
+        searchInput.focus();
+
+    }
+
+    if (event.key === "Escape") {
+
+        if (document.getElementById("sidebar")
+            .classList.contains("active")) {
+
+            closeMenu();
+
+        }
+
+        closeSearch();
+
+    }
+
+});
+
+/* ==========================================
+   05. FENÊTRES MODALES
+========================================== */
+
+function showDialog(id) {
+
+    document.querySelectorAll("dialog[open]").forEach(dialog => {
+
+        if (dialog.id !== id) {
+
+            dialog.close();
+
+        }
+
+    });
+
+    const dialog = document.getElementById(id);
+
+    if (!dialog.open) {
+
+        dialog.showModal();
+
+    }
+
+}
+
+function closeDialog(id) {
+
+    const dialog = document.getElementById(id);
+
+    if (dialog.open) {
+
+        dialog.close();
+
+    }
+
+}
+
+document.querySelectorAll("dialog").forEach(dialog => {
+
+    dialog.addEventListener("click", event => {
+
+        if (event.target !== dialog) return;
+
+        const rect = dialog.getBoundingClientRect();
+
+        const outside =
+
+            event.clientX < rect.left ||
+
+            event.clientX > rect.right ||
+
+            event.clientY < rect.top ||
+
+            event.clientY > rect.bottom;
+
+        if (outside) {
+
+            dialog.close();
+
+        }
+
+    });
+
+});
+
+/* ==========================================
+   06. INTERFACE LOGIN ET SIGN UP
+========================================== */
+
+function openAuth(mode) {
+
+    switchAuth(mode);
+
+    showDialog("authDialog");
+
+}
+
+function switchAuth(mode) {
+
+    const signup = mode === "signup";
+
+    document.getElementById("authTitle").textContent =
+
+        signup ? "Créer un compte" : "Bienvenue";
+
+    document.getElementById("nameGroup").hidden = !signup;
+
+    document.getElementById("loginTab")
+        .classList.toggle("active", !signup);
+
+    document.getElementById("signupTab")
+        .classList.toggle("active", signup);
+
+    document.getElementById("authSubmit").textContent =
+
+        signup ? "Créer mon compte" : "Se connecter";
+
+    document.getElementById("password").autocomplete =
+
+        signup ? "new-password" : "current-password";
+
+}
+
+/* ==========================================
+   07. INFORMATIONS DES ESPACES
+========================================== */
+
+function showInformation(title, text, notice) {
+
+    document.getElementById("infoTitle").textContent = title;
+
+    document.getElementById("infoText").textContent = text;
+
+    document.getElementById("infoNotice").textContent = notice;
+
+    showDialog("infoDialog");
+
+}
+
+function openResource(id) {
+
+    const resource = catalogue.find(item => item.id === id);
+
+    if (!resource) return;
+
+    showInformation(
+
+        resource.title,
+
+        resource.description,
+
+        "Cet espace est en cours de préparation. " +
+        "Les ressources seront ajoutées progressivement " +
+        "avant l'ouverture de PhysiKenz Premium."
+
+    );
+
+}
+
+/* ==========================================
+   08. GÉNÉRATION DES TARIFS
+========================================== */
+
+function renderPrices() {
+
+    const pricingGrid = document.getElementById("pricingGrid");
+
+    pricingGrid.replaceChildren();
+
+    CONFIG.plans.forEach(plan => {
+
+        const card = document.createElement("article");
+
+        card.className = "price-card";
+
+        if (plan.featured) {
+
+            card.classList.add("featured");
+
+        }
+
+        const badge = document.createElement("span");
+
+        badge.className = plan.featured
+            ? "badge badge-premium"
+            : "badge";
+
+        badge.textContent = plan.featured
+            ? "MEILLEURE VALEUR / MOIS"
+            : plan.duration;
+
+        const title = document.createElement("h3");
+
+        title.textContent = plan.name;
+
+        const price = document.createElement("div");
+
+        price.className = "price";
+
+        price.append(document.createTextNode(plan.price + " "));
+
+        const unit = document.createElement("small");
+
+        unit.textContent = "DH";
+
+        price.appendChild(unit);
+
+        const description = document.createElement("p");
+
+        description.className = "price-description";
+
+        description.textContent = plan.description;
+
+        const button = document.createElement("button");
+
+        button.className = plan.featured
+            ? "btn btn-primary full-width"
+            : "btn btn-gold full-width";
+
+        button.type = "button";
+
+        button.textContent = "Choisir cette formule";
+
+        button.addEventListener("click", () => {
+
+            selectPlan(plan.id);
+
+        });
+
+        card.append(
+
+            badge,
+            title,
+            price,
+            description,
+            button
+
+        );
+
+        pricingGrid.appendChild(card);
+
+    });
+
+    document.getElementById("launchPrice").textContent =
+
+        CONFIG.launchPrice;
+
+}
+
+function selectPlan(id) {
+
+    if (id === "launch") {
+
+        showInformation(
+
+            "Offre de lancement",
+
+            CONFIG.launchPrice +
+            " DH pour 12 mois d'accès au catalogue Premium disponible.",
+
+            "Les conditions de cette offre seront confirmées " +
+            "avant le lancement. Aucun paiement n'est demandé."
+
+        );
+
+        return;
+
+    }
+
+    const plan = CONFIG.plans.find(item => item.id === id);
+
+    if (!plan) return;
+
+    showInformation(
+
+        "Abonnement " + plan.name,
+
+        plan.price + " DH pour " + plan.duration +
+        " d'accès au catalogue Premium disponible.",
+
+        "Les abonnements ne sont pas encore ouverts. " +
+        "Le système de paiement sera activé ultérieurement."
+
+    );
+
+}
+
+/* ==========================================
+   09. VIDÉO DE PRÉSENTATION
+========================================== */
+
+function initializeVideo() {
+
+    const video = document.getElementById("introVideo");
+
+    const placeholder = document.getElementById("videoPlaceholder");
+
+    if (CONFIG.introVideo.trim() !== "") {
+
+        video.addEventListener("error", () => {
+
+            video.hidden = true;
+
+            placeholder.hidden = false;
+
+        });
+
+        video.src = CONFIG.introVideo;
+
+        video.hidden = false;
+
+        placeholder.hidden = true;
+
+    }
+
+}
+
+/* ==========================================
+   10. CONTACT ET CONFIDENTIALITÉ
+========================================== */
+
+function showContact() {
+
+    const message = CONFIG.contactEmail
+
+        ? "Adresse de contact : " + CONFIG.contactEmail
+
+        : "Notre adresse professionnelle sera ajoutée prochainement.";
+
+    showInformation(
+
+        "Nous contacter",
+
+        message,
+
+        "PhysiKenz est actuellement en phase de développement."
+
+    );
+
+}
+
+function showPrivacy() {
+
+    showInformation(
+
+        "Confidentialité",
+
+        "Cette version du site ne collecte pas d'identifiants, " +
+        "de mots de passe ou de données personnelles des élèves.",
+
+        "Une politique de confidentialité complète sera publiée " +
+        "avant l'activation des comptes et des abonnements."
+
+    );
+
+}
+
+/* ==========================================
+   11. INITIALISATION
+========================================== */
+
+document.getElementById("currentYear").textContent =
+
+    new Date().getFullYear();
+
+renderPrices();
+
+initializeVideo();
+
+</script>
+
+</body>
+</html>
