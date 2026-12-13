@@ -7681,6 +7681,99 @@ document.addEventListener("visibilitychange",()=>{
 });
 
 </script>
+<script>
+
+const PUBLIC_LABS = {
+    101: "simulations/1ac/kenzlab-001-eau.html"
+};
+
+function openPublicLab(id){
+    if(PUBLIC_LABS[id]){
+        window.open(PUBLIC_LABS[id], "_blank", "noopener,noreferrer");
+    }
+}
+
+resources.forEach(resource => {
+    if(PUBLIC_LABS[resource.id]){
+        resource.status = "Disponible — Accès public";
+        resource.version = "Version 1.0";
+        resource.prepared = true;
+    }
+});
+
+const originalIsPublished = isPublished;
+
+isPublished = function(resource){
+    return Boolean(PUBLIC_LABS[resource.id])
+        || originalIsPublished(resource);
+};
+
+const originalDownload = requestDownload;
+
+requestDownload = function(id){
+    if(PUBLIC_LABS[id]){
+        openPublicLab(id);
+        return;
+    }
+    return originalDownload(id);
+};
+
+const originalResourceCard = resourceCard;
+
+resourceCard = function(resource){
+
+    const card = originalResourceCard(resource);
+
+    if(PUBLIC_LABS[resource.id]){
+
+        const button = card.querySelector(".access-btn");
+
+        if(button){
+            button.textContent = "▶ Ouvrir le laboratoire";
+            button.onclick = () => openPublicLab(resource.id);
+        }
+
+        const badge = card.querySelector(".badge.premium");
+
+        if(badge){
+            badge.textContent = "ACCÈS PUBLIC";
+            badge.classList.remove("premium");
+            badge.classList.add("green");
+        }
+    }
+
+    return card;
+};
+
+const originalShowProduct = showProduct;
+
+showProduct = function(id){
+
+    originalShowProduct(id);
+
+    if(PUBLIC_LABS[id]){
+
+        const button = document.getElementById("productAction");
+
+        button.disabled = false;
+        button.textContent = "▶ Ouvrir le laboratoire";
+        button.onclick = () => openPublicLab(id);
+
+        document.getElementById("productNotice").textContent =
+            "Laboratoire interactif disponible en accès public.";
+
+        document.querySelectorAll("#productMeta .badge")
+            .forEach(badge => {
+                if(badge.textContent.trim() === "Premium"){
+                    badge.textContent = "Accès public";
+                }
+            });
+    }
+};
+
+renderAllResources();
+
+</script>
 
 </body>
 </html>
