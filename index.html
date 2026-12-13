@@ -1,13 +1,15 @@
 <!DOCTYPE html>
 <html lang="fr" data-theme="light">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#004BAD">
 
 <title>PhysiKenz — Expérimentez autrement</title>
 
-<meta name="description" content="PhysiKenz, laboratoires scientifiques interactifs et fichiers Excel professionnels pour les enseignants de physique-chimie.">
+<meta name="description"
+content="PhysiKenz, laboratoires scientifiques interactifs et outils Excel professionnels pour les enseignants de physique-chimie.">
 
 <link rel="icon" href="logo.png">
 
@@ -39,7 +41,7 @@ html[data-theme="dark"]{
     --surface:#101C34;
     --soft:#152542;
     --text:#EAF3FF;
-    --muted:#A6BAD7;
+    --muted:#9EB3D1;
     --border:#293C5B;
     --accent:#72DCEB;
     --green:#78DFAB;
@@ -78,8 +80,8 @@ button:disabled{
 }
 
 a{
-    color:inherit;
     text-decoration:none;
+    color:inherit;
 }
 
 img,svg,video{
@@ -101,11 +103,7 @@ img,svg,video{
 }
 
 .section{
-    padding:65px 0;
-}
-
-.soft{
-    background:var(--soft);
+    padding:55px 0;
 }
 
 h1{
@@ -115,14 +113,13 @@ h1{
 }
 
 h2{
-    font-size:clamp(25px,3vw,39px);
-    line-height:1.25;
+    font-size:clamp(25px,3vw,38px);
     margin-bottom:15px;
+    line-height:1.25;
 }
 
 h3{
     font-size:19px;
-    line-height:1.4;
     margin-bottom:10px;
 }
 
@@ -137,9 +134,9 @@ p{
 
 .label{
     display:block;
-    color:var(--accent);
     font-size:11px;
     font-weight:850;
+    color:var(--accent);
     letter-spacing:1.7px;
     text-transform:uppercase;
     margin-bottom:12px;
@@ -172,10 +169,10 @@ p{
 
 .card{
     min-width:0;
-    padding:24px;
     background:var(--surface);
     border:1px solid var(--border);
-    border-radius:19px;
+    border-radius:20px;
+    padding:24px;
 }
 
 .btn{
@@ -184,10 +181,10 @@ p{
     justify-content:center;
     gap:8px;
     padding:12px 17px;
-    border:1px solid var(--border);
-    border-radius:10px;
     background:var(--surface);
     color:var(--accent);
+    border:1px solid var(--border);
+    border-radius:11px;
     font-size:13px;
     font-weight:750;
     transition:.22s;
@@ -197,7 +194,7 @@ p{
 .btn:hover:not(:disabled){
     transform:translateY(-2px);
     border-color:var(--blue);
-    box-shadow:0 8px 22px #004BAD18;
+    box-shadow:0 8px 22px #004BAD20;
 }
 
 .primary{
@@ -219,9 +216,9 @@ p{
 .badge{
     display:inline-block;
     padding:5px 11px;
-    border-radius:25px;
     background:var(--soft);
     color:var(--accent);
+    border-radius:30px;
     font-size:11px;
     font-weight:750;
 }
@@ -237,19 +234,31 @@ p{
 }
 
 .notice{
-    padding:15px;
     margin:15px 0;
-    background:var(--soft);
-    color:var(--muted);
+    padding:15px;
     border:1px solid var(--border);
     border-left:4px solid var(--blue);
+    background:var(--soft);
+    color:var(--muted);
     border-radius:10px;
     font-size:13px;
 }
 
+.icon{
+    width:56px;
+    height:56px;
+    display:grid;
+    place-items:center;
+    background:var(--soft);
+    color:var(--accent);
+    border-radius:15px;
+    margin-bottom:16px;
+    font-size:27px;
+}
+
 .field{
-    margin-bottom:15px;
     min-width:0;
+    margin-bottom:15px;
 }
 
 .field label{
@@ -279,18 +288,6 @@ input,select{
     text-align:center;
 }
 
-.icon{
-    display:grid;
-    place-items:center;
-    width:56px;
-    height:56px;
-    margin-bottom:15px;
-    color:var(--accent);
-    background:var(--soft);
-    border-radius:15px;
-    font-size:27px;
-}
-
 /* ==========================================
    02 — ANIMATIONS
 ========================================== */
@@ -298,8 +295,9 @@ input,select{
 @keyframes fadeIn{
     from{
         opacity:0;
-        transform:translateY(14px);
+        transform:translateY(15px);
     }
+
     to{
         opacity:1;
         transform:translateY(0);
@@ -309,8 +307,9 @@ input,select{
 @keyframes slideIn{
     from{
         opacity:0;
-        transform:translateX(22px);
+        transform:translateX(20px);
     }
+
     to{
         opacity:1;
         transform:translateX(0);
@@ -318,8 +317,25 @@ input,select{
 }
 
 @keyframes drawerIn{
-    from{transform:translateX(-100%)}
-    to{transform:translateX(0)}
+    from{
+        transform:translateX(-100%);
+    }
+
+    to{
+        transform:translateX(0);
+    }
+}
+
+@keyframes welcomeAnimation{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
 }
 
 .page{
@@ -331,10 +347,7 @@ input,select{
 }
 
 /* ==========================================
-   03 — HEADER MINIMALISTE
-
-   La navigation horizontale est supprimée.
-   Toutes les rubriques sont dans le menu.
+   03 — HEADER
 ========================================== */
 
 .public-header{
@@ -343,7 +356,7 @@ input,select{
     z-index:100;
     background:var(--surface);
     border-bottom:1px solid var(--border);
-    box-shadow:0 5px 25px #07152F08;
+    box-shadow:0 5px 25px #07152F09;
 }
 
 .header-main{
@@ -369,9 +382,9 @@ input,select{
 
 .brand-name{
     font-size:27px;
+    line-height:1.1;
     font-weight:850;
     letter-spacing:-1.5px;
-    line-height:1.1;
 }
 
 .brand-name span{
@@ -380,22 +393,22 @@ input,select{
 
 .brand small{
     display:block;
-    margin-top:5px;
+    color:var(--muted);
     font-size:9px;
     letter-spacing:1.3px;
-    color:var(--muted);
+    margin-top:5px;
 }
 
 .menu-button{
-    display:grid;
-    place-items:center;
     width:46px;
     height:46px;
-    padding:11px;
+    display:grid;
+    place-items:center;
+    background:var(--surface);
+    color:var(--accent);
     border:1px solid var(--border);
     border-radius:12px;
-    color:var(--accent);
-    background:var(--surface);
+    flex-shrink:0;
 }
 
 .menu-lines{
@@ -406,140 +419,143 @@ input,select{
 .menu-lines span{
     width:21px;
     height:2px;
-    background:currentColor;
     border-radius:3px;
+    background:currentColor;
 }
 
 .header-search{
     display:flex;
     flex:1;
-    gap:7px;
     min-width:130px;
+    gap:7px;
 }
 
 .header-actions{
     display:flex;
     align-items:center;
+    flex-wrap:wrap;
     gap:7px;
 }
 
 /* ==========================================
-   04 — VIDÉO PRINCIPALE
+   04 — VIDEO BACKGROUND CINEMATIQUE
 
-   Fichier : videos/presentation.mp4
+   Fichier vidéo : presentation.mp4
+   Aucun lecteur ni bouton de contrôle.
 ========================================== */
-
-.video-hero{
-    position:relative;
-    width:100%;
-    background:#07152F;
-    color:white;
-}
 
 .video-container{
     position:relative;
+    isolation:isolate;
     width:100%;
-    height:clamp(340px,calc(100svh - 85px),820px);
-    background:#07152F;
+    height:calc(100svh - var(--header-height,85px));
+    min-height:400px;
     overflow:hidden;
+    background:
+        radial-gradient(circle at 80% 0%,#2F95CA,transparent 65%),
+        linear-gradient(135deg,#07152F,#004BAD);
 }
 
-.video-container video{
-    display:block;
-    width:100%;
-    height:100%;
-    object-fit:contain;
-    background:#07152F;
-}
-
-.video-placeholder{
+#homeVideo{
     position:absolute;
     inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center;
+    pointer-events:none;
+    user-select:none;
+    z-index:0;
+}
+
+.cinematic-overlay{
+    position:absolute;
+    inset:0;
+    z-index:1;
+    pointer-events:none;
+    background:linear-gradient(
+        135deg,
+        rgba(7,21,47,.68),
+        rgba(7,21,47,.28),
+        rgba(7,21,47,.55)
+    );
+}
+
+.welcome-content{
+    position:absolute;
+    inset:0;
+    z-index:2;
     display:flex;
     flex-direction:column;
     align-items:center;
     justify-content:center;
     text-align:center;
-    padding:30px;
-    background:
-        radial-gradient(circle at 80% 10%,#2F95CA,transparent 55%),
-        linear-gradient(135deg,#07152F,#004BAD);
-}
-
-.video-placeholder img{
-    width:105px;
-    border-radius:23px;
-    margin-bottom:25px;
-}
-
-.video-placeholder h1{
-    font-size:clamp(28px,5vw,57px);
-}
-
-.video-placeholder p{
-    color:#CDE5FF;
-    margin-top:15px;
-}
-
-.video-play{
-    width:75px;
-    height:75px;
-    display:grid;
-    place-items:center;
-    border-radius:50%;
-    border:none;
-    background:var(--cyan);
-    color:var(--navy);
-    font-size:30px;
-    margin:15px;
-}
-
-.video-controls{
-    position:absolute;
-    bottom:55px;
-    right:20px;
-    display:flex;
-    gap:8px;
-    z-index:5;
-}
-
-.video-control{
-    padding:10px 14px;
-    border:1px solid #FFFFFF40;
-    border-radius:30px;
-    background:#07152FD9;
     color:white;
+    padding:25px;
+    animation:welcomeAnimation 1.5s ease both;
+}
+
+.welcome-logo{
+    width:105px;
+    height:105px;
+    object-fit:contain;
+    border-radius:23px;
+    margin-bottom:26px;
+    box-shadow:0 15px 50px #0005;
+}
+
+.welcome-subtitle{
     font-size:12px;
     font-weight:750;
-    backdrop-filter:blur(10px);
+    letter-spacing:4px;
+    color:#C6F9FF;
+    margin-bottom:18px;
 }
 
-.video-control:hover{
-    background:#004BAD;
+.welcome-content h1{
+    color:white;
+    font-size:clamp(35px,6vw,85px);
+    font-weight:850;
+    line-height:1.12;
+    text-shadow:0 5px 25px #0005;
+    margin-bottom:20px;
 }
 
-.home-bottom{
-    padding:30px 0;
-    background:var(--surface);
-    border-bottom:1px solid var(--border);
+.welcome-content h1 span{
+    color:#5DE0E6;
 }
 
-.home-bottom h2{
-    font-size:clamp(22px,3vw,32px);
-    margin-bottom:7px;
+.welcome-content p{
+    color:#FFFFFF;
+    font-size:clamp(16px,2vw,23px);
+    max-width:740px;
+    line-height:1.65;
+    text-shadow:0 3px 12px #0007;
 }
 
-.home-bottom p{
-    margin:0;
-    font-size:14px;
+.welcome-line{
+    width:90px;
+    height:4px;
+    margin-top:18px;
+    border-radius:30px;
+    background:#5DE0E6;
+    box-shadow:0 0 25px #5DE0E680;
 }
 
-.home-welcome{
-    max-width:650px;
+.welcome-brand{
+    position:absolute;
+    bottom:30px;
+    left:25px;
+    right:25px;
+    color:#FFFFFFC0;
+    text-align:center;
+    font-size:11px;
+    letter-spacing:2px;
+    z-index:2;
 }
 
 /* ==========================================
-   05 — MENU LATÉRAL PUBLIC
+   05 — MENU LATÉRAL
 ========================================== */
 
 dialog.menu-drawer{
@@ -562,24 +578,24 @@ dialog.menu-drawer[open]{
     display:flex;
     align-items:center;
     justify-content:space-between;
-    gap:12px;
+    gap:10px;
     margin-bottom:25px;
 }
 
 .menu-label{
-    margin:24px 10px 8px;
-    text-transform:uppercase;
+    margin:23px 10px 8px;
+    color:var(--muted);
     font-size:10px;
     font-weight:850;
     letter-spacing:1.5px;
-    color:var(--muted);
+    text-transform:uppercase;
 }
 
 .menu-link{
+    width:100%;
     display:flex;
     align-items:center;
     gap:12px;
-    width:100%;
     padding:13px 12px;
     border:none;
     border-radius:10px;
@@ -609,8 +625,8 @@ dialog.menu-drawer[open]{
     padding:20px;
     margin-top:25px;
     color:white;
-    border-radius:17px;
     background:linear-gradient(135deg,#07152F,#004BAD);
+    border-radius:17px;
 }
 
 .menu-premium p{
@@ -619,7 +635,7 @@ dialog.menu-drawer[open]{
 }
 
 /* ==========================================
-   06 — TITRES DES RUBRIQUES
+   06 — RUBRIQUES
 ========================================== */
 
 .page-banner{
@@ -640,7 +656,7 @@ dialog.menu-drawer[open]{
 }
 
 .page-banner .label{
-    color:var(--cyan);
+    color:#5DE0E6;
 }
 
 .back-button{
@@ -660,18 +676,18 @@ dialog.menu-drawer[open]{
 
 .tab{
     padding:10px 16px;
+    border:1px solid var(--border);
     background:var(--surface);
     color:var(--text);
-    border:1px solid var(--border);
     border-radius:30px;
     font-size:13px;
     font-weight:750;
 }
 
 .tab.active{
+    color:white;
     background:var(--primary);
     border-color:var(--primary);
-    color:white;
 }
 
 .filter-panel{
@@ -716,10 +732,19 @@ dialog.menu-drawer[open]{
 
 .resource-visual svg,
 .resource-visual img{
+    display:block;
     width:100%;
     height:100%;
-    display:block;
     object-fit:cover;
+}
+
+.cover{
+    display:block;
+    width:100%;
+    height:100%;
+    padding:0;
+    border:0;
+    background:transparent;
 }
 
 .resource-tag{
@@ -732,6 +757,7 @@ dialog.menu-drawer[open]{
     border-radius:30px;
     font-size:10px;
     font-weight:800;
+    pointer-events:none;
 }
 
 .heart{
@@ -797,7 +823,7 @@ dialog.menu-drawer[open]{
 }
 
 /* ==========================================
-   08 — DIAPORAMA DES PRODUITS
+   08 — DIAPORAMA
 ========================================== */
 
 .product-gallery{
@@ -816,9 +842,9 @@ dialog.menu-drawer[open]{
 .gallery-media svg,
 .gallery-media img,
 .gallery-media video{
+    display:block;
     width:100%;
     height:100%;
-    display:block;
     object-fit:contain;
 }
 
@@ -830,8 +856,8 @@ dialog.menu-drawer[open]{
 
 .gallery-caption p{
     color:#CDE5FF;
-    font-size:13px;
     margin:0;
+    font-size:13px;
 }
 
 .gallery-counter{
@@ -839,9 +865,9 @@ dialog.menu-drawer[open]{
     top:12px;
     right:12px;
     padding:6px 12px;
+    border-radius:25px;
     background:#07152FD9;
     color:white;
-    border-radius:25px;
     font-size:11px;
 }
 
@@ -854,12 +880,12 @@ dialog.menu-drawer[open]{
 }
 
 .arrow{
-    display:grid;
-    place-items:center;
     width:40px;
     height:40px;
-    border-radius:50%;
+    display:grid;
+    place-items:center;
     border:1px solid var(--border);
+    border-radius:50%;
     background:var(--surface);
     color:var(--accent);
     font-size:22px;
@@ -868,15 +894,15 @@ dialog.menu-drawer[open]{
 .dots{
     display:flex;
     justify-content:center;
-    gap:7px;
     flex-wrap:wrap;
+    gap:7px;
 }
 
 .dot{
-    width:9px;
-    height:9px;
+    width:10px;
+    height:10px;
+    border:0;
     border-radius:10px;
-    border:none;
     background:#9EB3D1;
     transition:.25s;
 }
@@ -897,8 +923,8 @@ dialog.menu-drawer[open]{
     align-items:center;
     gap:12px;
     padding:12px;
-    background:var(--soft);
     border:1px solid var(--border);
+    background:var(--soft);
     border-radius:10px;
     font-size:13px;
 }
@@ -909,24 +935,27 @@ dialog.menu-drawer[open]{
     width:32px;
     height:32px;
     flex-shrink:0;
+    border-radius:8px;
     background:var(--primary);
     color:white;
-    border-radius:8px;
     font-weight:800;
 }
 
+.product-gallery:fullscreen{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.product-gallery:fullscreen .gallery-media{
+    flex:1;
+    min-height:0;
+    aspect-ratio:auto;
+}
+
 /* ==========================================
-   09 — NIVEAUX SCOLAIRES
+   09 — NIVEAUX ET EXCEL
 ========================================== */
-
-.level-card{
-    transition:.25s;
-}
-
-.level-card:hover{
-    transform:translateY(-5px);
-    box-shadow:var(--shadow);
-}
 
 .level-buttons{
     display:flex;
@@ -934,10 +963,6 @@ dialog.menu-drawer[open]{
     gap:8px;
     margin:15px 0;
 }
-
-/* ==========================================
-   10 — KENZEXCEL
-========================================== */
 
 .stat{
     padding:20px;
@@ -960,8 +985,8 @@ dialog.menu-drawer[open]{
 .excel-panel{
     padding:25px;
     margin-top:30px;
-    background:var(--surface);
     border:1px solid var(--border);
+    background:var(--surface);
     border-radius:20px;
     box-shadow:var(--shadow);
 }
@@ -971,8 +996,8 @@ dialog.menu-drawer[open]{
 }
 
 .table-wrap{
-    margin:20px 0;
     overflow-x:auto;
+    margin:20px 0;
     border:1px solid var(--border);
     border-radius:12px;
 }
@@ -986,13 +1011,13 @@ table{
 
 th,td{
     padding:12px;
-    text-align:left;
     border-bottom:1px solid var(--border);
+    text-align:left;
 }
 
 th{
-    background:#16835C;
     color:white;
+    background:#16835C;
 }
 
 tbody tr:nth-child(even){
@@ -1000,15 +1025,15 @@ tbody tr:nth-child(even){
 }
 
 /* ==========================================
-   11 — ABONNEMENTS
+   10 — ABONNEMENTS
 ========================================== */
 
 .pricing{
-    background:
-        radial-gradient(circle at 90% 0%,#2F95CA,transparent 50%),
-        linear-gradient(135deg,#07152F,#004BAD);
-    color:white;
     min-height:75vh;
+    color:white;
+    background:
+        radial-gradient(circle at 90% 0%,#2F95CA,transparent 55%),
+        linear-gradient(135deg,#07152F,#004BAD);
 }
 
 .pricing p{
@@ -1023,8 +1048,8 @@ tbody tr:nth-child(even){
     display:flex;
     flex-direction:column;
     padding:25px 20px;
-    background:#FFFFFF13;
     border:1px solid #FFFFFF30;
+    background:#FFFFFF13;
     border-radius:20px;
     transition:.25s;
 }
@@ -1035,12 +1060,18 @@ tbody tr:nth-child(even){
 
 .price-card.featured{
     background:white;
-    border:3px solid var(--cyan);
     color:#07152F;
+    border:3px solid var(--cyan);
 }
 
 .price-card.featured p{
     color:#64758C;
+}
+
+.price-card .badge{
+    align-self:flex-start;
+    color:#004BAD;
+    background:#EAF3FF;
 }
 
 .price{
@@ -1081,7 +1112,7 @@ tbody tr:nth-child(even){
 }
 
 /* ==========================================
-   12 — ESPACE ENSEIGNANT
+   11 — ESPACE ENSEIGNANT
 ========================================== */
 
 .workspace{
@@ -1093,9 +1124,9 @@ tbody tr:nth-child(even){
     inset:0 auto 0 0;
     width:260px;
     padding:24px 16px;
+    overflow-y:auto;
     background:#07152F;
     color:white;
-    overflow-y:auto;
     z-index:300;
 }
 
@@ -1109,8 +1140,8 @@ tbody tr:nth-child(even){
 }
 
 .nav-btn{
-    width:100%;
     display:block;
+    width:100%;
     padding:13px;
     margin-bottom:5px;
     border:none;
@@ -1131,8 +1162,8 @@ tbody tr:nth-child(even){
 .side-profile{
     padding:15px;
     margin-top:25px;
-    background:#FFFFFF09;
     border:1px solid #FFFFFF20;
+    background:#FFFFFF09;
     border-radius:13px;
     overflow-wrap:anywhere;
 }
@@ -1162,12 +1193,12 @@ tbody tr:nth-child(even){
 
 .dashboard-banner{
     padding:30px;
-    border-radius:21px;
     margin-bottom:25px;
+    border-radius:21px;
+    color:white;
     background:
         radial-gradient(circle at 90% 0%,#2F95CA,transparent 60%),
         linear-gradient(135deg,#07152F,#004BAD);
-    color:white;
 }
 
 .dashboard-banner h1{
@@ -1214,19 +1245,19 @@ tbody tr:nth-child(even){
 }
 
 /* ==========================================
-   13 — MODALES
+   12 — MODALES
 ========================================== */
 
 dialog{
     width:min(510px,94vw);
     max-height:92dvh;
-    padding:25px;
     margin:auto;
+    padding:25px;
     overflow-y:auto;
-    border:1px solid var(--border);
-    border-radius:21px;
     background:var(--surface);
     color:var(--text);
+    border:1px solid var(--border);
+    border-radius:21px;
     box-shadow:0 25px 90px #0005;
 }
 
@@ -1261,9 +1292,9 @@ dialog::backdrop{
     grid-template-columns:1fr 1fr;
     gap:7px;
     padding:5px;
+    margin-bottom:20px;
     background:var(--soft);
     border-radius:11px;
-    margin-bottom:20px;
 }
 
 .auth-tabs button{
@@ -1272,8 +1303,8 @@ dialog::backdrop{
     border-radius:8px;
     background:none;
     color:var(--muted);
-    font-weight:750;
     font-size:13px;
+    font-weight:750;
 }
 
 .auth-tabs button.active{
@@ -1282,15 +1313,15 @@ dialog::backdrop{
 }
 
 /* ==========================================
-   14 — FAQ, FOOTER ET CONTACT
+   13 — CONTACT ET FOOTER
 ========================================== */
 
 details{
     padding:18px;
     margin-bottom:12px;
+    background:var(--surface);
     border:1px solid var(--border);
     border-radius:13px;
-    background:var(--surface);
 }
 
 summary{
@@ -1327,10 +1358,10 @@ footer p{
     bottom:20px;
     z-index:200;
     padding:14px 20px;
-    background:#128C4C;
-    color:white;
     border:none;
     border-radius:35px;
+    background:#128C4C;
+    color:white;
     font-size:13px;
     font-weight:750;
     box-shadow:0 10px 30px #128C4C40;
@@ -1338,20 +1369,20 @@ footer p{
 
 .toast{
     position:fixed;
-    left:20px;
     bottom:20px;
-    z-index:1500;
+    left:20px;
     max-width:85vw;
     padding:14px 20px;
+    border:1px solid #315071;
     background:#07152F;
     color:white;
-    border:1px solid #315071;
     border-radius:12px;
     font-size:13px;
+    z-index:1500;
 }
 
 /* ==========================================
-   15 — RESPONSIVE
+   14 — RESPONSIVE
 ========================================== */
 
 @media(max-width:1100px){
@@ -1372,10 +1403,6 @@ footer p{
 
     .grid,.filter-grid{
         grid-template-columns:repeat(2,minmax(0,1fr));
-    }
-
-    .video-container{
-        height:clamp(340px,72svh,750px);
     }
 }
 
@@ -1427,7 +1454,6 @@ footer p{
 
     .header-actions{
         margin-left:0;
-        flex-wrap:wrap;
     }
 
     .header-actions .btn{
@@ -1441,40 +1467,26 @@ footer p{
     }
 
     .video-container{
-        height:auto;
-        min-height:245px;
-        aspect-ratio:16/10;
+        min-height:420px;
     }
 
-    .video-container video{
-        position:absolute;
-        inset:0;
+    .welcome-logo{
+        width:75px;
+        height:75px;
     }
 
-    .video-controls{
-        right:10px;
-        bottom:50px;
-    }
-
-    .video-control{
-        padding:7px 10px;
+    .welcome-subtitle{
         font-size:10px;
+        letter-spacing:2px;
     }
 
-    .video-placeholder img{
-        width:60px;
-        margin-bottom:10px;
+    .welcome-content h1{
+        font-size:clamp(32px,8vw,48px);
     }
 
-    .video-placeholder h1{
-        font-size:23px;
-    }
-
-    .video-play{
-        width:45px;
-        height:45px;
-        margin:5px;
-        font-size:19px;
+    .welcome-brand{
+        bottom:20px;
+        font-size:9px;
     }
 
     .section{
@@ -1489,7 +1501,7 @@ footer p{
         grid-template-columns:1fr;
     }
 
-    .card,.filter-panel{
+    .card,.filter-panel,.excel-panel{
         padding:17px;
     }
 
@@ -1529,6 +1541,10 @@ footer p{
         animation:none!important;
         transition:none!important;
     }
+
+    #homeVideo{
+        display:none;
+    }
 }
 
 </style>
@@ -1542,7 +1558,7 @@ footer p{
 
 <div id="publicSite">
 
-<header class="public-header">
+<header class="public-header" id="publicHeader">
 
     <div class="container header-main">
 
@@ -1550,11 +1566,13 @@ footer p{
                 onclick="showDialog('menuDialog')"
                 aria-label="Ouvrir le menu">
 
-            <div class="menu-lines" aria-hidden="true">
+            <span class="menu-lines" aria-hidden="true">
+
                 <span></span>
                 <span></span>
                 <span></span>
-            </div>
+
+            </span>
 
         </button>
 
@@ -1580,12 +1598,16 @@ footer p{
 
             <input id="globalSearch"
                    type="search"
-                   placeholder="Rechercher une ressource..."
+                   placeholder="Rechercher un laboratoire, un chapitre..."
                    aria-label="Rechercher">
 
             <button class="btn"
                     type="submit"
-                    aria-label="Lancer la recherche">⌕</button>
+                    aria-label="Lancer la recherche">
+
+                ⌕
+
+            </button>
 
         </form>
 
@@ -1593,7 +1615,11 @@ footer p{
 
             <button class="btn theme"
                     onclick="toggleTheme()"
-                    aria-label="Changer le thème">☾</button>
+                    aria-label="Changer le thème">
+
+                ☾
+
+            </button>
 
             <button class="btn"
                     onclick="showFavorites()"
@@ -1639,113 +1665,59 @@ footer p{
 <main>
 
 <!-- ==========================================
-     ACCUEIL : VIDÉO GRAND FORMAT
+     ACCUEIL — VIDEO BACKGROUND
 ========================================== -->
 
 <section class="page" id="page-accueil">
 
-    <div class="video-hero">
+    <div class="video-container">
 
-        <div class="video-container" id="videoContainer">
+        <video id="homeVideo"
+               autoplay
+               muted
+               loop
+               playsinline
+               preload="metadata"
+               disablepictureinpicture
+               disableremoteplayback
+               aria-hidden="true"
+               tabindex="-1">
+        </video>
 
-            <video id="homeVideo"
-                   autoplay
-                   muted
-                   loop
-                   playsinline
-                   controls
-                   preload="metadata"
-                   aria-label="Présentation vidéo de PhysiKenz">
+        <div class="cinematic-overlay"></div>
 
-            </video>
+        <div class="welcome-content">
 
-            <div class="video-placeholder"
-                 id="videoPlaceholder"
-                 hidden>
+            <img class="welcome-logo"
+                 src="logo.png"
+                 alt="Logo PhysiKenz">
 
-                <img src="logo.png" alt="PhysiKenz">
+            <div class="welcome-subtitle">
 
-                <h1>Bienvenue dans PhysiKenz</h1>
-
-                <p id="videoMessage">
-
-                    Découvrez notre univers scientifique.
-
-                </p>
-
-                <button class="video-play"
-                        onclick="retryVideo()"
-                        aria-label="Lire la vidéo">
-
-                    ▶
-
-                </button>
+                EXPÉRIMENTER · COMPRENDRE · ENSEIGNER
 
             </div>
 
-            <div class="video-controls" id="videoControls">
+            <h1>
 
-                <button class="video-control"
-                        id="soundButton"
-                        onclick="toggleSound()">
+                Bienvenue sur <span>PhysiKenz</span>
 
-                    Activer le son
+            </h1>
 
-                </button>
+            <p>
 
-                <button class="video-control"
-                        onclick="toggleVideoFullscreen()">
+                Découvrez une nouvelle dimension
+                de l'enseignement de la physique-chimie.
 
-                    ⛶ Plein écran
+            </p>
 
-                </button>
-
-            </div>
+            <div class="welcome-line"></div>
 
         </div>
 
-    </div>
+        <div class="welcome-brand">
 
-    <div class="home-bottom">
-
-        <div class="container row between">
-
-            <div class="home-welcome">
-
-                <span class="label">
-
-                    PHYSIQUE-CHIMIE · MAROC
-
-                </span>
-
-                <h2>La science prend vie.</h2>
-
-                <p>
-
-                    Explorez nos laboratoires interactifs et
-                    nos outils pédagogiques professionnels.
-
-                </p>
-
-            </div>
-
-            <div class="row">
-
-                <button class="btn primary"
-                        onclick="browseType('simulation')">
-
-                    Explorer KenzLab →
-
-                </button>
-
-                <button class="btn"
-                        onclick="showDialog('menuDialog')">
-
-                    Découvrir PhysiKenz ☰
-
-                </button>
-
-            </div>
+            L'EXPÉRIENCE SCIENTIFIQUE AUTREMENT
 
         </div>
 
@@ -1769,8 +1741,8 @@ footer p{
 
             <p>
 
-                Une plateforme spécialisée dans les expériences
-                scientifiques interactives et les outils de gestion
+                Une plateforme spécialisée dans les laboratoires
+                scientifiques interactifs et les outils de gestion
                 pédagogique.
 
             </p>
@@ -1791,23 +1763,22 @@ footer p{
 
                 <p>
 
-                    Des laboratoires organisés par chapitre
-                    pour accompagner les enseignants
-                    de physique-chimie.
+                    Des laboratoires scientifiques organisés
+                    par chapitre, niveau scolaire et semestre.
 
                 </p>
 
                 <p>
 
-                    Manipulations, animations, identification
-                    du matériel, observations et évaluations.
+                    Manipulations interactives, matériel scientifique
+                    identifié, animations, observations et évaluations.
 
                 </p>
 
                 <button class="btn primary"
                         onclick="browseType('simulation')">
 
-                    Découvrir les laboratoires
+                    Découvrir KenzLab →
 
                 </button>
 
@@ -1821,22 +1792,22 @@ footer p{
 
                 <p>
 
-                    Des modèles Excel pour gérer les notes,
-                    moyennes, absences et statistiques.
+                    Des fichiers Excel pour simplifier
+                    la gestion des classes et le suivi pédagogique.
 
                 </p>
 
                 <p>
 
-                    Des outils conçus pour simplifier
-                    l'organisation du travail enseignant.
+                    Notes, moyennes, absences, statistiques
+                    et planification annuelle.
 
                 </p>
 
                 <button class="btn primary"
                         onclick="browseType('excel')">
 
-                    Découvrir les modèles Excel
+                    Découvrir KenzExcel →
 
                 </button>
 
@@ -1853,15 +1824,19 @@ footer p{
                 <div>
 
                     <div class="icon">01</div>
+
                     <h3>Inscription</h3>
-                    <p>Créez votre compte.</p>
+
+                    <p>Créez votre compte enseignant.</p>
 
                 </div>
 
                 <div>
 
                     <div class="icon">02</div>
+
                     <h3>Abonnement</h3>
+
                     <p>Choisissez votre formule.</p>
 
                 </div>
@@ -1869,7 +1844,9 @@ footer p{
                 <div>
 
                     <div class="icon">03</div>
+
                     <h3>Paiement</h3>
+
                     <p>Activation après confirmation.</p>
 
                 </div>
@@ -1877,7 +1854,9 @@ footer p{
                 <div>
 
                     <div class="icon">04</div>
+
                     <h3>Téléchargement</h3>
+
                     <p>Accédez aux ressources publiées.</p>
 
                 </div>
@@ -1890,7 +1869,7 @@ footer p{
                 style="margin-top:20px"
                 onclick="showPage('accueil')">
 
-            ▶ Regarder la vidéo de présentation
+            ← Retour à l'accueil
 
         </button>
 
@@ -1910,12 +1889,12 @@ footer p{
 
             <span class="label">✦ Nouveautés</span>
 
-            <h1>Les dernières créations.</h1>
+            <h1>Nos dernières créations.</h1>
 
             <p>
 
-                Retrouvez les nouveaux laboratoires
-                et les ressources en développement.
+                Découvrez les nouveaux laboratoires
+                et outils pédagogiques PhysiKenz.
 
             </p>
 
@@ -1965,8 +1944,8 @@ footer p{
 
             <p>
 
-                Des ressources classées par catégorie,
-                niveau scolaire et semestre.
+                Collège classique, collèges pionniers
+                et lycée qualifiant.
 
             </p>
 
@@ -1983,7 +1962,7 @@ footer p{
 </section>
 
 <!-- ==========================================
-     CATALOGUE KENZLAB ET KENZEXCEL
+     BIBLIOTHÈQUE
 ========================================== -->
 
 <section class="page" id="page-bibliotheque" hidden>
@@ -1996,10 +1975,10 @@ footer p{
 
             <h1 id="catalogueTitle">Nos ressources.</h1>
 
-            <p id="catalogueSubtitle">
+            <p>
 
-                Explorez nos laboratoires scientifiques
-                et nos fichiers Excel.
+                Découvrez nos laboratoires scientifiques
+                et nos fichiers Excel professionnels.
 
             </p>
 
@@ -2050,8 +2029,7 @@ footer p{
 
                 <h3>Recherche avancée</h3>
 
-                <button class="btn"
-                        onclick="resetFilters()">
+                <button class="btn" onclick="resetFilters()">
 
                     ↻ Réinitialiser
 
@@ -2069,7 +2047,7 @@ footer p{
 
                     <input id="catalogueSearch"
                            type="search"
-                           placeholder="Eau, air, pH...">
+                           placeholder="Eau, air, combustion, pH...">
 
                 </div>
 
@@ -2091,7 +2069,7 @@ footer p{
 
                 <div class="field">
 
-                    <label for="levelFilter">Niveau</label>
+                    <label for="levelFilter">Niveau scolaire</label>
 
                     <select id="levelFilter"></select>
 
@@ -2182,38 +2160,42 @@ footer p{
 
             <div class="row between">
 
-                <h2>Aperçu KenzExcel</h2>
+                <h2>Tableau de bord KenzExcel</h2>
 
                 <span class="badge green">EXCEL · XLSX</span>
 
             </div>
 
-            <p>
-
-                Exemple illustratif avec des données fictives.
-
-            </p>
+            <p>Exemple illustratif avec des données fictives.</p>
 
             <div class="grid four">
 
                 <div class="stat">
+
                     <small>Effectif</small>
                     <strong>4</strong>
+
                 </div>
 
                 <div class="stat">
+
                     <small>Moyenne générale</small>
                     <strong>11,67</strong>
+
                 </div>
 
                 <div class="stat">
+
                     <small>Taux de réussite</small>
                     <strong>50 %</strong>
+
                 </div>
 
                 <div class="stat">
+
                     <small>Absences</small>
                     <strong>7</strong>
+
                 </div>
 
             </div>
@@ -2225,6 +2207,7 @@ footer p{
                     <thead>
 
                         <tr>
+
                             <th>Élève fictif</th>
                             <th>CC1</th>
                             <th>CC2</th>
@@ -2232,6 +2215,7 @@ footer p{
                             <th>Moyenne</th>
                             <th>Absences</th>
                             <th>Observation</th>
+
                         </tr>
 
                     </thead>
@@ -2239,6 +2223,7 @@ footer p{
                     <tbody>
 
                         <tr>
+
                             <td>Élève 01</td>
                             <td>15</td>
                             <td>17</td>
@@ -2246,9 +2231,11 @@ footer p{
                             <td>16,00</td>
                             <td>0</td>
                             <td>Excellent travail</td>
+
                         </tr>
 
                         <tr>
+
                             <td>Élève 02</td>
                             <td>8</td>
                             <td>10</td>
@@ -2256,9 +2243,11 @@ footer p{
                             <td>9,00</td>
                             <td>2</td>
                             <td>Besoin de soutien</td>
+
                         </tr>
 
                         <tr>
+
                             <td>Élève 03</td>
                             <td>12</td>
                             <td>14</td>
@@ -2266,9 +2255,11 @@ footer p{
                             <td>14,00</td>
                             <td>1</td>
                             <td>En progression</td>
+
                         </tr>
 
                         <tr>
+
                             <td>Élève 04</td>
                             <td>5</td>
                             <td>8</td>
@@ -2276,6 +2267,7 @@ footer p{
                             <td>7,67</td>
                             <td>4</td>
                             <td>Difficultés persistantes</td>
+
                         </tr>
 
                     </tbody>
@@ -2286,8 +2278,7 @@ footer p{
 
             <div class="notice">
 
-                Aperçu du futur modèle Excel.
-                Les fichiers XLSX définitifs sont en préparation.
+                Les véritables fichiers XLSX sont en préparation.
 
             </div>
 
@@ -2295,9 +2286,10 @@ footer p{
 
         <div class="notice">
 
-            Les aperçus sont publics. Les fichiers complets
-            sont réservés aux abonnés. Les ressources en
-            développement ne sont pas encore téléchargeables.
+            Les aperçus sont publics.
+            Les fichiers complets publiés sont réservés aux abonnés.
+            Les ressources en développement ne sont pas encore
+            disponibles au téléchargement.
 
         </div>
 
@@ -2329,7 +2321,7 @@ footer p{
         <p style="margin:20px 0 30px">
 
             Accédez aux laboratoires et fichiers Excel
-            publiés pendant la durée de votre abonnement.
+            publiés pendant votre abonnement.
 
         </p>
 
@@ -2339,11 +2331,7 @@ footer p{
 
             <div>
 
-                <span class="badge">
-
-                    OFFRE DE LANCEMENT
-
-                </span>
+                <span class="badge">OFFRE DE LANCEMENT</span>
 
                 <h2 style="color:#5DE0E6;margin-top:15px">
 
@@ -2413,7 +2401,7 @@ footer p{
 
                 <p>
 
-                    Une question sur les laboratoires,
+                    Une question concernant les laboratoires,
                     les abonnements ou les téléchargements ?
 
                 </p>
@@ -2436,8 +2424,6 @@ footer p{
 </section>
 
 </main>
-
-<!-- FOOTER MINIMALISTE -->
 
 <footer>
 
@@ -2479,7 +2465,7 @@ footer p{
 </div>
 
 <!-- ==========================================
-     MENU PRINCIPAL — ☰
+     MENU PRINCIPAL ☰
 ========================================== -->
 
 <dialog id="menuDialog" class="menu-drawer">
@@ -2500,30 +2486,31 @@ footer p{
 
         <button class="btn"
                 onclick="closeDialog('menuDialog')"
-                aria-label="Fermer le menu">×</button>
+                aria-label="Fermer le menu">
+
+            ×
+
+        </button>
 
     </div>
 
     <p class="menu-label">Navigation principale</p>
 
-    <button class="menu-link"
-            onclick="showPage('accueil')">
+    <button class="menu-link" onclick="showPage('accueil')">
 
         <span class="menu-symbol">⌂</span>
         Accueil
 
     </button>
 
-    <button class="menu-link"
-            onclick="showPage('presentation')">
+    <button class="menu-link" onclick="showPage('presentation')">
 
         <span class="menu-symbol">▶</span>
         Présentation
 
     </button>
 
-    <button class="menu-link"
-            onclick="showPage('nouveautes')">
+    <button class="menu-link" onclick="showPage('nouveautes')">
 
         <span class="menu-symbol">✦</span>
         Nouveautés
@@ -2532,8 +2519,7 @@ footer p{
 
     <p class="menu-label">Bibliothèque scientifique</p>
 
-    <button class="menu-link"
-            onclick="browseType('simulation')">
+    <button class="menu-link" onclick="browseType('simulation')">
 
         <span class="menu-symbol">⚗</span>
         KenzLab
@@ -2564,8 +2550,7 @@ footer p{
 
     </button>
 
-    <button class="menu-link"
-            onclick="showPage('niveaux')">
+    <button class="menu-link" onclick="showPage('niveaux')">
 
         <span class="menu-symbol">▦</span>
         Tous les niveaux
@@ -2574,8 +2559,7 @@ footer p{
 
     <p class="menu-label">Outils pédagogiques</p>
 
-    <button class="menu-link"
-            onclick="browseType('excel')">
+    <button class="menu-link" onclick="browseType('excel')">
 
         <span class="menu-symbol">▥</span>
         KenzExcel
@@ -2592,8 +2576,7 @@ footer p{
 
     </button>
 
-    <button class="menu-link"
-            onclick="showFavorites()">
+    <button class="menu-link" onclick="showFavorites()">
 
         <span class="menu-symbol">♡</span>
         Mes favoris
@@ -2608,16 +2591,14 @@ footer p{
 
     </button>
 
-    <button class="menu-link"
-            onclick="toggleTheme()">
+    <button class="menu-link" onclick="toggleTheme()">
 
         <span class="menu-symbol">◐</span>
         Mode clair / sombre
 
     </button>
 
-    <button class="menu-link"
-            onclick="showPage('faq')">
+    <button class="menu-link" onclick="showPage('faq')">
 
         <span class="menu-symbol">?</span>
         Assistance
@@ -2636,7 +2617,7 @@ footer p{
 
         <p>
 
-            Accédez aux ressources scientifiques
+            Accédez aux laboratoires scientifiques
             et outils Excel publiés.
 
         </p>
@@ -2644,23 +2625,22 @@ footer p{
         <button class="btn cyan full"
                 onclick="showPage('tarifs')">
 
-            Voir les abonnements
+            Voir les abonnements →
 
         </button>
 
     </div>
 
-    <div class="row" style="margin-top:20px">
+    <div class="row" id="menuGuestActions"
+         style="margin-top:20px">
 
-        <button class="btn"
-                onclick="openAuth('login')">
+        <button class="btn" onclick="openAuth('login')">
 
             Connexion
 
         </button>
 
-        <button class="btn primary"
-                onclick="openAuth('signup')">
+        <button class="btn primary" onclick="openAuth('signup')">
 
             Inscription
 
@@ -2671,17 +2651,17 @@ footer p{
 </dialog>
 
 <!-- ==========================================
-     ESPACE PERSONNEL ENSEIGNANT
+     ESPACE PERSONNEL
 ========================================== -->
 
 <div id="workspace" class="workspace" hidden>
 
-    <div id="overlay"
-         class="overlay"
+    <div class="overlay"
+         id="overlay"
          onclick="closeMenu()"
          hidden></div>
 
-    <aside id="sidebar" class="sidebar">
+    <aside class="sidebar" id="sidebar">
 
         <div class="brand">
 
@@ -2812,11 +2792,7 @@ footer p{
             <div class="row">
 
                 <button class="btn theme"
-                        onclick="toggleTheme()">
-
-                    ☾
-
-                </button>
+                        onclick="toggleTheme()">☾</button>
 
                 <button class="btn"
                         onclick="showPage('accueil')">
@@ -2837,11 +2813,7 @@ footer p{
 
                 <div class="dashboard-banner">
 
-                    <span class="badge">
-
-                        ESPACE ENSEIGNANT
-
-                    </span>
+                    <span class="badge">ESPACE ENSEIGNANT</span>
 
                     <h1 id="welcomeName">
 
@@ -2851,8 +2823,8 @@ footer p{
 
                     <p>
 
-                        Retrouvez vos laboratoires,
-                        ressources et téléchargements.
+                        Retrouvez vos laboratoires scientifiques,
+                        outils Excel et téléchargements.
 
                     </p>
 
@@ -2935,13 +2907,13 @@ footer p{
 
                 </div>
 
-                <h2>Derniers laboratoires</h2>
+                <h2>Dernières ressources</h2>
 
                 <div class="grid" id="dashboardResources"></div>
 
             </section>
 
-            <!-- LABORATOIRES -->
+            <!-- KENZLAB -->
 
             <section class="view page" id="view-lab" hidden>
 
@@ -3007,7 +2979,7 @@ footer p{
 
             </section>
 
-            <!-- EXCEL -->
+            <!-- KENZEXCEL -->
 
             <section class="view page" id="view-excel" hidden>
 
@@ -3045,8 +3017,7 @@ footer p{
 
                     <h2>Mes téléchargements</h2>
 
-                    <button class="btn"
-                            onclick="refreshAccount()">
+                    <button class="btn" onclick="refreshAccount()">
 
                         ↻ Actualiser
 
@@ -3092,14 +3063,17 @@ footer p{
 
                             <label for="profileSchool">Établissement</label>
 
-                            <input id="profileSchool"
-                                   maxlength="120">
+                            <input id="profileSchool" maxlength="120">
 
                         </div>
 
                         <div class="field">
 
-                            <label for="profileCategory">Catégorie</label>
+                            <label for="profileCategory">
+
+                                Catégorie d'enseignement
+
+                            </label>
 
                             <select id="profileCategory">
 
@@ -3168,9 +3142,8 @@ footer p{
 
                     <div class="notice">
 
-                        Les téléchargements sont autorisés
-                        après vérification de votre abonnement
-                        par le serveur.
+                        Les téléchargements nécessitent
+                        un abonnement vérifié par le serveur.
 
                     </div>
 
@@ -3238,7 +3211,7 @@ footer p{
 
     <button class="btn"
             style="margin-top:12px"
-            onclick="fullscreenElement('productGallery')">
+            onclick="fullscreenGallery()">
 
         ⛶ Plein écran
 
@@ -3295,11 +3268,7 @@ footer p{
         </div>
 
         <button class="btn"
-                onclick="closeDialog('authDialog')">
-
-            ×
-
-        </button>
+                onclick="closeDialog('authDialog')">×</button>
 
     </div>
 
@@ -3329,8 +3298,8 @@ footer p{
             <label for="authName">Nom complet</label>
 
             <input id="authName"
-                   maxlength="80"
                    autocomplete="name"
+                   maxlength="80"
                    disabled>
 
         </div>
@@ -3436,6 +3405,14 @@ footer p{
 
     </form>
 
+    <button class="btn full"
+            style="margin-top:10px"
+            onclick="logout()">
+
+        Annuler et se déconnecter
+
+    </button>
+
     <p class="small" id="passwordStatus"></p>
 
 </dialog>
@@ -3457,11 +3434,7 @@ footer p{
         </div>
 
         <button class="btn"
-                onclick="closeDialog('paymentDialog')">
-
-            ×
-
-        </button>
+                onclick="closeDialog('paymentDialog')">×</button>
 
     </div>
 
@@ -3499,18 +3472,14 @@ footer p{
         <h3 id="linkTitle"></h3>
 
         <button class="btn"
-                onclick="closeDialog('linkDialog')">
-
-            ×
-
-        </button>
+                onclick="closeDialog('linkDialog')">×</button>
 
     </div>
 
     <p id="linkDescription"></p>
 
-    <a id="secureLink"
-       class="btn primary full"
+    <a class="btn primary full"
+       id="secureLink"
        target="_blank"
        rel="noopener noreferrer"
        referrerpolicy="no-referrer">
@@ -3530,11 +3499,7 @@ footer p{
         <h3 id="infoTitle"></h3>
 
         <button class="btn"
-                onclick="closeDialog('infoDialog')">
-
-            ×
-
-        </button>
+                onclick="closeDialog('infoDialog')">×</button>
 
     </div>
 
@@ -3549,44 +3514,43 @@ footer p{
 
 </dialog>
 
-<button class="whatsapp"
-        onclick="openWhatsApp()">
+<button class="whatsapp" onclick="openWhatsApp()">
 
     WhatsApp
 
 </button>
 
-<div id="toast" class="toast" role="status" hidden></div>
+<div class="toast" id="toast" role="status" hidden></div>
 
 <!-- ==========================================
      SUPABASE SDK
 ========================================== -->
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script defer
+src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js">
+</script>
 
 <script>
 
 "use strict";
 
 /* ==========================================
-   01 — CONFIGURATION
+   01 — CONFIGURATION PRINCIPALE
 
-   Vidéo principale :
-   videos/presentation.mp4
+   Le fichier presentation.mp4 est placé
+   à côté de index.html et logo.png.
 
-   Ne jamais ajouter une clé privée Supabase
-   ou une clé secrète de paiement ici.
+   IMPORTANT :
+   Les comptes, paiements et téléchargements
+   nécessitent un backend configuré.
+   Ne jamais placer de clés secrètes ici.
 ========================================== */
 
 const CONFIG = {
 
-    version:"7.1",
+    version:"7.2",
 
     introVideo:"presentation.mp4",
-
-    videoAutoplay:true,
-
-    videoLoop:true,
 
     whatsapp:"",
 
@@ -3647,18 +3611,14 @@ const CONFIG = {
 /* ==========================================
    02 — CATALOGUE PRINCIPAL
 
-   Ajouter les nouveaux packs dans resources.
+   Ajouter les prochains laboratoires ici.
 
-   Les images et vidéos sont uniquement
-   des aperçus publics.
-
-   Les fichiers Premium complets doivent être
-   conservés dans un stockage privé.
+   Les images et vidéos sont publiques.
+   Les fichiers Premium doivent rester
+   dans un stockage privé.
 ========================================== */
 
 const resources = [
-
-    /* COLLÈGE CLASSIQUE — 1AC — SEMESTRE 1 */
 
     {
 
@@ -3801,8 +3761,6 @@ const resources = [
 
     },
 
-    /* KENZEXCEL */
-
     {
 
         id:15,
@@ -3827,7 +3785,7 @@ const resources = [
 
         version:"En préparation",
 
-        description:"Saisie des notes, calcul des moyennes et statistiques de classe.",
+        description:"Saisie des notes, calcul des moyennes et statistiques.",
 
         activities:[],
 
@@ -3837,7 +3795,7 @@ const resources = [
 
             "Calcul des moyennes",
 
-            "Statistiques",
+            "Statistiques de classe",
 
             "Tableau de bord"
 
@@ -3903,17 +3861,7 @@ const resources = [
 
         activities:[],
 
-        features:[
-
-            "Absences",
-
-            "Retards",
-
-            "Observations",
-
-            "Statistiques"
-
-        ],
+        features:["Absences","Retards","Observations","Statistiques"],
 
         keywords:"excel absence retard observation",
 
@@ -3933,7 +3881,7 @@ const resources = [
 
             {
                 title:"Suivi des absences",
-                description:"Aperçu illustratif du modèle.",
+                description:"Aperçu illustratif du futur modèle.",
                 visual:"excel"
             },
 
@@ -4003,7 +3951,7 @@ const resources = [
 
             {
                 title:"Planification annuelle",
-                description:"Présentation illustrative du futur calendrier.",
+                description:"Aperçu illustratif du futur calendrier.",
                 visual:"planning"
             }
 
@@ -4083,9 +4031,9 @@ const resources = [
    03 — OUTILS GÉNÉRAUX
 ========================================== */
 
-const $=id=>document.getElementById(id);
+const $ = id => document.getElementById(id);
 
-const $$=selector=>[...document.querySelectorAll(selector)];
+const $$ = selector => [...document.querySelectorAll(selector)];
 
 function esc(value){
 
@@ -4145,9 +4093,9 @@ function httpsURL(value){
 
     try{
 
-        const url=new URL(value);
+        const url = new URL(value);
 
-        return url.protocol==="https:"?url.href:"";
+        return url.protocol==="https:" ? url.href : "";
 
     }catch{
 
@@ -4163,13 +4111,17 @@ function mediaURL(value){
 
     try{
 
-        const url=new URL(value,location.href);
+        const url = new URL(value,location.href);
 
         if(url.protocol==="https:")return url.href;
 
-        if(url.origin===location.origin&&
+        if(
 
-           ["http:","file:"].includes(url.protocol)){
+            url.origin===location.origin &&
+
+            ["http:","file:"].includes(url.protocol)
+
+        ){
 
             return url.href;
 
@@ -4187,13 +4139,13 @@ function mediaURL(value){
 
 function formatDate(value){
 
-    const date=new Date(value);
+    const date = new Date(value);
 
-    return value&&!Number.isNaN(date.getTime())
+    return value && !Number.isNaN(date.getTime())
 
-        ?date.toLocaleDateString("fr-FR")
+        ? date.toLocaleDateString("fr-FR")
 
-        :"—";
+        : "—";
 
 }
 
@@ -4219,17 +4171,13 @@ function showDialog(id){
 
     if(id!=="productDialog")stopGallery();
 
+    $("homeVideo").pause();
+
     $$("dialog[open]").forEach(dialog=>{
 
         if(dialog.id!==id)dialog.close();
 
     });
-
-    if(id==="productDialog"){
-
-        $("homeVideo").pause();
-
-    }
 
     if(!$(id).open)$(id).showModal();
 
@@ -4257,30 +4205,255 @@ function info(title,text){
 
 }
 
-async function fullscreenElement(id){
+/* ==========================================
+   04 — ÉTAT DE L'APPLICATION
+========================================== */
 
-    try{
+let db=null;
+let session=null;
+let accountStatus=null;
+let accountVersion=0;
 
-        if(document.fullscreenElement){
+let publicPage="accueil";
+let workspaceActive=false;
 
-            await document.exitFullscreen();
+let authMode="login";
+let authBusy=false;
+let recoveryMode=false;
 
-        }else{
+let selectedType="";
+let favoritesOnly=false;
+let favorites=new Set();
 
-            await $(id).requestFullscreen();
+let pendingView="dashboard";
+let pendingPlan=null;
+let selectedPlan=null;
+let downloadBusy=false;
 
-        }
+let currentProduct=null;
+let galleryIndex=0;
+let galleryTimer=null;
+let newsIndex=0;
 
-    }catch{
+const categories=[
 
-        toast("Le plein écran n'est pas disponible.");
+    "Collège classique",
+
+    "Collèges pionniers",
+
+    "Lycée qualifiant"
+
+];
+
+const allLevels=[
+
+    "1AC","2AC","3AC","TC","1BAC","2BAC","Tous niveaux"
+
+];
+
+const publicPages=[
+
+    "accueil",
+
+    "presentation",
+
+    "nouveautes",
+
+    "niveaux",
+
+    "bibliotheque",
+
+    "tarifs",
+
+    "faq"
+
+];
+
+/* ==========================================
+   05 — VIDEO BACKGROUND
+
+   Lecture automatique.
+   Sans son.
+   Sans commandes.
+   En boucle.
+========================================== */
+
+let videoFailed=false;
+
+const reducedMotion=window.matchMedia(
+
+    "(prefers-reduced-motion: reduce)"
+
+);
+
+function updateHeaderHeight(){
+
+    const height=$("publicHeader").getBoundingClientRect().height;
+
+    if(height>0){
+
+        document.documentElement.style.setProperty(
+
+            "--header-height",
+
+            height+"px"
+
+        );
 
     }
 
 }
 
+function initVideo(){
+
+    const video=$("homeVideo");
+
+    video.muted=true;
+
+    video.defaultMuted=true;
+
+    video.volume=0;
+
+    video.loop=true;
+
+    video.controls=false;
+
+    video.playsInline=true;
+
+    video.autoplay=!reducedMotion.matches;
+
+    video.addEventListener("error",()=>{
+
+        videoFailed=true;
+
+        video.hidden=true;
+
+        // Le fond dégradé reste visible si la vidéo échoue.
+
+    });
+
+    video.addEventListener("loadeddata",()=>{
+
+        videoFailed=false;
+
+        video.hidden=reducedMotion.matches;
+
+    });
+
+    if(!reducedMotion.matches){
+
+        video.src=CONFIG.introVideo;
+
+    }
+
+    resumeHomeVideo();
+
+}
+
+function resumeHomeVideo(){
+
+    const video=$("homeVideo");
+
+    if(
+
+        publicPage!=="accueil" ||
+
+        workspaceActive ||
+
+        document.hidden ||
+
+        reducedMotion.matches ||
+
+        document.querySelector("dialog[open]") ||
+
+        videoFailed
+
+    ){
+
+        return;
+
+    }
+
+    video.muted=true;
+
+    video.volume=0;
+
+    video.controls=false;
+
+    video.loop=true;
+
+    if(!video.getAttribute("src")){
+
+        video.src=CONFIG.introVideo;
+
+    }
+
+    video.play().catch(()=>{
+
+        // Fond de secours si le navigateur bloque l'autoplay.
+
+    });
+
+}
+
+function handleMotionChange(){
+
+    const video=$("homeVideo");
+
+    if(reducedMotion.matches){
+
+        video.pause();
+
+        video.autoplay=false;
+
+        video.hidden=true;
+
+    }else{
+
+        video.hidden=videoFailed;
+
+        video.autoplay=true;
+
+        resumeHomeVideo();
+
+    }
+
+}
+
+if(reducedMotion.addEventListener){
+
+    reducedMotion.addEventListener(
+
+        "change",
+
+        handleMotionChange
+
+    );
+
+}
+
+$$("dialog").forEach(dialog=>{
+
+    dialog.addEventListener("close",()=>{
+
+        requestAnimationFrame(resumeHomeVideo);
+
+    });
+
+});
+
+window.addEventListener("resize",updateHeaderHeight);
+
+if("ResizeObserver" in window){
+
+    new ResizeObserver(updateHeaderHeight)
+
+        .observe($("publicHeader"));
+
+}
+
 /* ==========================================
-   04 — MODE CLAIR / SOMBRE
+   06 — MODE CLAIR ET SOMBRE
 ========================================== */
 
 function applyTheme(theme){
@@ -4322,234 +4495,8 @@ function toggleTheme(){
 }
 
 /* ==========================================
-   05 — VIDÉO D'ACCUEIL
-
-   Lecture automatique sans son.
-   Lecture manuelle avec les contrôles vidéo.
+   07 — NAVIGATION
 ========================================== */
-
-let videoFailed=false;
-
-function initVideo(){
-
-    const video=$("homeVideo");
-
-    video.muted=true;
-
-    video.defaultMuted=true;
-
-    video.loop=CONFIG.videoLoop;
-
-    video.autoplay=
-
-        CONFIG.videoAutoplay&&
-
-        !matchMedia("(prefers-reduced-motion:reduce)").matches;
-
-    video.addEventListener("error",()=>{
-
-        videoFailed=true;
-
-        video.hidden=true;
-
-        $("videoControls").hidden=true;
-
-        $("videoPlaceholder").hidden=false;
-
-        $("videoMessage").textContent=
-
-            "La vidéo n'a pas pu être chargée.";
-
-    });
-
-    video.addEventListener("loadeddata",()=>{
-
-        videoFailed=false;
-
-        video.hidden=false;
-
-        $("videoControls").hidden=false;
-
-        $("videoPlaceholder").hidden=true;
-
-    });
-
-    video.addEventListener("volumechange",()=>{
-
-        $("soundButton").textContent=
-
-            video.muted?"Activer le son":"Couper le son";
-
-    });
-
-    const url=mediaURL(CONFIG.introVideo);
-
-    if(!url){
-
-        video.hidden=true;
-
-        $("videoControls").hidden=true;
-
-        $("videoPlaceholder").hidden=false;
-
-        $("videoMessage").textContent=
-
-            "Vidéo de présentation bientôt disponible.";
-
-        return;
-
-    }
-
-    video.src=url;
-
-}
-
-async function retryVideo(){
-
-    const video=$("homeVideo");
-
-    const url=mediaURL(CONFIG.introVideo);
-
-    if(!url){
-
-        toast("La vidéo n'est pas encore configurée.");
-
-        return;
-
-    }
-
-    videoFailed=false;
-
-    video.hidden=false;
-
-    $("videoControls").hidden=false;
-
-    $("videoPlaceholder").hidden=true;
-
-    if(video.error||video.src!==url){
-
-        video.src=url;
-
-        video.load();
-
-    }
-
-    try{
-
-        await video.play();
-
-    }catch{
-
-        if(video.error){
-
-            video.hidden=true;
-
-            $("videoPlaceholder").hidden=false;
-
-            $("videoControls").hidden=true;
-
-        }else{
-
-            toast("Utilisez le bouton Lecture du lecteur.");
-
-        }
-
-    }
-
-}
-
-async function toggleSound(){
-
-    const video=$("homeVideo");
-
-    video.muted=!video.muted;
-
-    if(video.paused&&!videoFailed){
-
-        try{
-
-            await video.play();
-
-        }catch{
-
-            toast("Appuyez sur Lecture.");
-
-        }
-
-    }
-
-}
-
-function toggleVideoFullscreen(){
-
-    const video=$("homeVideo");
-
-    if(!document.fullscreenEnabled&&video.webkitEnterFullscreen){
-
-        try{
-
-            video.webkitEnterFullscreen();
-
-        }catch{
-
-            toast("Plein écran indisponible.");
-
-        }
-
-        return;
-
-    }
-
-    fullscreenElement("videoContainer");
-
-}
-
-function resumeHomeVideo(){
-
-    const video=$("homeVideo");
-
-    if(!videoFailed&&video.src&&video.autoplay){
-
-        video.play().catch(()=>{
-
-            // Les contrôles natifs restent disponibles.
-
-        });
-
-    }
-
-}
-
-/* ==========================================
-   06 — NAVIGATION PAR RUBRIQUES
-
-   L'accueil n'affiche plus le catalogue,
-   les tarifs ou les autres sections.
-
-   Chaque rubrique s'ouvre séparément.
-========================================== */
-
-let publicPage="accueil";
-
-let workspaceActive=false;
-
-const publicPages=[
-
-    "accueil",
-
-    "presentation",
-
-    "nouveautes",
-
-    "niveaux",
-
-    "bibliotheque",
-
-    "tarifs",
-
-    "faq"
-
-];
 
 function showPage(page="accueil",updateHash=true){
 
@@ -4585,10 +4532,6 @@ function showPage(page="accueil",updateHash=true){
 
         $("homeVideo").pause();
 
-    }else{
-
-        resumeHomeVideo();
-
     }
 
     if(page==="bibliotheque")renderCatalogue();
@@ -4599,7 +4542,11 @@ function showPage(page="accueil",updateHash=true){
 
         try{
 
-            history.replaceState(null,"","#"+page);
+            if(location.hash!=="#"+page){
+
+                history.pushState(null,"","#"+page);
+
+            }
 
         }catch{}
 
@@ -4607,107 +4554,47 @@ function showPage(page="accueil",updateHash=true){
 
     window.scrollTo(0,0);
 
+    requestAnimationFrame(()=>{
+
+        updateHeaderHeight();
+
+        resumeHomeVideo();
+
+    });
+
 }
 
-window.addEventListener("hashchange",()=>{
+function handleRoute(){
 
     const page=location.hash.slice(1);
 
-    if(publicPages.includes(page)){
+    if(page==="kenzlab"){
 
-        showPage(page,false);
-
-    }else if(page==="kenzlab"){
-
-        browseType("simulation");
+        browseType("simulation",false);
 
     }else if(page==="kenzexcel"){
 
-        browseType("excel");
+        browseType("excel",false);
+
+    }else{
+
+        showPage(
+
+            publicPages.includes(page)?page:"accueil",
+
+            false
+
+        );
 
     }
 
-});
-
-/* ==========================================
-   07 — ÉTAT DE L'APPLICATION
-========================================== */
-
-let db=null;
-
-let session=null;
-
-let accountStatus=null;
-
-let accountVersion=0;
-
-let authMode="login";
-
-let authBusy=false;
-
-let recoveryMode=false;
-
-let selectedType="";
-
-let favoritesOnly=false;
-
-let favorites=new Set();
-
-let pendingView="dashboard";
-
-let pendingPlan=null;
-
-let selectedPlan=null;
-
-let downloadBusy=false;
-
-function commerceConfigured(){
-
-    return !!db&&CONFIG.commerceEnabled===true;
-
 }
 
-function isPublished(resource){
-
-    return commerceConfigured()&&resource.published===true;
-
-}
-
-function hasActiveSubscription(){
-
-    const subscription=accountStatus?.subscription;
-
-    const expiry=Date.parse(subscription?.expiresAt);
-
-    return !!session&&
-
-        subscription?.active===true&&
-
-        Number.isFinite(expiry)&&
-
-        expiry>Date.now();
-
-}
+window.addEventListener("hashchange",handleRoute);
 
 /* ==========================================
    08 — NIVEAUX SCOLAIRES
 ========================================== */
-
-const categories=[
-
-    "Collège classique",
-
-    "Collèges pionniers",
-
-    "Lycée qualifiant"
-
-];
-
-const allLevels=[
-
-    "1AC","2AC","3AC","TC","1BAC","2BAC","Tous niveaux"
-
-];
 
 function levelsFor(category){
 
@@ -4769,11 +4656,11 @@ function renderLevels(){
 
         const card=document.createElement("article");
 
-        card.className="card level-card";
+        card.className="card";
 
         const count=resources.filter(resource=>
 
-            resource.type==="simulation"&&
+            resource.type==="simulation" &&
 
             resource.category===category
 
@@ -4859,6 +4746,8 @@ function loadFavorites(){
 
 function toggleFavorite(id){
 
+    if(!resources.some(r=>r.id===id))return;
+
     if(favorites.has(id)){
 
         favorites.delete(id);
@@ -4908,10 +4797,11 @@ function toggleFavoriteFilter(){
 }
 
 /* ==========================================
-   10 — ILLUSTRATIONS DES APERÇUS
+   10 — ILLUSTRATIONS DU CATALOGUE
 
-   Ces illustrations ne sont pas des captures
-   des simulations 3D définitives.
+   Aperçus vectoriels provisoires.
+   Les captures réelles seront ajoutées
+   après finalisation des produits.
 ========================================== */
 
 function artwork(type="lab"){
@@ -4922,25 +4812,29 @@ function artwork(type="lab"){
 
         content=`
 
-            <circle cx="320" cy="170" r="120" fill="#238CC9"/>
+            <circle cx="320" cy="175" r="120" fill="#238CC9"/>
 
             <path d="M220 95L270 62L315 83L357 70
                 L390 110L368 142L323 137L300 175
-                L265 155L231 131Z" fill="#68BA87"/>
+                L265 155L231 131Z"
+                fill="#68BA87"/>
 
             <path d="M322 181L363 190L379 222L350 274
-                L326 242L305 207Z" fill="#82C993"/>
+                L326 242L305 207Z"
+                fill="#82C993"/>
 
-            <ellipse cx="320" cy="170" rx="120" ry="48"
-                fill="none" stroke="#FFFFFF80"/>
+            <ellipse cx="320" cy="175" rx="120" ry="48"
+                     fill="none" stroke="#FFFFFF80"/>
 
-            <ellipse cx="320" cy="170" rx="52" ry="120"
-                fill="none" stroke="#FFFFFF80"/>
+            <ellipse cx="320" cy="175" rx="52" ry="120"
+                     fill="none" stroke="#FFFFFF80"/>
 
-            <circle cx="525" cy="75" r="35" fill="#FFD15A"/>
+            <circle cx="525" cy="75" r="35"
+                    fill="#FFD15A"/>
 
             <path d="M510 180Q445 260 510 280
-                Q575 260 510 180Z" fill="#5DE0E6"/>
+                Q575 260 510 180Z"
+                fill="#5DE0E6"/>
 
         `;
 
@@ -4948,44 +4842,44 @@ function artwork(type="lab"){
 
         content=`
 
-            <circle cx="85" cy="75" r="33" fill="#FFD15A"/>
+            <circle cx="85" cy="75" r="33"
+                    fill="#FFD15A"/>
 
             <path d="M190 280L420 55L620 280Z"
-                fill="#839EAD"/>
+                  fill="#839EAD"/>
 
             <path d="M350 125L420 55L490 132
-                L448 118L416 147L387 119Z" fill="white"/>
+                L448 118L416 147L387 119Z"
+                fill="white"/>
 
             <path d="M180 270Q330 220 470 250
-                L640 230V360H180Z" fill="#73B477"/>
+                L640 230V360H180Z"
+                fill="#73B477"/>
 
             <path d="M0 250Q145 220 250 280
-                L330 360H0Z" fill="#269ED9"/>
+                L330 360H0Z"
+                fill="#269ED9"/>
 
-            <path d="M430 142Q380 200 430 220
-                Q440 248 365 268Q290 285 250 310"
+            <path d="M430 142Q380 200 430 220Q440 248
+                365 268Q290 285 250 310"
                 stroke="#5DC6EA" stroke-width="15"
                 fill="none"/>
 
             <g fill="white">
 
                 <circle cx="270" cy="90" r="28"/>
-
                 <circle cx="305" cy="70" r="36"/>
-
                 <circle cx="350" cy="91" r="28"/>
 
                 <rect x="243" y="90"
-                    width="135" height="30" rx="15"/>
+                      width="135" height="30" rx="15"/>
 
             </g>
 
             <g stroke="#168BD0" stroke-width="4">
 
                 <path d="M285 135L275 158"/>
-
                 <path d="M320 135L310 158"/>
-
                 <path d="M355 135L345 158"/>
 
             </g>
@@ -4994,7 +4888,6 @@ function artwork(type="lab"){
                stroke-dasharray="8 9" fill="none">
 
                 <path d="M100 245Q100 175 150 130"/>
-
                 <path d="M165 247Q165 175 210 130"/>
 
             </g>
@@ -5006,13 +4899,13 @@ function artwork(type="lab"){
         content=`
 
             <rect x="55" y="40" width="530" height="280"
-                rx="20" fill="white"/>
+                  rx="20" fill="white"/>
 
             <rect x="55" y="40" width="530" height="52"
-                rx="15" fill="#16835C"/>
+                  rx="15" fill="#16835C"/>
 
             <text x="80" y="73" fill="white"
-                font-size="20" font-weight="bold">
+                  font-size="20" font-weight="bold">
 
                 KenzExcel
 
@@ -5021,26 +4914,26 @@ function artwork(type="lab"){
             ${Array.from({length:7},(_,i)=>`
 
                 <rect x="70" y="${110+i*26}"
-                    width="500" height="23"
-                    fill="${i%2===0?"#E1F3E8":"#F4FAF6"}"/>
+                      width="500" height="23"
+                      fill="${i%2===0?"#E1F3E8":"#F4FAF6"}"/>
 
             `).join("")}
 
             ${Array.from({length:7},(_,i)=>`
 
                 <path d="M${125+i*65} 110V289"
-                    stroke="#C4E3D1"/>
+                      stroke="#C4E3D1"/>
 
             `).join("")}
 
             ${[85,120,65,100].map((height,i)=>`
 
                 <rect x="${370+i*42}"
-                    y="${270-height}"
-                    width="27"
-                    height="${height}"
-                    rx="4"
-                    fill="${i%2===0?"#16835C":"#79CAA1"}"/>
+                      y="${270-height}"
+                      width="27"
+                      height="${height}"
+                      rx="4"
+                      fill="${i%2===0?"#16835C":"#79CAA1"}"/>
 
             `).join("")}
 
@@ -5051,10 +4944,10 @@ function artwork(type="lab"){
         content=`
 
             <rect x="115" y="40" width="410" height="280"
-                rx="25" fill="white"/>
+                  rx="25" fill="white"/>
 
             <text x="150" y="82" font-size="23"
-                font-weight="bold" fill="#004BAD">
+                  font-weight="bold" fill="#004BAD">
 
                 Évaluation interactive
 
@@ -5063,15 +4956,15 @@ function artwork(type="lab"){
             ${[0,1,2,3].map(i=>`
 
                 <rect x="150" y="${105+i*45}"
-                    width="340" height="34" rx="10"
-                    fill="${i===1?"#DDF7ED":"#EAF3FF"}"/>
+                      width="340" height="34" rx="10"
+                      fill="${i===1?"#DDF7ED":"#EAF3FF"}"/>
 
                 <circle cx="170" cy="${122+i*45}" r="8"
-                    fill="${i===1?"#16835C":"#A8BCD6"}"/>
+                        fill="${i===1?"#16835C":"#A8BCD6"}"/>
 
                 <rect x="190" y="${117+i*45}"
-                    width="${175-i*18}" height="10"
-                    rx="5" fill="#9DB5CE"/>
+                      width="${175-i*18}" height="10"
+                      rx="5" fill="#9DB5CE"/>
 
             `).join("")}
 
@@ -5084,47 +4977,39 @@ function artwork(type="lab"){
             <g fill="#CDEEFF" stroke="#3BA7D6" stroke-width="2">
 
                 <path d="M75 130L142 95L207 130L140 168Z"/>
-
                 <path d="M75 130V215L140 252V168Z"/>
-
                 <path d="M140 168L207 130V215L140 252Z"/>
 
             </g>
 
             <path d="M265 100H375V240Q320 270 265 240Z"
-                fill="#F5FCFF" stroke="#5A90B9"
-                stroke-width="3"/>
+                  fill="#F5FCFF" stroke="#5A90B9"
+                  stroke-width="3"/>
 
             <path d="M270 167H370V237Q320 260 270 237Z"
-                fill="#43B9E4"/>
+                  fill="#43B9E4"/>
 
             <g fill="#7BCFEF">
 
                 <circle cx="485" cy="130" r="4"/>
-
                 <circle cx="525" cy="175" r="4"/>
-
                 <circle cx="475" cy="220" r="4"/>
-
                 <circle cx="550" cy="115" r="4"/>
-
                 <circle cx="540" cy="235" r="4"/>
 
             </g>
 
             <g fill="#153A68" font-size="19"
-                font-weight="bold" text-anchor="middle">
+               font-weight="bold" text-anchor="middle">
 
                 <text x="140" y="295">Solide</text>
-
                 <text x="320" y="295">Liquide</text>
-
                 <text x="510" y="295">Gaz</text>
 
             </g>
 
             <text x="510" y="315" font-size="11"
-                text-anchor="middle" fill="#526C85">
+                  text-anchor="middle" fill="#526C85">
 
                 Modèle symbolique
 
@@ -5137,13 +5022,13 @@ function artwork(type="lab"){
         content=`
 
             <ellipse cx="320" cy="310" rx="265" ry="18"
-                fill="#004BAD" opacity=".1"/>
+                     fill="#004BAD" opacity=".1"/>
 
             <rect x="70" y="265" width="500" height="22"
-                rx="6" fill="white"/>
+                  rx="6" fill="white"/>
 
             <rect x="70" y="287" width="500" height="13"
-                fill="#004BAD"/>
+                  fill="#004BAD"/>
 
             <path d="M150 45H215M160 45V110L105 220
                 Q90 255 132 255H233Q275 255 260 220
@@ -5156,32 +5041,33 @@ function artwork(type="lab"){
                 fill="#5DE0E6"/>
 
             <rect x="310" y="105" width="85" height="150"
-                rx="18" fill="#F7FCFF" stroke="#7199BA"/>
+                  rx="18" fill="#F7FCFF" stroke="#7199BA"/>
 
             <rect x="316" y="175" width="73" height="74"
-                rx="12" fill="#67C3ED"/>
+                  rx="12" fill="#67C3ED"/>
 
             <rect x="326" y="83" width="53" height="28"
-                rx="5" fill="#004BAD"/>
+                  rx="5" fill="#004BAD"/>
 
             <ellipse cx="490" cy="249" rx="47" ry="13"
-                fill="white" stroke="#7199BA"/>
+                     fill="white" stroke="#7199BA"/>
 
             <ellipse cx="490" cy="245" rx="29" ry="7"
-                fill="${type==="chemistry"?"#267DC8":"#ECF3FA"}"/>
+                     fill="${type==="chemistry"?"#267DC8":"#ECF3FA"}"/>
 
             <g transform="rotate(20 490 150)">
 
                 <rect x="484" y="105" width="12" height="95"
-                    rx="6" fill="white" stroke="#7199BA"/>
+                      rx="6" fill="white" stroke="#7199BA"/>
 
                 <ellipse cx="490" cy="96" rx="16" ry="24"
-                    fill="#004BAD"/>
+                         fill="#004BAD"/>
 
             </g>
 
             <path d="M470 212Q458 229 470 234
-                Q482 229 470 212Z" fill="#2F95CA"/>
+                Q482 229 470 212Z"
+                fill="#2F95CA"/>
 
         `;
 
@@ -5190,8 +5076,8 @@ function artwork(type="lab"){
     return `
 
         <svg viewBox="0 0 640 360"
-            role="img"
-            aria-label="Illustration de présentation">
+             role="img"
+             aria-label="Illustration de présentation">
 
             <rect width="640" height="360"
 
@@ -5231,7 +5117,11 @@ function renderMedia(element,slide){
 
         player.onerror=()=>{
 
-            element.innerHTML=artwork(slide.visual);
+            if(element.contains(player)){
+
+                element.innerHTML=artwork(slide.visual);
+
+            }
 
         };
 
@@ -5243,11 +5133,15 @@ function renderMedia(element,slide){
 
         img.src=image;
 
-        img.alt=slide.title||"Aperçu";
+        img.alt=slide.title||"Aperçu du produit";
 
         img.onerror=()=>{
 
-            element.innerHTML=artwork(slide.visual);
+            if(element.contains(img)){
+
+                element.innerHTML=artwork(slide.visual);
+
+            }
 
         };
 
@@ -5262,8 +5156,36 @@ function renderMedia(element,slide){
 }
 
 /* ==========================================
-   11 — CARTES PRODUITS
+   11 — CARTES DES PRODUITS
 ========================================== */
+
+function commerceConfigured(){
+
+    return !!db&&CONFIG.commerceEnabled===true;
+
+}
+
+function isPublished(resource){
+
+    return commerceConfigured()&&resource.published===true;
+
+}
+
+function hasActiveSubscription(){
+
+    const sub=accountStatus?.subscription;
+
+    const expiry=Date.parse(sub?.expiresAt);
+
+    return !!session &&
+
+        sub?.active===true &&
+
+        Number.isFinite(expiry) &&
+
+        expiry>Date.now();
+
+}
 
 function resourceCard(resource){
 
@@ -5279,8 +5201,8 @@ function resourceCard(resource){
 
         <div class="resource-visual">
 
-            <div class="cover"
-                 style="width:100%;height:100%"></div>
+            <button class="cover"
+                    aria-label="Voir le produit"></button>
 
             <span class="resource-tag">
 
@@ -5319,9 +5241,7 @@ function resourceCard(resource){
             <div class="resource-meta">
 
                 <span>${esc(resource.level)}</span>
-
                 <span>${esc(resource.semester)}</span>
-
                 <span>${esc(resource.subject)}</span>
 
             </div>
@@ -5330,17 +5250,9 @@ function resourceCard(resource){
 
             <div class="row">
 
-                <span class="badge premium">
+                <span class="badge premium">🔒 PREMIUM</span>
 
-                    🔒 PREMIUM
-
-                </span>
-
-                <span class="badge">
-
-                    ${esc(resource.format)}
-
-                </span>
+                <span class="badge">${esc(resource.format)}</span>
 
                 ${resource.activities.length?`
 
@@ -5403,6 +5315,10 @@ function resourceCard(resource){
 
     });
 
+    card.querySelector(".cover").onclick=()=>
+
+        showProduct(resource.id);
+
     card.querySelector(".heart").onclick=()=>
 
         toggleFavorite(resource.id);
@@ -5415,15 +5331,9 @@ function resourceCard(resource){
 
         available
 
-            ?requestDownload(resource.id)
+        ?requestDownload(resource.id)
 
-            :showProduct(resource.id);
-
-    card.querySelector(".cover").style.cursor="pointer";
-
-    card.querySelector(".cover").onclick=()=>
-
-        showProduct(resource.id);
+        :showProduct(resource.id);
 
     return card;
 
@@ -5467,12 +5377,6 @@ function renderGrid(id,list){
 /* ==========================================
    12 — DIAPORAMA DES PRODUITS
 ========================================== */
-
-let currentProduct=null;
-
-let galleryIndex=0;
-
-let galleryTimer=null;
 
 function productSlides(){
 
@@ -5568,9 +5472,7 @@ function showProduct(id){
 
         :resource.status+
 
-        ". Les illustrations ne sont pas les captures "+
-
-        "de la version commerciale définitive.";
+        ". Les illustrations sont des aperçus provisoires.";
 
     $("productAction").disabled=!available;
 
@@ -5730,6 +5632,28 @@ function toggleGallery(){
 
 }
 
+async function fullscreenGallery(){
+
+    try{
+
+        if(document.fullscreenElement){
+
+            await document.exitFullscreen();
+
+        }else{
+
+            await $("productGallery").requestFullscreen();
+
+        }
+
+    }catch{
+
+        toast("Le plein écran n'est pas disponible.");
+
+    }
+
+}
+
 $("productDialog").addEventListener("close",()=>{
 
     if($("productDialog").open)return;
@@ -5738,11 +5662,9 @@ $("productDialog").addEventListener("close",()=>{
 
     $("galleryMedia").replaceChildren();
 
-    if(publicPage==="accueil"&&!workspaceActive&&
+    if(document.fullscreenElement===$("productGallery")){
 
-       !document.querySelector("dialog[open]")){
-
-        resumeHomeVideo();
+        document.exitFullscreen().catch(()=>{});
 
     }
 
@@ -5912,7 +5834,9 @@ function renderCatalogue(){
 
     renderGrid("resourcesGrid",list);
 
-    $("resultCount").textContent=list.length+" ressource(s)";
+    $("resultCount").textContent=
+
+        list.length+" ressource(s)";
 
     $("favoriteCount").textContent=favorites.size;
 
@@ -5922,7 +5846,9 @@ function renderCatalogue(){
 
     $("favoriteFilter").setAttribute(
 
-        "aria-pressed",String(favoritesOnly)
+        "aria-pressed",
+
+        String(favoritesOnly)
 
     );
 
@@ -5954,13 +5880,13 @@ function resetFilters(){
 
 }
 
-function browseType(type){
+function browseType(type,updateHash=true){
 
     resetFilters();
 
     setType(type);
 
-    showPage("bibliotheque");
+    showPage("bibliotheque",updateHash);
 
 }
 
@@ -6029,8 +5955,6 @@ $("searchForm").onsubmit=event=>{
 /* ==========================================
    14 — NOUVEAUTÉS
 ========================================== */
-
-let newsIndex=0;
 
 function newsItems(){
 
@@ -6132,7 +6056,7 @@ function enterWorkspace(view="dashboard"){
 
 function navigate(view){
 
-    if(!session){
+    if(!session||recoveryMode){
 
         openAuth("login");
 
@@ -6140,7 +6064,7 @@ function navigate(view){
 
     }
 
-    if(!Object.hasOwn(viewTitles,view)){
+    if(!Object.prototype.hasOwnProperty.call(viewTitles,view)){
 
         view="dashboard";
 
@@ -6310,11 +6234,15 @@ function initAuth(){
 
     try{
 
-        if(httpsURL(CONFIG.supabaseUrl)&&
+        if(
 
-           CONFIG.supabasePublicKey&&
+            httpsURL(CONFIG.supabaseUrl)&&
 
-           window.supabase){
+            CONFIG.supabasePublicKey&&
+
+            window.supabase
+
+        ){
 
             db=window.supabase.createClient(
 
@@ -6360,11 +6288,7 @@ function initAuth(){
 
     db.auth.onAuthStateChange((event,newSession)=>{
 
-        setTimeout(()=>{
-
-            handleSession(event,newSession);
-
-        },0);
+        setTimeout(()=>handleSession(event,newSession),0);
 
     });
 
@@ -6496,7 +6420,9 @@ $("authForm").onsubmit=async event=>{
 
                     data:{full_name:name},
 
-                    emailRedirectTo:location.origin+location.pathname
+                    emailRedirectTo:
+
+                        location.origin+location.pathname
 
                 }
 
@@ -6561,6 +6487,8 @@ async function handleSession(event,newSession){
     }
 
     $("guestActions").hidden=!!session;
+
+    $("menuGuestActions").hidden=!!session;
 
     $("accountButton").hidden=!session;
 
@@ -6738,9 +6666,17 @@ async function logout(){
 
         $("guestActions").hidden=false;
 
+        $("menuGuestActions").hidden=false;
+
         $("accountButton").hidden=true;
 
         $("secureLink").removeAttribute("href");
+
+        $("profileName").value="";
+
+        $("profileEmail").value="";
+
+        $("profileSchool").value="";
 
         showPage("accueil");
 
@@ -6782,13 +6718,13 @@ function renderProfile(){
 
         categories.includes(metadata.category)
 
-        ?metadata.category
-
-        :categories[0];
+        ?metadata.category:categories[0];
 
     $("sidebarName").textContent=name;
 
-    $("welcomeName").textContent="Bienvenue, "+name+".";
+    $("welcomeName").textContent=
+
+        "Bienvenue, "+name+".";
 
 }
 
@@ -6837,14 +6773,13 @@ $("profileForm").onsubmit=async event=>{
 /* ==========================================
    18 — BACKEND COMMERCIAL
 
-   Fonction Supabase à créer :
-   kenz-commerce
+   Fonction serveur à créer : kenz-commerce
 
    Actions attendues :
    status, checkout, download.
 
-   Le serveur vérifie l'identité, les prix,
-   les paiements et les droits d'accès.
+   Les droits d'accès, paiements et prix
+   doivent être vérifiés côté serveur.
 ========================================== */
 
 async function commerce(action,payload={}){
@@ -7212,7 +7147,7 @@ function renderDownloads(){
 }
 
 /* ==========================================
-   20 — ABONNEMENTS
+   20 — ABONNEMENTS ET PAIEMENTS
 ========================================== */
 
 function renderPrices(){
@@ -7257,7 +7192,7 @@ function renderPrices(){
 
                     <li>✓ Fichiers Excel publiés</li>
 
-                    <li>✓ Téléchargements des ressources</li>
+                    <li>✓ Téléchargement des ressources</li>
 
                     <li>✓ Nouveautés pendant l'abonnement</li>
 
@@ -7468,7 +7403,7 @@ function renderDashboard(){
 }
 
 /* ==========================================
-   22 — WHATSAPP ET CONTACT
+   22 — WHATSAPP
 ========================================== */
 
 function openWhatsApp(){
@@ -7543,9 +7478,9 @@ function showTerms(){
 
         "La revente et la redistribution publique des fichiers ne sont pas autorisées.\n\n"+
 
-        "Les fichiers déjà téléchargés restent sur l'appareil du client.\n\n"+
+        "Les fichiers téléchargés restent sur l'appareil du client.\n\n"+
 
-        "Les conditions de vente et de remboursement définitives seront publiées avant l'ouverture des paiements."
+        "Les conditions définitives de vente et de remboursement seront publiées avant l'ouverture des paiements."
 
     );
 
@@ -7587,7 +7522,7 @@ function renderFAQ(){
 
             "Puis-je voir les ressources avant de payer ?",
 
-            "Oui, les fiches descriptives et les diaporamas de présentation sont publics."
+            "Oui, les fiches descriptives et diaporamas sont publics."
 
         ],
 
@@ -7611,7 +7546,7 @@ function renderFAQ(){
 
             "Puis-je utiliser les simulations sans Internet ?",
 
-            "Cela dépend du laboratoire. La compatibilité sera indiquée après validation."
+            "Cela dépend du laboratoire. La compatibilité sera précisée après validation."
 
         ],
 
@@ -7619,7 +7554,7 @@ function renderFAQ(){
 
             "Que contient KenzExcel ?",
 
-            "Des modèles Excel de gestion des notes, moyennes, absences, planification et statistiques."
+            "Des modèles de gestion des notes, moyennes, absences, planification et statistiques."
 
         ],
 
@@ -7681,8 +7616,6 @@ fillLevels("levelFilter");
 
 fillLevels("workLevel");
 
-initAuth();
-
 renderLevels();
 
 renderPrices();
@@ -7693,39 +7626,29 @@ renderAllResources();
 
 renderDownloads();
 
+handleRoute();
+
 initVideo();
 
-const initialPage=location.hash.slice(1);
+updateHeaderHeight();
 
-if(initialPage==="kenzlab"){
+document.addEventListener("DOMContentLoaded",()=>{
 
-    browseType("simulation");
+    initAuth();
 
-}else if(initialPage==="kenzexcel"){
+    renderAllResources();
 
-    browseType("excel");
+    renderFAQ();
 
-}else{
+    if(commerceConfigured()){
 
-    showPage(
+        $("paymentNotice").textContent=
 
-        publicPages.includes(initialPage)
+            "Votre accès sera activé après confirmation du paiement.";
 
-        ?initialPage
+    }
 
-        :"accueil"
-
-    );
-
-}
-
-if(commerceConfigured()){
-
-    $("paymentNotice").textContent=
-
-        "Votre accès sera activé après confirmation du paiement.";
-
-}
+});
 
 document.addEventListener("keydown",event=>{
 
@@ -7745,13 +7668,7 @@ document.addEventListener("visibilitychange",()=>{
 
     }else{
 
-        if(publicPage==="accueil"&&!workspaceActive&&
-
-           !document.querySelector("dialog[open]")){
-
-            resumeHomeVideo();
-
-        }
+        resumeHomeVideo();
 
         if(session&&commerceConfigured()){
 
