@@ -3,204 +3,144 @@
 <head>
 
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#004BAD">
 
-<title>PhysiKenz — Expérimentez autrement</title>
+<title>PhysiKenz — Enseigner autrement</title>
 
-<meta name="description"
-content="PhysiKenz, laboratoires scientifiques interactifs et outils Excel professionnels pour les enseignants de physique-chimie.">
-
-<link rel="icon" href="logo.png">
+<link rel="icon" href="./logo.png?v=8">
 
 <style>
 
-/* ==========================================
+/* =========================================
    01 — IDENTITÉ VISUELLE
-========================================== */
+========================================= */
 
 :root{
-    --primary:#004BAD;
-    --blue:#2F95CA;
-    --cyan:#5DE0E6;
-    --navy:#07152F;
-    --bg:#F5F8FE;
-    --surface:#FFFFFF;
-    --soft:#EAF3FF;
-    --text:#132743;
-    --muted:#64758C;
-    --border:#DCE6F3;
-    --accent:#004BAD;
-    --green:#16835C;
-    --shadow:0 15px 45px #004BAD15;
+    --blue:#004bad;
+    --cyan:#5de0e6;
+    --navy:#07152f;
+    --bg:#f4f8fe;
+    --panel:#fff;
+    --ink:#132743;
+    --muted:#64758c;
+    --line:#dce6f3;
+    --soft:#eaf3ff;
+    --accent:#004bad;
+    --green:#16835c;
+    --shadow:0 18px 48px #004bad16;
     color-scheme:light;
 }
 
-html[data-theme="dark"]{
-    --bg:#060D1F;
-    --surface:#101C34;
-    --soft:#152542;
-    --text:#EAF3FF;
-    --muted:#9EB3D1;
-    --border:#293C5B;
-    --accent:#72DCEB;
-    --green:#78DFAB;
-    --shadow:0 15px 45px #0005;
+html[data-theme=dark]{
+    --bg:#080f21;
+    --panel:#101c34;
+    --ink:#edf5ff;
+    --muted:#a9bdd8;
+    --line:#2a3c5b;
+    --soft:#182b49;
+    --accent:#72dceb;
+    --green:#79dfa9;
+    --shadow:0 18px 48px #0004;
     color-scheme:dark;
 }
 
-*{
-    box-sizing:border-box;
-    margin:0;
-    padding:0;
-}
-
-html{
-    scroll-behavior:smooth;
-}
+*{box-sizing:border-box}
 
 body{
-    font-family:"Segoe UI",Arial,sans-serif;
+    margin:0;
     background:var(--bg);
-    color:var(--text);
-    line-height:1.65;
+    color:var(--ink);
+    font:15px/1.55 "Segoe UI",Arial,sans-serif;
 }
 
-button,input,select{
-    font:inherit;
+button,input,select{font:inherit}
+
+button,a,input,select{
+    touch-action:manipulation;
 }
 
-button{
-    cursor:pointer;
-}
+button{cursor:pointer}
 
 button:disabled{
-    opacity:.5;
+    opacity:.55;
     cursor:not-allowed;
 }
 
 a{
-    text-decoration:none;
     color:inherit;
+    text-decoration:none;
 }
 
-img,svg,video{
-    max-width:100%;
-}
+img{max-width:100%}
 
-[hidden]{
-    display:none!important;
-}
+[hidden]{display:none!important}
 
-:focus-visible{
-    outline:3px solid var(--blue);
-    outline-offset:3px;
-}
+h1,h2,h3,p{margin:0 0 12px}
 
-.container{
-    width:min(1320px,92%);
-    margin:auto;
-}
-
-.section{
-    padding:55px 0;
-}
+p{color:var(--muted)}
 
 h1{
-    font-size:clamp(32px,5vw,62px);
+    font-size:clamp(32px,5vw,58px);
     line-height:1.12;
-    letter-spacing:-1.8px;
+    letter-spacing:-1.5px;
 }
 
 h2{
-    font-size:clamp(25px,3vw,38px);
-    margin-bottom:15px;
-    line-height:1.25;
+    font-size:clamp(24px,3vw,34px);
+    line-height:1.2;
 }
 
-h3{
-    font-size:19px;
-    margin-bottom:10px;
+h3{font-size:19px}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible{
+    outline:3px solid #2f95ca;
+    outline-offset:3px;
 }
 
-p{
-    color:var(--muted);
-    margin-bottom:15px;
-}
-
-.small{
-    font-size:12px;
-}
-
-.label{
-    display:block;
-    font-size:11px;
-    font-weight:850;
-    color:var(--accent);
-    letter-spacing:1.7px;
-    text-transform:uppercase;
-    margin-bottom:12px;
+.wrap{
+    width:min(1280px,92%);
+    margin:auto;
 }
 
 .row{
     display:flex;
     align-items:center;
-    flex-wrap:wrap;
     gap:10px;
+    flex-wrap:wrap;
 }
 
 .between{
     justify-content:space-between;
 }
 
-.grid{
-    display:grid;
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:20px;
-}
-
-.two{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-}
-
-.four{
-    grid-template-columns:repeat(4,minmax(0,1fr));
-}
-
-.card{
-    min-width:0;
-    background:var(--surface);
-    border:1px solid var(--border);
-    border-radius:20px;
-    padding:24px;
-}
-
 .btn{
     display:inline-flex;
-    align-items:center;
     justify-content:center;
-    gap:8px;
-    padding:12px 17px;
-    background:var(--surface);
-    color:var(--accent);
-    border:1px solid var(--border);
+    align-items:center;
+    gap:7px;
+    min-height:43px;
+    padding:10px 15px;
+    border:1px solid var(--line);
     border-radius:11px;
+    background:var(--panel);
+    color:var(--accent);
+    font-weight:700;
     font-size:13px;
-    font-weight:750;
-    transition:.22s;
     text-align:center;
 }
 
 .btn:hover:not(:disabled){
-    transform:translateY(-2px);
-    border-color:var(--blue);
-    box-shadow:0 8px 22px #004BAD20;
+    box-shadow:var(--shadow);
 }
 
 .primary{
-    background:var(--primary);
-    color:white;
-    border-color:var(--primary);
+    background:var(--blue);
+    color:#fff;
+    border-color:var(--blue);
 }
 
 .cyan{
@@ -209,161 +149,84 @@ p{
     border-color:var(--cyan);
 }
 
-.full{
-    width:100%;
-}
+.full{width:100%}
 
-.badge{
+.tag{
     display:inline-block;
-    padding:5px 11px;
+    padding:5px 10px;
+    border-radius:20px;
     background:var(--soft);
     color:var(--accent);
-    border-radius:30px;
     font-size:11px;
     font-weight:750;
 }
 
-.premium{
-    background:#FFF0CF;
-    color:#946000;
+.eyebrow{
+    display:block;
+    color:var(--accent);
+    font-size:11px;
+    letter-spacing:2px;
+    font-weight:800;
+    text-transform:uppercase;
+    margin-bottom:10px;
 }
 
-.green{
-    background:#DDF7ED;
-    color:#16754D;
+.card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:19px;
+    padding:22px;
+    min-width:0;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:18px;
+}
+
+.section{
+    padding:38px 0 58px;
 }
 
 .notice{
-    margin:15px 0;
-    padding:15px;
-    border:1px solid var(--border);
-    border-left:4px solid var(--blue);
+    padding:14px;
+    border-left:4px solid #2f95ca;
     background:var(--soft);
+    border-radius:8px;
     color:var(--muted);
-    border-radius:10px;
     font-size:13px;
-}
-
-.icon{
-    width:56px;
-    height:56px;
-    display:grid;
-    place-items:center;
-    background:var(--soft);
-    color:var(--accent);
-    border-radius:15px;
-    margin-bottom:16px;
-    font-size:27px;
-}
-
-.field{
-    min-width:0;
-    margin-bottom:15px;
-}
-
-.field label{
-    display:block;
-    color:var(--muted);
-    font-size:12px;
-    font-weight:750;
-    margin-bottom:7px;
-}
-
-input,select{
-    width:100%;
-    min-width:0;
-    padding:12px;
-    background:var(--bg);
-    color:var(--text);
-    border:1px solid var(--border);
-    border-radius:10px;
+    margin:16px 0;
 }
 
 .empty{
     grid-column:1/-1;
-    padding:45px 20px;
-    background:var(--surface);
-    border:1px dashed var(--border);
-    border-radius:17px;
     text-align:center;
+    padding:48px 18px;
+    border:1px dashed var(--line);
+    border-radius:18px;
+    background:var(--panel);
 }
 
-/* ==========================================
-   02 — ANIMATIONS
-========================================== */
+/* =========================================
+   02 — HEADER ET LOGO
+========================================= */
 
-@keyframes fadeIn{
-    from{
-        opacity:0;
-        transform:translateY(15px);
-    }
-
-    to{
-        opacity:1;
-        transform:translateY(0);
-    }
-}
-
-@keyframes slideIn{
-    from{
-        opacity:0;
-        transform:translateX(20px);
-    }
-
-    to{
-        opacity:1;
-        transform:translateX(0);
-    }
-}
-
-@keyframes drawerIn{
-    from{
-        transform:translateX(-100%);
-    }
-
-    to{
-        transform:translateX(0);
-    }
-}
-
-@keyframes welcomeAnimation{
-    from{
-        opacity:0;
-        transform:translateY(30px);
-    }
-
-    to{
-        opacity:1;
-        transform:translateY(0);
-    }
-}
-
-.page{
-    animation:fadeIn .4s ease both;
-}
-
-.animated{
-    animation:slideIn .4s ease both;
-}
-
-/* ==========================================
-   03 — HEADER
-========================================== */
-
-.public-header{
+header{
     position:sticky;
     top:0;
-    z-index:100;
-    background:var(--surface);
-    border-bottom:1px solid var(--border);
-    box-shadow:0 5px 25px #07152F09;
+    z-index:20;
+    background:var(--panel);
+    border-bottom:1px solid var(--line);
 }
 
-.header-main{
-    min-height:85px;
+.header{
+    min-height:82px;
+    padding:10px 0;
     display:flex;
     align-items:center;
-    gap:15px;
+    gap:12px;
+    flex-wrap:wrap;
 }
 
 .brand{
@@ -373,87 +236,82 @@ input,select{
     flex-shrink:0;
 }
 
-.brand img{
-    width:53px;
-    height:53px;
+.logo-box{
+    position:relative;
+    display:grid;
+    place-items:center;
+    flex:none;
+    width:50px;
+    height:50px;
+    border-radius:12px;
+    overflow:hidden;
+    background:linear-gradient(135deg,#5de0e6,#004bad);
+    color:#fff;
+    font-weight:800;
+    font-size:14px;
+}
+
+.logo-box img{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
     object-fit:contain;
-    border-radius:13px;
 }
 
-.brand-name{
-    font-size:27px;
+.brand b{
+    display:block;
+    font-size:25px;
     line-height:1.1;
-    font-weight:850;
-    letter-spacing:-1.5px;
+    letter-spacing:-1px;
 }
 
-.brand-name span{
+.brand b span{
     color:var(--accent);
 }
 
 .brand small{
     display:block;
-    color:var(--muted);
     font-size:9px;
-    letter-spacing:1.3px;
-    margin-top:5px;
+    letter-spacing:1px;
+    color:var(--muted);
+    margin-top:4px;
 }
 
-.menu-button{
-    width:46px;
-    height:46px;
-    display:grid;
-    place-items:center;
-    background:var(--surface);
-    color:var(--accent);
-    border:1px solid var(--border);
-    border-radius:12px;
-    flex-shrink:0;
-}
-
-.menu-lines{
-    display:grid;
-    gap:5px;
-}
-
-.menu-lines span{
-    width:21px;
-    height:2px;
-    border-radius:3px;
-    background:currentColor;
-}
-
-.header-search{
+.search{
     display:flex;
+    gap:6px;
     flex:1;
-    min-width:130px;
-    gap:7px;
+    min-width:160px;
 }
 
-.header-actions{
-    display:flex;
-    align-items:center;
-    flex-wrap:wrap;
-    gap:7px;
+input,select{
+    width:100%;
+    min-width:0;
+    padding:11px;
+    background:var(--bg);
+    border:1px solid var(--line);
+    border-radius:10px;
+    color:var(--ink);
 }
 
-/* ==========================================
-   04 — VIDEO BACKGROUND CINEMATIQUE
+.search input{
+    flex:1;
+}
 
-   Fichier vidéo : presentation.mp4
-   Aucun lecteur ni bouton de contrôle.
-========================================== */
+/* =========================================
+   03 — ACCUEIL CINÉMATIQUE
+========================================= */
 
-.video-container{
+.hero{
     position:relative;
     isolation:isolate;
-    width:100%;
-    height:calc(100svh - var(--header-height,85px));
-    min-height:400px;
+    min-height:420px;
+    height:calc(100svh - var(--header-height,82px));
+    display:grid;
+    place-items:center;
     overflow:hidden;
-    background:
-        radial-gradient(circle at 80% 0%,#2F95CA,transparent 65%),
-        linear-gradient(135deg,#07152F,#004BAD);
+    background:linear-gradient(135deg,#07152f,#004bad);
 }
 
 #homeVideo{
@@ -462,1089 +320,547 @@ input,select{
     width:100%;
     height:100%;
     object-fit:cover;
-    object-position:center;
     pointer-events:none;
-    user-select:none;
-    z-index:0;
+    z-index:-2;
 }
 
-.cinematic-overlay{
+.shade{
     position:absolute;
     inset:0;
-    z-index:1;
-    pointer-events:none;
     background:linear-gradient(
         135deg,
-        rgba(7,21,47,.68),
-        rgba(7,21,47,.28),
-        rgba(7,21,47,.55)
+        #07152fac,
+        #07152f45,
+        #07152f99
     );
+    z-index:-1;
 }
 
-.welcome-content{
-    position:absolute;
-    inset:0;
-    z-index:2;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
+.welcome{
     text-align:center;
-    color:white;
     padding:25px;
-    animation:welcomeAnimation 1.5s ease both;
+    color:#fff;
+    max-width:900px;
+    animation:appear .9s ease;
 }
 
-.welcome-logo{
-    width:105px;
-    height:105px;
-    object-fit:contain;
+.welcome .logo-box{
+    width:104px;
+    height:104px;
+    margin:0 auto 24px;
     border-radius:23px;
-    margin-bottom:26px;
-    box-shadow:0 15px 50px #0005;
+    font-size:28px;
+    box-shadow:0 16px 48px #0005;
 }
 
-.welcome-subtitle{
-    font-size:12px;
-    font-weight:750;
-    letter-spacing:4px;
-    color:#C6F9FF;
-    margin-bottom:18px;
+.welcome .eyebrow{
+    color:#c6f9ff;
 }
 
-.welcome-content h1{
-    color:white;
-    font-size:clamp(35px,6vw,85px);
-    font-weight:850;
-    line-height:1.12;
-    text-shadow:0 5px 25px #0005;
-    margin-bottom:20px;
+.welcome h1{
+    font-size:clamp(36px,6vw,80px);
 }
 
-.welcome-content h1 span{
-    color:#5DE0E6;
+.welcome h1 span{
+    color:var(--cyan);
 }
 
-.welcome-content p{
-    color:#FFFFFF;
+.welcome p{
     font-size:clamp(16px,2vw,23px);
-    max-width:740px;
-    line-height:1.65;
-    text-shadow:0 3px 12px #0007;
+    color:#fff;
+    max-width:720px;
+    margin:18px auto;
 }
 
-.welcome-line{
-    width:90px;
+.welcome hr{
+    border:0;
+    width:85px;
     height:4px;
-    margin-top:18px;
-    border-radius:30px;
-    background:#5DE0E6;
-    box-shadow:0 0 25px #5DE0E680;
+    background:var(--cyan);
+    border-radius:4px;
+    margin:24px auto;
 }
 
-.welcome-brand{
-    position:absolute;
-    bottom:30px;
-    left:25px;
-    right:25px;
-    color:#FFFFFFC0;
-    text-align:center;
-    font-size:11px;
-    letter-spacing:2px;
-    z-index:2;
+.banner{
+    padding:45px 0;
+    color:white;
+    background:
+        radial-gradient(
+            circle at 85% 0%,
+            #2f95ca,
+            transparent 55%
+        ),
+        linear-gradient(135deg,#07152f,#004bad);
 }
 
-/* ==========================================
-   05 — MENU LATÉRAL
-========================================== */
+.banner p{color:#d4e8ff}
 
-dialog.menu-drawer{
+.banner .eyebrow{color:var(--cyan)}
+
+@keyframes appear{
+    from{
+        opacity:0;
+        transform:translateY(12px);
+    }
+    to{
+        opacity:1;
+        transform:none;
+    }
+}
+
+/* =========================================
+   04 — MENU LATÉRAL
+========================================= */
+
+dialog{
+    border:1px solid var(--line);
+    background:var(--panel);
+    color:var(--ink);
+    border-radius:18px;
+    padding:22px;
+    width:min(540px,94vw);
+    max-height:94dvh;
+    overflow:auto;
+}
+
+dialog::backdrop{
+    background:#07152fbb;
+    backdrop-filter:blur(4px);
+}
+
+#menu{
     position:fixed;
     inset:0 auto 0 0;
     margin:0;
-    width:min(350px,92vw);
+    width:min(360px,94vw);
     height:100dvh;
     max-height:100dvh;
-    padding:24px;
-    border-radius:0 22px 22px 0;
-    overflow-y:auto;
+    border-radius:0 18px 18px 0;
 }
 
-dialog.menu-drawer[open]{
-    animation:drawerIn .3s ease;
+.menu-item{
+    display:block;
+    width:100%;
+    text-align:left;
+    padding:12px;
+    border:0;
+    border-radius:9px;
+    color:var(--ink);
+    background:none;
+    font-weight:650;
 }
 
-.menu-heading{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:10px;
-    margin-bottom:25px;
+.menu-item:hover{
+    background:var(--soft);
+    color:var(--accent);
 }
 
 .menu-label{
-    margin:23px 10px 8px;
-    color:var(--muted);
     font-size:10px;
-    font-weight:850;
-    letter-spacing:1.5px;
+    color:var(--muted);
+    font-weight:800;
+    letter-spacing:1.4px;
     text-transform:uppercase;
+    margin:22px 10px 6px;
 }
 
-.menu-link{
-    width:100%;
+.level-list{
     display:flex;
-    align-items:center;
-    gap:12px;
-    padding:13px 12px;
-    border:none;
-    border-radius:10px;
-    background:none;
-    color:var(--text);
-    text-align:left;
-    font-size:14px;
-    font-weight:650;
-    transition:.2s;
-}
-
-.menu-link:hover{
-    background:var(--soft);
-    color:var(--accent);
-    transform:translateX(3px);
-}
-
-.menu-symbol{
-    display:grid;
-    place-items:center;
-    width:28px;
-    color:var(--accent);
-    font-size:19px;
-}
-
-.menu-premium{
-    padding:20px;
-    margin-top:25px;
-    color:white;
-    background:linear-gradient(135deg,#07152F,#004BAD);
-    border-radius:17px;
-}
-
-.menu-premium p{
-    color:#CDE5FF;
-    font-size:12px;
-}
-
-/* ==========================================
-   06 — RUBRIQUES
-========================================== */
-
-.page-banner{
-    padding:55px 0;
-    color:white;
-    background:
-        radial-gradient(circle at 90% 0%,#2F95CA,transparent 55%),
-        linear-gradient(135deg,#07152F,#004BAD);
-}
-
-.page-banner h1{
-    margin:12px 0;
-}
-
-.page-banner p{
-    color:#CDE5FF;
-    max-width:750px;
-}
-
-.page-banner .label{
-    color:#5DE0E6;
-}
-
-.back-button{
-    margin-bottom:22px;
-}
-
-/* ==========================================
-   07 — CATALOGUE
-========================================== */
-
-.tabs{
-    display:flex;
-    flex-wrap:wrap;
     gap:8px;
-    margin:20px 0;
+    flex-wrap:wrap;
+    margin:16px 0;
 }
 
-.tab{
-    padding:10px 16px;
-    border:1px solid var(--border);
-    background:var(--surface);
-    color:var(--text);
-    border-radius:30px;
-    font-size:13px;
-    font-weight:750;
-}
+/* =========================================
+   05 — CATALOGUE DYNAMIQUE
+========================================= */
 
-.tab.active{
-    color:white;
-    background:var(--primary);
-    border-color:var(--primary);
-}
-
-.filter-panel{
-    padding:23px;
-    margin-bottom:22px;
-    background:var(--surface);
-    border:1px solid var(--border);
-    border-radius:19px;
-}
-
-.filter-grid{
+.filters{
     display:grid;
     grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:15px;
-    margin-top:20px;
+    gap:13px;
+    margin:18px 0;
 }
 
-.filter-grid .field{
-    margin:0;
+.field{
+    display:grid;
+    gap:5px;
+    min-width:0;
 }
 
-.resource-card{
-    padding:0;
+.field span{
+    font-size:12px;
+    color:var(--muted);
+    font-weight:700;
+}
+
+.resource{
     display:flex;
     flex-direction:column;
+    padding:0;
     overflow:hidden;
-    transition:.25s;
+    transition:transform .2s;
 }
 
-.resource-card:hover{
-    transform:perspective(1000px) translateY(-6px) rotateX(1deg);
+.resource:hover{
+    transform:translateY(-4px);
     box-shadow:var(--shadow);
-    border-color:var(--blue);
 }
 
-.resource-visual{
+.cover{
     position:relative;
     aspect-ratio:16/9;
+    display:grid;
+    place-items:center;
     overflow:hidden;
-    background:#DCEEFF;
+    background:
+        radial-gradient(
+            circle at 80% 15%,
+            #2f95ca,
+            transparent 60%
+        ),
+        linear-gradient(135deg,#07152f,#004bad);
+    color:white;
 }
 
-.resource-visual svg,
-.resource-visual img{
-    display:block;
+.cover.excel{
+    background:linear-gradient(135deg,#064b37,#16835c);
+}
+
+.cover img{
+    position:absolute;
+    inset:0;
     width:100%;
     height:100%;
     object-fit:cover;
 }
 
-.cover{
-    display:block;
-    width:100%;
-    height:100%;
-    padding:0;
-    border:0;
-    background:transparent;
+.cover-symbol{
+    font-size:55px;
+    line-height:1;
 }
 
-.resource-tag{
+.cover-word{
+    font-size:19px;
+    font-weight:800;
+    letter-spacing:.5px;
+}
+
+.cover-label{
     position:absolute;
     top:12px;
     left:12px;
-    padding:6px 11px;
-    color:white;
-    background:#07152FE8;
-    border-radius:30px;
-    font-size:10px;
-    font-weight:800;
-    pointer-events:none;
+    background:#07152fdd;
+    color:#fff;
 }
 
 .heart{
     position:absolute;
-    top:12px;
-    right:12px;
-    padding:4px 11px;
-    font-size:23px;
-}
-
-.heart.saved{
-    color:#EF526E;
-}
-
-.resource-content{
-    display:flex;
-    flex-direction:column;
-    flex:1;
-    padding:21px;
-}
-
-.resource-content h3{
-    margin:10px 0;
-}
-
-.resource-content p{
-    font-size:13px;
-}
-
-.reference{
-    color:var(--muted);
-    font-size:10px;
-    font-weight:800;
-    letter-spacing:1px;
-}
-
-.resource-meta{
-    display:flex;
-    flex-wrap:wrap;
-    gap:6px;
-    margin-bottom:14px;
-}
-
-.resource-meta span{
-    padding:5px 9px;
-    background:var(--soft);
-    color:var(--muted);
-    border-radius:7px;
-    font-size:11px;
-}
-
-.resource-status{
-    font-size:12px;
-    font-weight:700;
-    color:var(--muted);
-    margin:12px 0;
-}
-
-.resource-bottom{
-    margin-top:auto;
-    padding-top:14px;
-    border-top:1px solid var(--border);
-}
-
-/* ==========================================
-   08 — DIAPORAMA
-========================================== */
-
-.product-gallery{
-    overflow:hidden;
-    background:#07152F;
-    border-radius:17px;
-}
-
-.gallery-media{
-    position:relative;
-    aspect-ratio:16/9;
-    overflow:hidden;
-    background:#102444;
-}
-
-.gallery-media svg,
-.gallery-media img,
-.gallery-media video{
-    display:block;
-    width:100%;
-    height:100%;
-    object-fit:contain;
-}
-
-.gallery-caption{
-    padding:22px;
-    background:linear-gradient(135deg,#07152F,#10366B);
-    color:white;
-}
-
-.gallery-caption p{
-    color:#CDE5FF;
-    margin:0;
-    font-size:13px;
-}
-
-.gallery-counter{
-    position:absolute;
-    top:12px;
-    right:12px;
-    padding:6px 12px;
-    border-radius:25px;
-    background:#07152FD9;
-    color:white;
-    font-size:11px;
-}
-
-.gallery-tools{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:10px;
-    padding:14px;
-}
-
-.arrow{
-    width:40px;
-    height:40px;
-    display:grid;
-    place-items:center;
-    border:1px solid var(--border);
-    border-radius:50%;
-    background:var(--surface);
-    color:var(--accent);
+    top:10px;
+    right:10px;
     font-size:22px;
 }
 
-.dots{
+.body{
     display:flex;
-    justify-content:center;
-    flex-wrap:wrap;
-    gap:7px;
-}
-
-.dot{
-    width:10px;
-    height:10px;
-    border:0;
-    border-radius:10px;
-    background:#9EB3D1;
-    transition:.25s;
-}
-
-.dot.active{
-    width:25px;
-    background:#5DE0E6;
-}
-
-.activity-list{
-    display:grid;
-    gap:9px;
-    margin:15px 0;
-}
-
-.activity{
-    display:flex;
-    align-items:center;
-    gap:12px;
-    padding:12px;
-    border:1px solid var(--border);
-    background:var(--soft);
-    border-radius:10px;
-    font-size:13px;
-}
-
-.activity span:first-child{
-    display:grid;
-    place-items:center;
-    width:32px;
-    height:32px;
-    flex-shrink:0;
-    border-radius:8px;
-    background:var(--primary);
-    color:white;
-    font-weight:800;
-}
-
-.product-gallery:fullscreen{
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-}
-
-.product-gallery:fullscreen .gallery-media{
     flex:1;
-    min-height:0;
-    aspect-ratio:auto;
-}
-
-/* ==========================================
-   09 — NIVEAUX ET EXCEL
-========================================== */
-
-.level-buttons{
-    display:flex;
-    flex-wrap:wrap;
-    gap:8px;
-    margin:15px 0;
-}
-
-.stat{
+    flex-direction:column;
     padding:20px;
-    border:1px solid var(--border);
-    background:var(--surface);
-    border-radius:14px;
 }
 
-.stat small{
-    color:var(--muted);
-    font-size:12px;
-}
-
-.stat strong{
-    display:block;
-    color:var(--accent);
-    font-size:29px;
-}
-
-.excel-panel{
-    padding:25px;
-    margin-top:30px;
-    border:1px solid var(--border);
-    background:var(--surface);
-    border-radius:20px;
-    box-shadow:var(--shadow);
-}
-
-.excel-panel .stat strong{
-    color:var(--green);
-}
-
-.table-wrap{
-    overflow-x:auto;
-    margin:20px 0;
-    border:1px solid var(--border);
-    border-radius:12px;
-}
-
-table{
-    width:100%;
-    min-width:650px;
-    border-collapse:collapse;
+.body p{
     font-size:13px;
 }
 
-th,td{
-    padding:12px;
-    border-bottom:1px solid var(--border);
-    text-align:left;
+.body .actions{
+    margin-top:auto;
+    padding-top:16px;
+    display:grid;
+    gap:8px;
 }
 
-th{
-    color:white;
-    background:#16835C;
+.status{
+    font-size:12px;
+    font-weight:700;
+    color:var(--green);
+    margin:10px 0;
 }
 
-tbody tr:nth-child(even){
-    background:var(--soft);
-}
-
-/* ==========================================
-   10 — ABONNEMENTS
-========================================== */
-
-.pricing{
-    min-height:75vh;
-    color:white;
-    background:
-        radial-gradient(circle at 90% 0%,#2F95CA,transparent 55%),
-        linear-gradient(135deg,#07152F,#004BAD);
-}
-
-.pricing p{
-    color:#CDE5FF;
-}
-
-.pricing .label{
-    color:var(--cyan);
-}
+/* =========================================
+   06 — ABONNEMENTS
+========================================= */
 
 .price-card{
     display:flex;
     flex-direction:column;
-    padding:25px 20px;
-    border:1px solid #FFFFFF30;
-    background:#FFFFFF13;
-    border-radius:20px;
-    transition:.25s;
 }
 
-.price-card:hover{
-    transform:translateY(-5px);
-}
-
-.price-card.featured{
-    background:white;
-    color:#07152F;
-    border:3px solid var(--cyan);
-}
-
-.price-card.featured p{
-    color:#64758C;
-}
-
-.price-card .badge{
-    align-self:flex-start;
-    color:#004BAD;
-    background:#EAF3FF;
-}
-
-.price{
-    font-size:43px;
-    font-weight:850;
-    letter-spacing:-1.5px;
-}
-
-.price small{
-    font-size:16px;
-    letter-spacing:0;
-}
-
-.price-card h3{
-    margin-top:15px;
-}
-
-.price-card ul{
-    list-style:none;
-    margin:20px 0;
-    font-size:13px;
-}
-
-.price-card li{
-    margin:9px 0;
+.price-card strong{
+    font-size:40px;
+    color:var(--accent);
 }
 
 .price-card .btn{
     margin-top:auto;
 }
 
-.launch-offer{
-    padding:25px;
-    margin-top:25px;
-    background:#FFFFFF12;
-    border:1px solid #5DE0E655;
-    border-radius:17px;
+.prices{
+    grid-template-columns:repeat(4,minmax(0,1fr));
 }
 
-/* ==========================================
-   11 — ESPACE ENSEIGNANT
-========================================== */
+/* =========================================
+   07 — LABORATOIRE INTÉGRÉ
+========================================= */
 
-.workspace{
-    min-height:100vh;
+#viewer{
+    width:98vw;
+    max-width:98vw;
+    height:96dvh;
+    max-height:96dvh;
+    padding:0;
+    overflow:hidden;
+    background:#07152f;
+    color:#fff;
+    border-radius:14px;
 }
 
-.sidebar{
-    position:fixed;
-    inset:0 auto 0 0;
-    width:260px;
-    padding:24px 16px;
-    overflow-y:auto;
-    background:#07152F;
-    color:white;
-    z-index:300;
-}
-
-.sidebar .brand-name span{
-    color:var(--cyan);
-}
-
-.sidebar .brand small,
-.sidebar .menu-label{
-    color:#A2B9D5;
-}
-
-.nav-btn{
-    display:block;
+#viewer:fullscreen{
     width:100%;
-    padding:13px;
-    margin-bottom:5px;
-    border:none;
-    border-radius:10px;
-    background:none;
-    color:#C6D9F2;
-    font-size:14px;
-    font-weight:650;
-    text-align:left;
+    height:100%;
+    max-width:100%;
+    max-height:100%;
+    border:0;
+    border-radius:0;
 }
 
-.nav-btn:hover,
-.nav-btn.active{
-    background:#16457E;
-    color:white;
+#viewer .shell{
+    height:100%;
+    display:flex;
+    flex-direction:column;
 }
 
-.side-profile{
-    padding:15px;
-    margin-top:25px;
-    border:1px solid #FFFFFF20;
-    background:#FFFFFF09;
-    border-radius:13px;
-    overflow-wrap:anywhere;
-}
-
-.side-profile small{
-    color:#A6BAD7;
-}
-
-.workspace-main{
-    margin-left:260px;
-}
-
-.topbar{
-    position:sticky;
-    top:0;
-    z-index:100;
-    padding:16px 25px;
-    background:var(--surface);
-    border-bottom:1px solid var(--border);
-}
-
-.workspace-content{
-    max-width:1500px;
-    margin:auto;
-    padding:27px;
-}
-
-.dashboard-banner{
-    padding:30px;
-    margin-bottom:25px;
-    border-radius:21px;
-    color:white;
-    background:
-        radial-gradient(circle at 90% 0%,#2F95CA,transparent 60%),
-        linear-gradient(135deg,#07152F,#004BAD);
-}
-
-.dashboard-banner h1{
-    font-size:clamp(26px,4vw,42px);
-    margin:12px 0;
-}
-
-.dashboard-banner p{
-    color:#CDE5FF;
-}
-
-.download-row{
+.toolbar{
+    padding:12px 15px;
+    background:#07152f;
+    border-bottom:1px solid #314965;
     display:flex;
     align-items:center;
     justify-content:space-between;
-    gap:12px;
+    gap:8px;
     flex-wrap:wrap;
-    padding:18px;
-    margin:12px 0;
-    border:1px solid var(--border);
-    background:var(--surface);
-    border-radius:13px;
 }
 
-.download-row h3{
-    font-size:16px;
-    margin-bottom:4px;
+.toolbar .btn{
+    background:#15345c;
+    color:white;
+    border-color:#375677;
 }
 
-.download-row p{
-    font-size:12px;
-    margin:0;
+.toolbar .primary{
+    background:#004bad;
 }
 
-.mobile-menu{
-    display:none;
+.toolbar .download{
+    background:#16835c;
+    border-color:#16835c;
 }
 
-.overlay{
-    position:fixed;
+.toolbar select{
+    width:auto;
+    max-width:min(100%,320px);
+    background:#15345c;
+    color:white;
+    border-color:#375677;
+}
+
+.viewer-title{
+    font-size:15px;
+    font-weight:800;
+}
+
+.viewer-ref{
+    font-size:11px;
+    color:#a9c8e7;
+}
+
+.media{
+    flex:1;
+    min-height:0;
+    position:relative;
+    background:#0c1a32;
+}
+
+.media iframe,
+.media video{
+    width:100%;
+    height:100%;
+    border:0;
+    display:block;
+}
+
+.media iframe{
+    background:#fff;
+}
+
+.media video{
+    object-fit:contain;
+}
+
+.media-message{
+    position:absolute;
     inset:0;
-    background:#07152F99;
-    z-index:250;
-}
-
-/* ==========================================
-   12 — MODALES
-========================================== */
-
-dialog{
-    width:min(510px,94vw);
-    max-height:92dvh;
-    margin:auto;
-    padding:25px;
-    overflow-y:auto;
-    background:var(--surface);
-    color:var(--text);
-    border:1px solid var(--border);
-    border-radius:21px;
-    box-shadow:0 25px 90px #0005;
-}
-
-dialog[open]{
-    animation:fadeIn .25s ease;
-}
-
-dialog.wide{
-    width:min(900px,95vw);
-}
-
-dialog::backdrop{
-    background:#07152FB0;
-    backdrop-filter:blur(5px);
-}
-
-.modal-header{
-    display:flex;
-    align-items:flex-start;
-    justify-content:space-between;
-    gap:15px;
-    margin-bottom:20px;
-}
-
-.modal-header img{
-    width:60px;
-    border-radius:13px;
-}
-
-.auth-tabs{
     display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:7px;
-    padding:5px;
-    margin-bottom:20px;
-    background:var(--soft);
-    border-radius:11px;
+    place-items:center;
+    padding:20px;
+    text-align:center;
+    background:#07152f;
+    color:white;
 }
 
-.auth-tabs button{
-    padding:11px;
-    border:none;
-    border-radius:8px;
-    background:none;
-    color:var(--muted);
-    font-size:13px;
-    font-weight:750;
+.viewer-footer{
+    padding:8px 14px;
+    font-size:12px;
+    color:#b8d2ef;
+    background:#07152f;
 }
 
-.auth-tabs button.active{
-    background:var(--surface);
-    color:var(--accent);
-}
-
-/* ==========================================
-   13 — CONTACT ET FOOTER
-========================================== */
-
-details{
-    padding:18px;
-    margin-bottom:12px;
-    background:var(--surface);
-    border:1px solid var(--border);
-    border-radius:13px;
-}
-
-summary{
-    cursor:pointer;
-    font-weight:750;
-}
-
-details p{
-    margin:12px 0 0;
-    font-size:13px;
-}
+/* =========================================
+   08 — FOOTER
+========================================= */
 
 footer{
-    padding:25px 0;
-    background:var(--surface);
-    border-top:1px solid var(--border);
-}
-
-footer p{
-    margin:0;
-    font-size:12px;
-}
-
-.footer-links button{
-    border:none;
-    background:none;
+    border-top:1px solid var(--line);
+    background:var(--panel);
+    padding:22px 0;
     color:var(--muted);
     font-size:12px;
-}
-
-.whatsapp{
-    position:fixed;
-    right:20px;
-    bottom:20px;
-    z-index:200;
-    padding:14px 20px;
-    border:none;
-    border-radius:35px;
-    background:#128C4C;
-    color:white;
-    font-size:13px;
-    font-weight:750;
-    box-shadow:0 10px 30px #128C4C40;
 }
 
 .toast{
     position:fixed;
-    bottom:20px;
-    left:20px;
-    max-width:85vw;
-    padding:14px 20px;
-    border:1px solid #315071;
-    background:#07152F;
+    bottom:18px;
+    left:18px;
+    max-width:90vw;
+    z-index:100;
+    background:#07152f;
     color:white;
-    border-radius:12px;
+    padding:12px 17px;
+    border-radius:10px;
     font-size:13px;
-    z-index:1500;
 }
 
-/* ==========================================
-   14 — RESPONSIVE
-========================================== */
+/* =========================================
+   09 — RESPONSIVE MOBILE
+========================================= */
 
-@media(max-width:1100px){
+@media(max-width:1000px){
 
-    .header-main{
-        flex-wrap:wrap;
-        padding:10px 0;
-    }
-
-    .header-search{
+    .search{
         order:5;
         flex-basis:100%;
     }
 
-    .header-actions{
-        margin-left:auto;
-    }
-
-    .grid,.filter-grid{
+    .grid{
         grid-template-columns:repeat(2,minmax(0,1fr));
     }
+
+    .filters{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+
 }
 
-@media(max-width:850px){
+@media(max-width:600px){
 
-    .sidebar{
-        width:min(285px,90vw);
-        transform:translateX(-105%);
-        visibility:hidden;
-        transition:.25s;
+    .grid,.prices{
+        grid-template-columns:1fr;
     }
 
-    .sidebar.open{
-        transform:translateX(0);
-        visibility:visible;
+    .header{gap:7px}
+
+    .brand b{font-size:20px}
+
+    .brand small{display:none}
+
+    .logo-box{
+        width:38px;
+        height:38px;
     }
 
-    .workspace-main{
-        margin-left:0;
-    }
-
-    .mobile-menu{
-        display:inline-flex;
-    }
-
-    .workspace-content{
-        padding:17px;
-    }
-}
-
-@media(max-width:550px){
-
-    .header-main{
-        gap:8px;
-    }
-
-    .brand img{
-        width:37px;
-        height:37px;
-    }
-
-    .brand-name{
-        font-size:21px;
-    }
-
-    .brand small{
-        display:none;
-    }
-
-    .header-actions{
-        margin-left:0;
-    }
-
-    .header-actions .btn{
+    .header .btn{
         padding:8px 10px;
         font-size:11px;
     }
 
-    .menu-button{
-        width:39px;
-        height:39px;
+    .search{min-width:0}
+
+    .filters{
+        grid-template-columns:1fr 1fr;
     }
 
-    .video-container{
-        min-height:420px;
+    .filters .field:first-child{
+        grid-column:1/-1;
     }
 
-    .welcome-logo{
-        width:75px;
-        height:75px;
+    input,select{font-size:16px}
+
+    .welcome .logo-box{
+        width:76px;
+        height:76px;
     }
 
-    .welcome-subtitle{
-        font-size:10px;
-        letter-spacing:2px;
+    .hero{min-height:360px}
+
+    .toolbar{padding:8px}
+
+    .toolbar .btn{
+        padding:7px 10px;
+        font-size:11px;
+        min-height:38px;
     }
 
-    .welcome-content h1{
-        font-size:clamp(32px,8vw,48px);
+    .toolbar .row{gap:5px}
+
+    .toolbar select{
+        max-width:100%;
+        font-size:14px;
     }
 
-    .welcome-brand{
-        bottom:20px;
-        font-size:9px;
+    .toolbar .video-tools{
+        width:100%;
     }
 
-    .section{
-        padding:35px 0;
+    .toolbar .video-tools select{
+        flex:1;
+        min-width:0;
     }
 
-    .page-banner{
-        padding:30px 0;
+    .section{padding:25px 0}
+
+    .card{padding:17px}
+
+    .resource{padding:0}
+
+    #viewer{
+        width:100vw;
+        max-width:100vw;
+        height:98dvh;
+        max-height:98dvh;
     }
 
-    .grid:not(.four),.filter-grid{
-        grid-template-columns:1fr;
-    }
+    .banner{padding:32px 0}
 
-    .card,.filter-panel,.excel-panel{
-        padding:17px;
-    }
-
-    .resource-card{
-        padding:0;
-    }
-
-    .topbar{
-        padding:12px;
-    }
-
-    input,select{
-        font-size:16px;
-    }
-
-    dialog{
-        padding:17px;
-    }
-
-    .toast{
-        bottom:80px;
-        left:12px;
-    }
-
-    .whatsapp{
-        padding:11px 15px;
-    }
 }
 
 @media(prefers-reduced-motion:reduce){
 
-    html{
-        scroll-behavior:auto;
-    }
-
-    *,*::before,*::after{
+    *{
         animation:none!important;
         transition:none!important;
     }
 
-    #homeVideo{
-        display:none;
-    }
+    #homeVideo{display:none}
+
 }
 
 </style>
@@ -1552,58 +868,54 @@ footer p{
 
 <body>
 
-<!-- ==========================================
-     SITE PUBLIC
-========================================== -->
+<!-- =========================================
+     HEADER PRINCIPAL
+========================================= -->
 
-<div id="publicSite">
+<header id="header">
 
-<header class="public-header" id="publicHeader">
+    <div class="wrap header">
 
-    <div class="container header-main">
-
-        <button class="menu-button"
-                onclick="showDialog('menuDialog')"
+        <button class="btn"
+                id="menuOpen"
                 aria-label="Ouvrir le menu">
 
-            <span class="menu-lines" aria-hidden="true">
-
-                <span></span>
-                <span></span>
-                <span></span>
-
-            </span>
+            ☰
 
         </button>
 
-        <a class="brand"
-           href="#accueil"
-           onclick="event.preventDefault();showPage('accueil')">
+        <a class="brand" href="#accueil">
 
-            <img src="./logo.png" alt="PhysiKenz">
+            <span class="logo-box">
 
-            <div>
+                PK
 
-                <div class="brand-name">
-                    Physi<span>Kenz</span>
-                </div>
+                <img class="logo"
+                     src="./logo.png?v=8"
+                     alt="PhysiKenz">
+
+            </span>
+
+            <span>
+
+                <b>Physi<span>Kenz</span></b>
 
                 <small>ENSEIGNER AUTREMENT</small>
 
-            </div>
+            </span>
 
         </a>
 
-        <form class="header-search" id="searchForm">
+        <form class="search" id="searchForm">
 
             <input id="globalSearch"
                    type="search"
-                   placeholder="Rechercher un laboratoire, un chapitre..."
-                   aria-label="Rechercher">
+                   placeholder="Rechercher un laboratoire, un chapitre…"
+                   aria-label="Recherche">
 
             <button class="btn"
                     type="submit"
-                    aria-label="Lancer la recherche">
+                    aria-label="Rechercher">
 
                 ⌕
 
@@ -1611,48 +923,32 @@ footer p{
 
         </form>
 
-        <div class="header-actions">
+        <div class="row">
 
-            <button class="btn theme"
-                    onclick="toggleTheme()"
-                    aria-label="Changer le thème">
+            <button class="btn"
+                    id="theme"
+                    aria-label="Changer de thème">
 
                 ☾
 
             </button>
 
-            <button class="btn"
-                    onclick="showFavorites()"
-                    aria-label="Mes favoris">
+            <button class="btn" data-go="favoris">
 
-                ♡ <span id="favoriteCount">0</span>
+                ♡ <span id="favCount">0</span>
 
             </button>
 
-            <div class="row" id="guestActions">
+            <button class="btn" data-account="Connexion">
 
-                <button class="btn"
-                        onclick="openAuth('login')">
+                Connexion
 
-                    Connexion
-
-                </button>
-
-                <button class="btn primary"
-                        onclick="openAuth('signup')">
-
-                    S'inscrire
-
-                </button>
-
-            </div>
+            </button>
 
             <button class="btn primary"
-                    id="accountButton"
-                    onclick="enterWorkspace('dashboard')"
-                    hidden>
+                    data-account="Inscription">
 
-                Mon espace
+                S’inscrire
 
             </button>
 
@@ -1664,13 +960,13 @@ footer p{
 
 <main>
 
-<!-- ==========================================
+<!-- =========================================
      ACCUEIL — VIDEO BACKGROUND
-========================================== -->
+========================================= -->
 
-<section class="page" id="page-accueil">
+<section id="accueil" class="page">
 
-    <div class="video-container">
+    <div class="hero">
 
         <video id="homeVideo"
                autoplay
@@ -1678,25 +974,32 @@ footer p{
                loop
                playsinline
                preload="metadata"
-               disablepictureinpicture
-               disableremoteplayback
                aria-hidden="true"
-               tabindex="-1">
+               tabindex="-1"
+               disablepictureinpicture
+               disableremoteplayback>
+
         </video>
 
-        <div class="cinematic-overlay"></div>
+        <div class="shade"></div>
 
-        <div class="welcome-content">
+        <div class="welcome">
 
-            <img class="welcome-logo"
-                 src="logo.png"
-                 alt="Logo PhysiKenz">
+            <span class="logo-box">
 
-            <div class="welcome-subtitle">
+                PK
+
+                <img class="logo"
+                     src="./logo.png?v=8"
+                     alt="PhysiKenz">
+
+            </span>
+
+            <span class="eyebrow">
 
                 EXPÉRIMENTER · COMPRENDRE · ENSEIGNER
 
-            </div>
+            </span>
 
             <h1>
 
@@ -1707,17 +1010,11 @@ footer p{
             <p>
 
                 Découvrez une nouvelle dimension
-                de l'enseignement de la physique-chimie.
+                de l’enseignement de la physique-chimie.
 
             </p>
 
-            <div class="welcome-line"></div>
-
-        </div>
-
-        <div class="welcome-brand">
-
-            L'EXPÉRIENCE SCIENTIFIQUE AUTREMENT
+            <hr>
 
         </div>
 
@@ -1725,25 +1022,28 @@ footer p{
 
 </section>
 
-<!-- ==========================================
-     PRÉSENTATION
-========================================== -->
+<!-- =========================================
+     BIBLIOTHÈQUE
+========================================= -->
 
-<section class="page" id="page-presentation" hidden>
+<section id="catalogue" class="page" hidden>
 
-    <div class="page-banner">
+    <div class="banner">
 
-        <div class="container">
+        <div class="wrap">
 
-            <span class="label">À propos de PhysiKenz</span>
+            <span class="eyebrow">
 
-            <h1>Enseigner autrement.</h1>
+                Bibliothèque PhysiKenz
+
+            </span>
+
+            <h1 id="catalogueTitle">KenzLab</h1>
 
             <p>
 
-                Une plateforme spécialisée dans les laboratoires
-                scientifiques interactifs et les outils de gestion
-                pédagogique.
+                Des expériences interactives et
+                des vidéos pédagogiques à télécharger.
 
             </p>
 
@@ -1751,194 +1051,120 @@ footer p{
 
     </div>
 
-    <div class="container section">
+    <div class="wrap section">
 
-        <div class="grid two">
+        <div class="row" id="quickLevels"></div>
 
-            <article class="card">
+        <div class="card filters">
 
-                <div class="icon">⚗</div>
+            <label class="field">
 
-                <h2>KenzLab</h2>
+                <span>Recherche</span>
 
-                <p>
+                <input id="query"
+                       type="search"
+                       placeholder="Eau, air, pH…">
 
-                    Des laboratoires scientifiques organisés
-                    par chapitre, niveau scolaire et semestre.
+            </label>
 
-                </p>
+            <label class="field">
 
-                <p>
+                <span>Catégorie</span>
 
-                    Manipulations interactives, matériel scientifique
-                    identifié, animations, observations et évaluations.
+                <select id="category"></select>
 
-                </p>
+            </label>
 
-                <button class="btn primary"
-                        onclick="browseType('simulation')">
+            <label class="field">
 
-                    Découvrir KenzLab →
+                <span>Niveau</span>
 
-                </button>
+                <select id="level"></select>
 
-            </article>
+            </label>
 
-            <article class="card">
+            <label class="field">
 
-                <div class="icon" style="color:#16835C">X</div>
+                <span>Semestre</span>
 
-                <h2>KenzExcel</h2>
+                <select id="semester">
 
-                <p>
+                    <option value="">Tous les semestres</option>
 
-                    Des fichiers Excel pour simplifier
-                    la gestion des classes et le suivi pédagogique.
+                    <option value="S1">Semestre 1</option>
 
-                </p>
+                    <option value="S2">Semestre 2</option>
 
-                <p>
+                    <option value="Année">Année</option>
 
-                    Notes, moyennes, absences, statistiques
-                    et planification annuelle.
+                </select>
 
-                </p>
+            </label>
 
-                <button class="btn primary"
-                        onclick="browseType('excel')">
+            <label class="field">
 
-                    Découvrir KenzExcel →
+                <span>Discipline</span>
 
-                </button>
+                <select id="subject">
 
-            </article>
+                    <option value="">Toutes les disciplines</option>
 
-        </div>
+                    <option>Physique</option>
 
-        <div class="card" style="margin-top:25px">
+                    <option>Chimie</option>
 
-            <h2>Comment fonctionne PhysiKenz ?</h2>
+                    <option>Physique-Chimie</option>
 
-            <div class="grid four">
+                    <option>Gestion pédagogique</option>
 
-                <div>
+                </select>
 
-                    <div class="icon">01</div>
+            </label>
 
-                    <h3>Inscription</h3>
+            <button class="btn" id="reset">
 
-                    <p>Créez votre compte enseignant.</p>
+                ↻ Réinitialiser
 
-                </div>
-
-                <div>
-
-                    <div class="icon">02</div>
-
-                    <h3>Abonnement</h3>
-
-                    <p>Choisissez votre formule.</p>
-
-                </div>
-
-                <div>
-
-                    <div class="icon">03</div>
-
-                    <h3>Paiement</h3>
-
-                    <p>Activation après confirmation.</p>
-
-                </div>
-
-                <div>
-
-                    <div class="icon">04</div>
-
-                    <h3>Téléchargement</h3>
-
-                    <p>Accédez aux ressources publiées.</p>
-
-                </div>
-
-            </div>
+            </button>
 
         </div>
 
-        <button class="btn"
-                style="margin-top:20px"
-                onclick="showPage('accueil')">
+        <div class="row between" style="margin:18px 0">
 
-            ← Retour à l'accueil
+            <strong id="count" aria-live="polite"></strong>
 
-        </button>
+            <button class="btn" id="favFilter">
+
+                ♡ Mes favoris
+
+            </button>
+
+        </div>
+
+        <div id="catalogueError" class="notice" hidden>
+
+            Le catalogue n’a pas été chargé.
+            Vérifiez le fichier catalogue.js.
+
+        </div>
+
+        <div class="grid" id="cards"></div>
 
     </div>
 
 </section>
 
-<!-- ==========================================
-     NOUVEAUTÉS
-========================================== -->
-
-<section class="page" id="page-nouveautes" hidden>
-
-    <div class="page-banner">
-
-        <div class="container">
-
-            <span class="label">✦ Nouveautés</span>
-
-            <h1>Nos dernières créations.</h1>
-
-            <p>
-
-                Découvrez les nouveaux laboratoires
-                et outils pédagogiques PhysiKenz.
-
-            </p>
-
-        </div>
-
-    </div>
-
-    <div class="container section">
-
-        <div class="row between" style="margin-bottom:20px">
-
-            <h2>Derniers packs</h2>
-
-            <div class="row">
-
-                <button class="arrow"
-                        onclick="moveNews(-1)"
-                        aria-label="Précédent">‹</button>
-
-                <button class="arrow"
-                        onclick="moveNews(1)"
-                        aria-label="Suivant">›</button>
-
-            </div>
-
-        </div>
-
-        <div class="grid" id="newsGrid"></div>
-
-    </div>
-
-</section>
-
-<!-- ==========================================
+<!-- =========================================
      NIVEAUX SCOLAIRES
-========================================== -->
+========================================= -->
 
-<section class="page" id="page-niveaux" hidden>
+<section id="niveaux" class="page" hidden>
 
-    <div class="page-banner">
+    <div class="banner">
 
-        <div class="container">
+        <div class="wrap">
 
-            <span class="label">Espaces pédagogiques</span>
+            <span class="eyebrow">KenzLab</span>
 
             <h1>Choisissez votre niveau.</h1>
 
@@ -1953,435 +1179,120 @@ footer p{
 
     </div>
 
-    <div class="container section">
+    <div class="wrap section">
 
-        <div class="grid" id="levelsGrid"></div>
+        <div class="grid" id="levelCards"></div>
 
     </div>
 
 </section>
 
-<!-- ==========================================
-     BIBLIOTHÈQUE
-========================================== -->
+<!-- =========================================
+     PRÉSENTATION
+========================================= -->
 
-<section class="page" id="page-bibliotheque" hidden>
+<section id="presentation" class="page" hidden>
 
-    <div class="page-banner">
+    <div class="banner">
 
-        <div class="container">
+        <div class="wrap">
 
-            <span class="label">Bibliothèque PhysiKenz</span>
+            <span class="eyebrow">À propos</span>
 
-            <h1 id="catalogueTitle">Nos ressources.</h1>
-
-            <p>
-
-                Découvrez nos laboratoires scientifiques
-                et nos fichiers Excel professionnels.
-
-            </p>
+            <h1>Enseigner autrement.</h1>
 
         </div>
 
     </div>
 
-    <div class="container section">
+    <div class="wrap section grid">
 
-        <button class="btn back-button"
-                onclick="showPage('accueil')">
+        <article class="card">
 
-            ← Accueil
+            <h2>KenzLab</h2>
 
-        </button>
+            <p>
 
-        <div class="tabs">
+                Des expériences interactives,
+                des modèles scientifiques
+                et des vidéos par activité
+                pour accompagner les enseignants.
 
-            <button class="tab active"
-                    data-type=""
-                    onclick="setType('')">
+            </p>
 
-                Toutes les ressources
+            <button class="btn primary"
+                    data-go="kenzlab">
 
-            </button>
-
-            <button class="tab"
-                    data-type="simulation"
-                    onclick="setType('simulation')">
-
-                ⚗ KenzLab
+                Explorer KenzLab →
 
             </button>
 
-            <button class="tab"
-                    data-type="excel"
-                    onclick="setType('excel')">
+        </article>
 
-                ▥ KenzExcel
+        <article class="card">
+
+            <h2>KenzExcel</h2>
+
+            <p>
+
+                Des outils Excel pour les notes,
+                les absences, les statistiques
+                et la planification pédagogique.
+
+            </p>
+
+            <button class="btn primary"
+                    data-go="kenzexcel">
+
+                Explorer KenzExcel →
 
             </button>
 
-        </div>
+        </article>
 
-        <div class="filter-panel">
+        <article class="card">
 
-            <div class="row between">
+            <h2>Notre démarche</h2>
 
-                <h3>Recherche avancée</h3>
+            <p>
 
-                <button class="btn" onclick="resetFilters()">
+                Choisissez un niveau,
+                ouvrez un laboratoire dans PhysiKenz
+                et téléchargez la vidéo de
+                l’activité souhaitée.
 
-                    ↻ Réinitialiser
-
-                </button>
-
-            </div>
-
-            <div class="filter-grid">
-
-                <div class="field">
-
-                    <label for="catalogueSearch">
-                        Titre ou chapitre
-                    </label>
-
-                    <input id="catalogueSearch"
-                           type="search"
-                           placeholder="Eau, air, combustion, pH...">
-
-                </div>
-
-                <div class="field">
-
-                    <label for="categoryFilter">Catégorie</label>
-
-                    <select id="categoryFilter">
-
-                        <option value="">Toutes les catégories</option>
-                        <option>Collège classique</option>
-                        <option>Collèges pionniers</option>
-                        <option>Lycée qualifiant</option>
-                        <option>Outils communs</option>
-
-                    </select>
-
-                </div>
-
-                <div class="field">
-
-                    <label for="levelFilter">Niveau scolaire</label>
-
-                    <select id="levelFilter"></select>
-
-                </div>
-
-                <div class="field">
-
-                    <label for="semesterFilter">Semestre</label>
-
-                    <select id="semesterFilter">
-
-                        <option value="">Tous les semestres</option>
-                        <option value="S1">Semestre 1</option>
-                        <option value="S2">Semestre 2</option>
-                        <option>Année</option>
-
-                    </select>
-
-                </div>
-
-                <div class="field">
-
-                    <label for="subjectFilter">Discipline</label>
-
-                    <select id="subjectFilter">
-
-                        <option value="">Toutes les disciplines</option>
-                        <option>Physique</option>
-                        <option>Chimie</option>
-                        <option>Physique-Chimie</option>
-                        <option>Gestion pédagogique</option>
-
-                    </select>
-
-                </div>
-
-                <div class="field">
-
-                    <label for="statusFilter">Disponibilité</label>
-
-                    <select id="statusFilter">
-
-                        <option value="">Toutes les ressources</option>
-                        <option value="available">Disponibles</option>
-                        <option value="development">En développement</option>
-
-                    </select>
-
-                </div>
-
-                <div class="field">
-
-                    <label for="sortFilter">Trier par</label>
-
-                    <select id="sortFilter">
-
-                        <option value="recent">Plus récentes</option>
-                        <option value="az">Titre : A à Z</option>
-                        <option value="level">Niveau scolaire</option>
-
-                    </select>
-
-                </div>
-
-            </div>
-
-        </div>
-
-        <div class="row between" style="margin:20px 0">
-
-            <strong id="resultCount" aria-live="polite"></strong>
+            </p>
 
             <button class="btn"
-                    id="favoriteFilter"
-                    onclick="toggleFavoriteFilter()">
+                    data-go="niveaux">
 
-                ♡ Mes favoris
+                Choisir mon niveau
 
             </button>
 
-        </div>
-
-        <div class="grid" id="resourcesGrid"></div>
-
-        <!-- APERÇU EXCEL -->
-
-        <div class="excel-panel" id="excelPreview" hidden>
-
-            <div class="row between">
-
-                <h2>Tableau de bord KenzExcel</h2>
-
-                <span class="badge green">EXCEL · XLSX</span>
-
-            </div>
-
-            <p>Exemple illustratif avec des données fictives.</p>
-
-            <div class="grid four">
-
-                <div class="stat">
-
-                    <small>Effectif</small>
-                    <strong>4</strong>
-
-                </div>
-
-                <div class="stat">
-
-                    <small>Moyenne générale</small>
-                    <strong>11,67</strong>
-
-                </div>
-
-                <div class="stat">
-
-                    <small>Taux de réussite</small>
-                    <strong>50 %</strong>
-
-                </div>
-
-                <div class="stat">
-
-                    <small>Absences</small>
-                    <strong>7</strong>
-
-                </div>
-
-            </div>
-
-            <div class="table-wrap">
-
-                <table>
-
-                    <thead>
-
-                        <tr>
-
-                            <th>Élève fictif</th>
-                            <th>CC1</th>
-                            <th>CC2</th>
-                            <th>CC3</th>
-                            <th>Moyenne</th>
-                            <th>Absences</th>
-                            <th>Observation</th>
-
-                        </tr>
-
-                    </thead>
-
-                    <tbody>
-
-                        <tr>
-
-                            <td>Élève 01</td>
-                            <td>15</td>
-                            <td>17</td>
-                            <td>16</td>
-                            <td>16,00</td>
-                            <td>0</td>
-                            <td>Excellent travail</td>
-
-                        </tr>
-
-                        <tr>
-
-                            <td>Élève 02</td>
-                            <td>8</td>
-                            <td>10</td>
-                            <td>9</td>
-                            <td>9,00</td>
-                            <td>2</td>
-                            <td>Besoin de soutien</td>
-
-                        </tr>
-
-                        <tr>
-
-                            <td>Élève 03</td>
-                            <td>12</td>
-                            <td>14</td>
-                            <td>16</td>
-                            <td>14,00</td>
-                            <td>1</td>
-                            <td>En progression</td>
-
-                        </tr>
-
-                        <tr>
-
-                            <td>Élève 04</td>
-                            <td>5</td>
-                            <td>8</td>
-                            <td>10</td>
-                            <td>7,67</td>
-                            <td>4</td>
-                            <td>Difficultés persistantes</td>
-
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-            <div class="notice">
-
-                Les véritables fichiers XLSX sont en préparation.
-
-            </div>
-
-        </div>
-
-        <div class="notice">
-
-            Les aperçus sont publics.
-            Les fichiers complets publiés sont réservés aux abonnés.
-            Les ressources en développement ne sont pas encore
-            disponibles au téléchargement.
-
-        </div>
+        </article>
 
     </div>
 
 </section>
 
-<!-- ==========================================
-     ABONNEMENTS
-========================================== -->
+<!-- =========================================
+     PREMIUM
+========================================= -->
 
-<section class="page pricing section"
-         id="page-tarifs"
-         hidden>
+<section id="tarifs" class="page" hidden>
 
-    <div class="container">
+    <div class="banner">
 
-        <button class="btn back-button"
-                onclick="showPage('accueil')">
+        <div class="wrap">
 
-            ← Accueil
+            <span class="eyebrow">PhysiKenz Premium</span>
 
-        </button>
-
-        <span class="label">✦ PhysiKenz Premium</span>
-
-        <h1>Choisissez votre abonnement.</h1>
-
-        <p style="margin:20px 0 30px">
-
-            Accédez aux laboratoires et fichiers Excel
-            publiés pendant votre abonnement.
-
-        </p>
-
-        <div class="grid four" id="pricingGrid"></div>
-
-        <div class="launch-offer row between">
-
-            <div>
-
-                <span class="badge">OFFRE DE LANCEMENT</span>
-
-                <h2 style="color:#5DE0E6;margin-top:15px">
-
-                    99 DH / an
-
-                </h2>
-
-                <p>12 mois d'accès au catalogue publié.</p>
-
-            </div>
-
-            <button class="btn cyan"
-                    onclick="choosePlan('launch')">
-
-                Choisir cette offre →
-
-            </button>
-
-        </div>
-
-        <p class="small" id="paymentNotice"
-           style="margin-top:20px">
-
-            Tarifs prévisionnels.
-            Les paiements ne sont pas encore ouverts.
-
-        </p>
-
-    </div>
-
-</section>
-
-<!-- ==========================================
-     ASSISTANCE
-========================================== -->
-
-<section class="page" id="page-faq" hidden>
-
-    <div class="page-banner">
-
-        <div class="container">
-
-            <span class="label">Assistance</span>
-
-            <h1>Comment pouvons-nous vous aider ?</h1>
+            <h1>Nos futures formules.</h1>
 
             <p>
 
-                Retrouvez les réponses à vos questions
-                concernant PhysiKenz.
+                Les abonnements ne sont pas encore ouverts.
 
             </p>
 
@@ -2389,35 +1300,94 @@ footer p{
 
     </div>
 
-    <div class="container section">
+    <div class="wrap section">
 
-        <div class="grid two">
+        <div class="grid prices" id="prices"></div>
 
-            <div class="card">
+        <div class="card" style="margin-top:18px">
 
-                <div class="icon">?</div>
+            <h2>
 
-                <h2>Contact PhysiKenz</h2>
+                Offre de lancement — 99 DH / an
 
-                <p>
+            </h2>
 
-                    Une question concernant les laboratoires,
-                    les abonnements ou les téléchargements ?
+            <p>
 
-                </p>
+                Tarifs prévisionnels.
+                Le contenu public est accessible
+                pendant la phase de développement.
 
-                <button class="btn primary"
-                        onclick="openWhatsApp()">
-
-                    Contacter sur WhatsApp
-
-                </button>
-
-            </div>
-
-            <div id="faqContent"></div>
+            </p>
 
         </div>
+
+    </div>
+
+</section>
+
+<!-- =========================================
+     ASSISTANCE
+========================================= -->
+
+<section id="faq" class="page" hidden>
+
+    <div class="banner">
+
+        <div class="wrap">
+
+            <h1>Assistance</h1>
+
+        </div>
+
+    </div>
+
+    <div class="wrap section">
+
+        <article class="card">
+
+            <h3>
+
+                Comment utiliser une simulation ?
+
+            </h3>
+
+            <p>
+
+                Ouvrez KenzLab, choisissez le niveau
+                et cliquez sur « Ouvrir le laboratoire ».
+
+            </p>
+
+            <h3>
+
+                Comment télécharger une expérience ?
+
+            </h3>
+
+            <p>
+
+                Dans le laboratoire, choisissez une activité
+                et cliquez sur « Télécharger MP4 ».
+                Le fichier HTML n’est pas proposé
+                au téléchargement.
+
+            </p>
+
+            <h3>
+
+                Les abonnements sont-ils actifs ?
+
+            </h3>
+
+            <p>
+
+                Non, les comptes et les paiements
+                seront configurés avant le lancement Premium.
+
+            </p>
+
+        </article>
 
     </div>
 
@@ -2425,68 +1395,57 @@ footer p{
 
 </main>
 
+<!-- =========================================
+     FOOTER
+========================================= -->
+
 <footer>
 
-    <div class="container row between">
+    <div class="wrap row between">
 
-        <p>
+        <span>
 
-            © <span id="year"></span> PhysiKenz.
-            Tous droits réservés.
+            © <span id="year"></span> PhysiKenz
 
-        </p>
+        </span>
 
-        <div class="row footer-links">
+        <button class="btn" data-go="faq">
 
-            <button onclick="showPrivacy()">
+            Assistance
 
-                Confidentialité
-
-            </button>
-
-            <button onclick="showTerms()">
-
-                Conditions d'utilisation
-
-            </button>
-
-            <button onclick="showPage('faq')">
-
-                Assistance
-
-            </button>
-
-        </div>
+        </button>
 
     </div>
 
 </footer>
 
-</div>
+<!-- =========================================
+     MENU PRINCIPAL
+========================================= -->
 
-<!-- ==========================================
-     MENU PRINCIPAL ☰
-========================================== -->
+<dialog id="menu" aria-label="Menu principal">
 
-<dialog id="menuDialog" class="menu-drawer">
+    <div class="row between">
 
-    <div class="menu-heading">
+        <a class="brand" href="#accueil">
 
-        <div class="brand">
+            <span class="logo-box">
 
-            <img src="logo.png" alt="PhysiKenz">
+                PK
 
-            <div class="brand-name">
+                <img class="logo"
+                     src="./logo.png?v=8"
+                     alt="PhysiKenz">
 
-                Physi<span>Kenz</span>
+            </span>
 
-            </div>
+            <b>Physi<span>Kenz</span></b>
 
-        </div>
+        </a>
 
         <button class="btn"
-                onclick="closeDialog('menuDialog')"
-                aria-label="Fermer le menu">
+                data-close="menu"
+                aria-label="Fermer">
 
             ×
 
@@ -2494,1019 +1453,120 @@ footer p{
 
     </div>
 
-    <p class="menu-label">Navigation principale</p>
+    <div class="menu-label">
 
-    <button class="menu-link" onclick="showPage('accueil')">
-
-        <span class="menu-symbol">⌂</span>
-        Accueil
-
-    </button>
-
-    <button class="menu-link" onclick="showPage('presentation')">
-
-        <span class="menu-symbol">▶</span>
-        Présentation
-
-    </button>
-
-    <button class="menu-link" onclick="showPage('nouveautes')">
-
-        <span class="menu-symbol">✦</span>
-        Nouveautés
-
-    </button>
-
-    <p class="menu-label">Bibliothèque scientifique</p>
-
-    <button class="menu-link" onclick="browseType('simulation')">
-
-        <span class="menu-symbol">⚗</span>
-        KenzLab
-
-    </button>
-
-    <button class="menu-link"
-            onclick="browseCategory('Collège classique')">
-
-        <span class="menu-symbol">▤</span>
-        Collège classique
-
-    </button>
-
-    <button class="menu-link"
-            onclick="browseCategory('Collèges pionniers')">
-
-        <span class="menu-symbol">☆</span>
-        Collèges pionniers
-
-    </button>
-
-    <button class="menu-link"
-            onclick="browseCategory('Lycée qualifiant')">
-
-        <span class="menu-symbol">◇</span>
-        Lycée qualifiant
-
-    </button>
-
-    <button class="menu-link" onclick="showPage('niveaux')">
-
-        <span class="menu-symbol">▦</span>
-        Tous les niveaux
-
-    </button>
-
-    <p class="menu-label">Outils pédagogiques</p>
-
-    <button class="menu-link" onclick="browseType('excel')">
-
-        <span class="menu-symbol">▥</span>
-        KenzExcel
-
-    </button>
-
-    <p class="menu-label">Mon espace</p>
-
-    <button class="menu-link"
-            onclick="enterWorkspace('dashboard')">
-
-        <span class="menu-symbol">◉</span>
-        Mon compte
-
-    </button>
-
-    <button class="menu-link" onclick="showFavorites()">
-
-        <span class="menu-symbol">♡</span>
-        Mes favoris
-
-    </button>
-
-    <button class="menu-link"
-            onclick="enterWorkspace('downloads')">
-
-        <span class="menu-symbol">↓</span>
-        Mes téléchargements
-
-    </button>
-
-    <button class="menu-link" onclick="toggleTheme()">
-
-        <span class="menu-symbol">◐</span>
-        Mode clair / sombre
-
-    </button>
-
-    <button class="menu-link" onclick="showPage('faq')">
-
-        <span class="menu-symbol">?</span>
-        Assistance
-
-    </button>
-
-    <div class="menu-premium">
-
-        <span class="badge premium">PREMIUM</span>
-
-        <h3 style="margin-top:12px">
-
-            PhysiKenz Premium
-
-        </h3>
-
-        <p>
-
-            Accédez aux laboratoires scientifiques
-            et outils Excel publiés.
-
-        </p>
-
-        <button class="btn cyan full"
-                onclick="showPage('tarifs')">
-
-            Voir les abonnements →
-
-        </button>
+        Navigation
 
     </div>
 
-    <div class="row" id="menuGuestActions"
-         style="margin-top:20px">
+    <button class="menu-item" data-go="accueil">
 
-        <button class="btn" onclick="openAuth('login')">
-
-            Connexion
-
-        </button>
-
-        <button class="btn primary" onclick="openAuth('signup')">
-
-            Inscription
-
-        </button>
-
-    </div>
-
-</dialog>
-
-<!-- ==========================================
-     ESPACE PERSONNEL
-========================================== -->
-
-<div id="workspace" class="workspace" hidden>
-
-    <div class="overlay"
-         id="overlay"
-         onclick="closeMenu()"
-         hidden></div>
-
-    <aside class="sidebar" id="sidebar">
-
-        <div class="brand">
-
-            <img src="logo.png" alt="PhysiKenz">
-
-            <div>
-
-                <div class="brand-name">
-
-                    Physi<span>Kenz</span>
-
-                </div>
-
-                <small>ESPACE ENSEIGNANT</small>
-
-            </div>
-
-        </div>
-
-        <p class="menu-label">Mon espace</p>
-
-        <button class="nav-btn" data-view="dashboard">
-
-            ⌂ Tableau de bord
-
-        </button>
-
-        <button class="nav-btn" data-view="lab">
-
-            ⚗ KenzLab
-
-        </button>
-
-        <button class="nav-btn" data-view="excel">
-
-            ▥ KenzExcel
-
-        </button>
-
-        <button class="nav-btn" data-view="favorites">
-
-            ♡ Mes favoris
-
-        </button>
-
-        <button class="nav-btn" data-view="downloads">
-
-            ↓ Mes téléchargements
-
-        </button>
-
-        <p class="menu-label">Mon compte</p>
-
-        <button class="nav-btn" data-view="profile">
-
-            ◉ Mon profil
-
-        </button>
-
-        <button class="nav-btn" data-view="subscription">
-
-            ✦ Mon abonnement
-
-        </button>
-
-        <button class="nav-btn" onclick="toggleTheme()">
-
-            ◐ Apparence
-
-        </button>
-
-        <button class="nav-btn" onclick="openWhatsApp()">
-
-            ? Assistance
-
-        </button>
-
-        <button class="nav-btn" onclick="showPage('accueil')">
-
-            ↗ Site public
-
-        </button>
-
-        <button class="nav-btn" onclick="logout()">
-
-            ↪ Déconnexion
-
-        </button>
-
-        <div class="side-profile">
-
-            <strong id="sidebarName">Professeur</strong>
-
-            <br>
-
-            <small id="sidebarPlan">
-
-                Abonnement non vérifié
-
-            </small>
-
-        </div>
-
-    </aside>
-
-    <div class="workspace-main">
-
-        <div class="topbar row between">
-
-            <div class="row">
-
-                <button class="btn mobile-menu"
-                        onclick="openMenu()"
-                        aria-label="Menu">
-
-                    ☰
-
-                </button>
-
-                <strong id="workspaceTitle">
-
-                    Tableau de bord
-
-                </strong>
-
-            </div>
-
-            <div class="row">
-
-                <button class="btn theme"
-                        onclick="toggleTheme()">☾</button>
-
-                <button class="btn"
-                        onclick="showPage('accueil')">
-
-                    Site public ↗
-
-                </button>
-
-            </div>
-
-        </div>
-
-        <main class="workspace-content">
-
-            <!-- TABLEAU DE BORD -->
-
-            <section class="view page" id="view-dashboard">
-
-                <div class="dashboard-banner">
-
-                    <span class="badge">ESPACE ENSEIGNANT</span>
-
-                    <h1 id="welcomeName">
-
-                        Bienvenue, Professeur.
-
-                    </h1>
-
-                    <p>
-
-                        Retrouvez vos laboratoires scientifiques,
-                        outils Excel et téléchargements.
-
-                    </p>
-
-                    <div class="row">
-
-                        <button class="btn cyan"
-                                onclick="navigate('lab')">
-
-                            Explorer KenzLab
-
-                        </button>
-
-                        <button class="btn"
-                                onclick="navigate('excel')">
-
-                            Explorer KenzExcel
-
-                        </button>
-
-                    </div>
-
-                </div>
-
-                <div class="grid four">
-
-                    <div class="stat">
-
-                        <small>Laboratoires</small>
-                        <strong id="labCount">0</strong>
-
-                    </div>
-
-                    <div class="stat">
-
-                        <small>Modèles Excel</small>
-                        <strong id="excelCount">0</strong>
-
-                    </div>
-
-                    <div class="stat">
-
-                        <small>Mes favoris</small>
-                        <strong id="personalFavorites">0</strong>
-
-                    </div>
-
-                    <div class="stat">
-
-                        <small>Téléchargements</small>
-                        <strong id="downloadCount">—</strong>
-
-                    </div>
-
-                </div>
-
-                <div class="card" style="margin:25px 0">
-
-                    <div class="row between">
-
-                        <div>
-
-                            <h3>Mon abonnement</h3>
-
-                            <p id="dashboardPlan">
-
-                                Abonnement non vérifié
-
-                            </p>
-
-                        </div>
-
-                        <button class="btn primary"
-                                onclick="navigate('subscription')">
-
-                            Gérer mon abonnement
-
-                        </button>
-
-                    </div>
-
-                </div>
-
-                <h2>Dernières ressources</h2>
-
-                <div class="grid" id="dashboardResources"></div>
-
-            </section>
-
-            <!-- KENZLAB -->
-
-            <section class="view page" id="view-lab" hidden>
-
-                <span class="label">KenzLab</span>
-
-                <h2>Mes laboratoires virtuels</h2>
-
-                <div class="card" style="margin-bottom:20px">
-
-                    <div class="grid">
-
-                        <div class="field">
-
-                            <label for="workSearch">Rechercher</label>
-
-                            <input id="workSearch"
-                                   placeholder="Chapitre...">
-
-                        </div>
-
-                        <div class="field">
-
-                            <label for="workCategory">Catégorie</label>
-
-                            <select id="workCategory">
-
-                                <option value="">Toutes les catégories</option>
-                                <option>Collège classique</option>
-                                <option>Collèges pionniers</option>
-                                <option>Lycée qualifiant</option>
-
-                            </select>
-
-                        </div>
-
-                        <div class="field">
-
-                            <label for="workLevel">Niveau</label>
-
-                            <select id="workLevel"></select>
-
-                        </div>
-
-                        <div class="field">
-
-                            <label for="workSemester">Semestre</label>
-
-                            <select id="workSemester">
-
-                                <option value="">Tous les semestres</option>
-                                <option value="S1">Semestre 1</option>
-                                <option value="S2">Semestre 2</option>
-
-                            </select>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <div class="grid" id="workspaceLab"></div>
-
-            </section>
-
-            <!-- KENZEXCEL -->
-
-            <section class="view page" id="view-excel" hidden>
-
-                <span class="label">KenzExcel</span>
-
-                <h2>Mes fichiers Excel</h2>
-
-                <div class="field">
-
-                    <input id="workExcelSearch"
-                           type="search"
-                           placeholder="Rechercher un modèle Excel...">
-
-                </div>
-
-                <div class="grid" id="workspaceExcel"></div>
-
-            </section>
-
-            <!-- FAVORIS -->
-
-            <section class="view page" id="view-favorites" hidden>
-
-                <h2>Mes favoris</h2>
-
-                <div class="grid" id="workspaceFavorites"></div>
-
-            </section>
-
-            <!-- TÉLÉCHARGEMENTS -->
-
-            <section class="view page" id="view-downloads" hidden>
-
-                <div class="row between">
-
-                    <h2>Mes téléchargements</h2>
-
-                    <button class="btn" onclick="refreshAccount()">
-
-                        ↻ Actualiser
-
-                    </button>
-
-                </div>
-
-                <div id="downloadsList"></div>
-
-            </section>
-
-            <!-- PROFIL -->
-
-            <section class="view page" id="view-profile" hidden>
-
-                <h2>Mon profil enseignant</h2>
-
-                <div class="card" style="max-width:750px">
-
-                    <form id="profileForm">
-
-                        <div class="field">
-
-                            <label for="profileName">Nom complet</label>
-
-                            <input id="profileName"
-                                   maxlength="80"
-                                   required>
-
-                        </div>
-
-                        <div class="field">
-
-                            <label for="profileEmail">Adresse e-mail</label>
-
-                            <input id="profileEmail"
-                                   type="email"
-                                   readonly>
-
-                        </div>
-
-                        <div class="field">
-
-                            <label for="profileSchool">Établissement</label>
-
-                            <input id="profileSchool" maxlength="120">
-
-                        </div>
-
-                        <div class="field">
-
-                            <label for="profileCategory">
-
-                                Catégorie d'enseignement
-
-                            </label>
-
-                            <select id="profileCategory">
-
-                                <option>Collège classique</option>
-                                <option>Collèges pionniers</option>
-                                <option>Lycée qualifiant</option>
-
-                            </select>
-
-                        </div>
-
-                        <button class="btn primary">
-
-                            Enregistrer mon profil
-
-                        </button>
-
-                    </form>
-
-                </div>
-
-            </section>
-
-            <!-- ABONNEMENT -->
-
-            <section class="view page"
-                     id="view-subscription"
-                     hidden>
-
-                <h2>Mon abonnement</h2>
-
-                <div class="card">
-
-                    <span class="badge premium">
-
-                        PHYSIKENZ PREMIUM
-
-                    </span>
-
-                    <h3 id="subscriptionStatus"
-                        style="margin-top:20px">
-
-                        Abonnement non vérifié
-
-                    </h3>
-
-                    <p id="subscriptionExpiry"></p>
-
-                    <div class="row">
-
-                        <button class="btn primary"
-                                onclick="showPage('tarifs')">
-
-                            Voir les formules
-
-                        </button>
-
-                        <button class="btn"
-                                onclick="refreshAccount()">
-
-                            Actualiser
-
-                        </button>
-
-                    </div>
-
-                    <div class="notice">
-
-                        Les téléchargements nécessitent
-                        un abonnement vérifié par le serveur.
-
-                    </div>
-
-                </div>
-
-            </section>
-
-        </main>
-
-    </div>
-
-</div>
-
-<!-- ==========================================
-     DIAPORAMA PRODUIT
-========================================== -->
-
-<dialog class="wide" id="productDialog">
-
-    <div class="modal-header">
-
-        <div>
-
-            <span class="label" id="productReference"></span>
-
-            <h2 id="productTitle"></h2>
-
-        </div>
-
-        <button class="btn"
-                onclick="closeDialog('productDialog')"
-                aria-label="Fermer">×</button>
-
-    </div>
-
-    <div class="product-gallery" id="productGallery">
-
-        <div class="gallery-media" id="galleryMedia"></div>
-
-        <div class="gallery-caption" id="galleryCaption"></div>
-
-        <div class="gallery-tools">
-
-            <button class="arrow"
-                    onclick="moveGallery(-1)"
-                    aria-label="Précédent">‹</button>
-
-            <div class="dots" id="galleryDots"></div>
-
-            <button class="btn"
-                    id="galleryAuto"
-                    onclick="toggleGallery()">
-
-                ▶ Auto
-
-            </button>
-
-            <button class="arrow"
-                    onclick="moveGallery(1)"
-                    aria-label="Suivant">›</button>
-
-        </div>
-
-    </div>
-
-    <button class="btn"
-            style="margin-top:12px"
-            onclick="fullscreenGallery()">
-
-        ⛶ Plein écran
+        ⌂ Accueil
 
     </button>
 
-    <div class="row"
-         id="productMeta"
-         style="margin:18px 0"></div>
+    <button class="menu-item" data-go="presentation">
 
-    <p id="productDescription"></p>
-
-    <h3 id="activitiesTitle">Contenu du laboratoire</h3>
-
-    <div class="activity-list" id="productActivities"></div>
-
-    <h3>Caractéristiques</h3>
-
-    <div id="productFeatures"></div>
-
-    <div class="notice" id="productNotice"></div>
-
-    <button class="btn primary full" id="productAction">
-
-        Télécharger
+        ▶ Présentation
 
     </button>
 
-</dialog>
+    <button class="menu-item" data-go="nouveautes">
 
-<!-- ==========================================
-     CONNEXION ET INSCRIPTION
-========================================== -->
-
-<dialog id="authDialog">
-
-    <div class="modal-header">
-
-        <div>
-
-            <img src="logo.png" alt="PhysiKenz">
-
-            <h2 id="authTitle" style="margin-top:12px">
-
-                Bienvenue
-
-            </h2>
-
-            <p class="small">
-
-                Accédez à votre espace personnel.
-
-            </p>
-
-        </div>
-
-        <button class="btn"
-                onclick="closeDialog('authDialog')">×</button>
-
-    </div>
-
-    <div class="auth-tabs">
-
-        <button id="loginTab"
-                class="active"
-                onclick="switchAuth('login')">
-
-            Connexion
-
-        </button>
-
-        <button id="signupTab"
-                onclick="switchAuth('signup')">
-
-            Inscription
-
-        </button>
-
-    </div>
-
-    <form id="authForm">
-
-        <div class="field" id="nameGroup" hidden>
-
-            <label for="authName">Nom complet</label>
-
-            <input id="authName"
-                   autocomplete="name"
-                   maxlength="80"
-                   disabled>
-
-        </div>
-
-        <div class="field">
-
-            <label for="authEmail">Adresse e-mail</label>
-
-            <input id="authEmail"
-                   type="email"
-                   autocomplete="email"
-                   placeholder="exemple@gmail.com"
-                   required
-                   disabled>
-
-        </div>
-
-        <div class="field">
-
-            <label for="authPassword">Mot de passe</label>
-
-            <input id="authPassword"
-                   type="password"
-                   autocomplete="current-password"
-                   required
-                   disabled>
-
-        </div>
-
-        <div class="field" id="confirmGroup" hidden>
-
-            <label for="confirmPassword">
-
-                Confirmer le mot de passe
-
-            </label>
-
-            <input id="confirmPassword"
-                   type="password"
-                   autocomplete="new-password"
-                   disabled>
-
-        </div>
-
-        <button class="btn primary full"
-                id="authSubmit"
-                type="submit"
-                disabled>
-
-            Se connecter
-
-        </button>
-
-    </form>
-
-    <button class="btn full"
-            id="forgotButton"
-            onclick="forgotPassword()"
-            style="margin-top:10px"
-            disabled>
-
-        Mot de passe oublié ?
+        ✦ Nouveautés
 
     </button>
 
-    <div class="notice" id="authStatus">
+    <div class="menu-label">
 
-        Le service de comptes est en préparation.
+        Bibliothèque scientifique
 
     </div>
 
-</dialog>
+    <button class="menu-item" data-go="kenzlab">
 
-<!-- RÉINITIALISATION DU MOT DE PASSE -->
-
-<dialog id="passwordDialog">
-
-    <h2>Nouveau mot de passe</h2>
-
-    <form id="passwordForm">
-
-        <div class="field">
-
-            <label for="newPassword">
-
-                Nouveau mot de passe
-
-            </label>
-
-            <input id="newPassword"
-                   type="password"
-                   minlength="8"
-                   autocomplete="new-password"
-                   required>
-
-        </div>
-
-        <button class="btn primary full">
-
-            Modifier le mot de passe
-
-        </button>
-
-    </form>
-
-    <button class="btn full"
-            style="margin-top:10px"
-            onclick="logout()">
-
-        Annuler et se déconnecter
+        ⚗ KenzLab — Tous les laboratoires
 
     </button>
 
-    <p class="small" id="passwordStatus"></p>
+    <div id="menuLevels"></div>
 
-</dialog>
+    <button class="menu-item" data-go="niveaux">
 
-<!-- ==========================================
-     PAIEMENT
-========================================== -->
+        ▦ Tous les niveaux
 
-<dialog id="paymentDialog">
+    </button>
 
-    <div class="modal-header">
+    <div class="menu-label">
 
-        <div>
-
-            <span class="label">PhysiKenz Premium</span>
-
-            <h3 id="paymentTitle"></h3>
-
-        </div>
-
-        <button class="btn"
-                onclick="closeDialog('paymentDialog')">×</button>
+        Espace enseignant
 
     </div>
 
-    <div class="price" id="paymentPrice"></div>
+    <button class="menu-item" data-go="kenzexcel">
 
-    <p id="paymentDuration"></p>
+        ▥ KenzExcel
 
-    <div class="notice">
+    </button>
 
-        Votre abonnement sera activé uniquement
-        après confirmation du paiement par le serveur.
+    <button class="menu-item" data-go="favoris">
 
-    </div>
+        ♡ Mes favoris
+
+    </button>
+
+    <button class="menu-item"
+            data-account="Mes téléchargements">
+
+        ↓ Mes téléchargements (compte)
+
+    </button>
+
+    <button class="menu-item"
+            data-account="Mon compte">
+
+        ◉ Mon compte
+
+    </button>
+
+    <button class="menu-item" data-go="faq">
+
+        ? Assistance
+
+    </button>
 
     <button class="btn primary full"
-            id="paymentSubmit"
-            onclick="startCheckout()">
+            style="margin-top:20px"
+            data-go="tarifs">
 
-        Continuer vers le paiement
+        ✦ PhysiKenz Premium
 
     </button>
 
-    <p id="paymentStatus"
-       class="small"
-       style="margin-top:12px"></p>
-
 </dialog>
 
-<!-- LIENS SÉCURISÉS -->
+<!-- =========================================
+     FENÊTRE D'INFORMATION
+========================================= -->
 
-<dialog id="linkDialog">
+<dialog id="info" aria-labelledby="infoTitle">
 
-    <div class="modal-header">
+    <div class="row between">
 
-        <h3 id="linkTitle"></h3>
+        <h2 id="infoTitle"></h2>
 
-        <button class="btn"
-                onclick="closeDialog('linkDialog')">×</button>
+        <button class="btn" data-close="info">
+
+            ×
+
+        </button>
 
     </div>
 
-    <p id="linkDescription"></p>
-
-    <a class="btn primary full"
-       id="secureLink"
-       target="_blank"
-       rel="noopener noreferrer"
-       referrerpolicy="no-referrer">
-
-        Continuer
-
-    </a>
-
-</dialog>
-
-<!-- INFORMATIONS -->
-
-<dialog id="infoDialog">
-
-    <div class="modal-header">
-
-        <h3 id="infoTitle"></h3>
-
-        <button class="btn"
-                onclick="closeDialog('infoDialog')">×</button>
-
-    </div>
-
-    <p id="infoText" style="white-space:pre-line"></p>
+    <p id="infoText"></p>
 
     <button class="btn primary full"
-            onclick="closeDialog('infoDialog')">
+            data-close="info">
 
         Compris
 
@@ -3514,588 +1574,317 @@ footer p{
 
 </dialog>
 
-<button class="whatsapp" onclick="openWhatsApp()">
+<!-- =========================================
+     LECTEUR UNIVERSEL DE SIMULATIONS
 
-    WhatsApp
+     Compatible avec tous les futurs cours :
+     1AC, 2AC, 3AC, lycée et collèges pionniers.
+========================================= -->
 
-</button>
+<dialog id="viewer"
+        aria-label="Laboratoire PhysiKenz">
 
-<div class="toast" id="toast" role="status" hidden></div>
+    <div class="shell">
 
-<!-- ==========================================
-     SUPABASE SDK
-========================================== -->
+        <div class="toolbar">
 
-<script defer
-src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js">
-</script>
+            <div class="row">
+
+                <span class="logo-box">
+
+                    PK
+
+                    <img class="logo"
+                         src="./logo.png?v=8"
+                         alt="PhysiKenz">
+
+                </span>
+
+                <div>
+
+                    <div class="viewer-ref"
+                         id="viewerRef"></div>
+
+                    <div class="viewer-title"
+                         id="viewerTitle"></div>
+
+                </div>
+
+            </div>
+
+            <div class="row">
+
+                <button class="btn" id="viewerClose">
+
+                    ← Retour
+
+                </button>
+
+                <button class="btn" id="fullscreen">
+
+                    ⛶ Plein écran
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="toolbar">
+
+            <div class="row">
+
+                <button class="btn primary"
+                        id="simulationTab">
+
+                    ⚗ Simulation
+
+                </button>
+
+                <button class="btn"
+                        id="videoTab">
+
+                    ▶ Vidéo
+
+                </button>
+
+            </div>
+
+            <div class="row video-tools">
+
+                <button class="btn"
+                        id="prevVideo"
+                        aria-label="Vidéo précédente">
+
+                    ‹
+
+                </button>
+
+                <select id="videoSelect"
+                        aria-label="Choisir une activité">
+
+                </select>
+
+                <button class="btn"
+                        id="nextVideo"
+                        aria-label="Vidéo suivante">
+
+                    ›
+
+                </button>
+
+                <a class="btn download"
+                   id="download"
+                   download>
+
+                    ↓ Télécharger MP4
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="media">
+
+            <iframe id="labFrame"
+                    title="Laboratoire scientifique interactif"
+                    allow="fullscreen"
+                    allowfullscreen>
+
+            </iframe>
+
+            <video id="labVideo"
+                   controls
+                   playsinline
+                   preload="metadata"
+                   hidden>
+
+            </video>
+
+            <div class="media-message"
+                 id="mediaMessage"
+                 hidden>
+
+            </div>
+
+        </div>
+
+        <div class="viewer-footer"
+             id="viewerNote"
+             aria-live="polite">
+
+            Choisissez une activité pour télécharger sa vidéo.
+
+        </div>
+
+    </div>
+
+</dialog>
+
+<div class="toast"
+     id="toast"
+     role="status"
+     hidden>
+
+</div>
+
+<!-- =========================================
+     CATALOGUE EXTERNE
+
+     Tous les prochains cours seront ajoutés
+     uniquement dans catalogue.js.
+========================================= -->
+
+<script src="./catalogue.js"></script>
 
 <script>
 
 "use strict";
 
-/* ==========================================
-   01 — CONFIGURATION PRINCIPALE
-
-   Le fichier presentation.mp4 est placé
-   à côté de index.html et logo.png.
-
-   IMPORTANT :
-   Les comptes, paiements et téléchargements
-   nécessitent un backend configuré.
-   Ne jamais placer de clés secrètes ici.
-========================================== */
-
-const CONFIG = {
-
-    version:"7.2",
-
-    introVideo:"presentation.mp4",
-
-    whatsapp:"",
-
-    contactEmail:"",
-
-    supabaseUrl:"",
-
-    supabasePublicKey:"",
-
-    commerceEnabled:false,
-
-    commerceFunction:"kenz-commerce",
-
-    checkoutOrigins:[],
-
-    plans:[
-
-        {
-            id:"month",
-            name:"Mensuel",
-            price:19,
-            duration:"1 mois"
-        },
-
-        {
-            id:"quarter",
-            name:"Trimestriel",
-            price:49,
-            duration:"3 mois"
-        },
-
-        {
-            id:"semester",
-            name:"Semestriel",
-            price:79,
-            duration:"6 mois"
-        },
-
-        {
-            id:"year",
-            name:"Annuel",
-            price:129,
-            duration:"12 mois",
-            featured:true
-        },
-
-        {
-            id:"launch",
-            name:"Offre de lancement",
-            price:99,
-            duration:"12 mois"
-        }
-
-    ]
-
-};
-
-/* ==========================================
-   02 — CATALOGUE PRINCIPAL
-
-   Ajouter les prochains laboratoires ici.
-
-   Les images et vidéos sont publiques.
-   Les fichiers Premium doivent rester
-   dans un stockage privé.
-========================================== */
-
-const resources = [
-
-    {
-
-        id:101,
-
-        reference:"KENZLAB-001",
-
-        title:"L'eau dans notre environnement",
-
-        chapter:"L'eau dans notre environnement",
-
-        type:"simulation",
-
-        category:"Collège classique",
-
-        level:"1AC",
-
-        semester:"S1",
-
-        subject:"Chimie",
-
-        format:"HTML",
-
-        version:"Prototype 1.0",
-
-        description:
-
-            "Laboratoire interactif consacré à l'eau, "+
-            "ses états physiques, son cycle naturel "+
-            "et sa reconnaissance dans les substances.",
-
-        activities:[
-
-            "Importance de l'eau et hydrosphère",
-
-            "Répartition de l'eau sur la Terre",
-
-            "États physiques et changements d'état",
-
-            "Cycle de l'eau dans la nature",
-
-            "Déshydratation du sulfate de cuivre hydraté",
-
-            "Reconnaissance de l'eau",
-
-            "Test de neuf substances",
-
-            "Évaluation interactive — 10 questions"
-
-        ],
-
-        features:[
-
-            "7 activités scientifiques interactives",
-
-            "1 évaluation interactive",
-
-            "Personnage animé",
-
-            "Identification du matériel scientifique",
-
-            "Contrôle des manipulations",
-
-            "Observations et conclusions",
-
-            "Mode plein écran",
-
-            "Version 3D finale en développement"
-
-        ],
-
-        keywords:"eau hydrosphère cycle sulfate cuivre glace vapeur",
-
-        visual:"water",
-
-        cover:"",
-
-        date:"2026-12-13",
-
-        status:"Prototype — amélioration 3D",
-
-        featured:true,
-
-        prepared:true,
-
-        published:false,
-
-        gallery:[
-
-            {
-                title:"Bienvenue dans le laboratoire",
-                description:"Présentation du premier pack KenzLab.",
-                visual:"water",
-                image:""
-            },
-
-            {
-                title:"L'eau sur notre planète",
-                description:"Importance et répartition de l'eau.",
-                visual:"earth",
-                image:""
-            },
-
-            {
-                title:"Les états physiques de l'eau",
-                description:"Solide, liquide et gaz.",
-                visual:"states",
-                image:""
-            },
-
-            {
-                title:"Le cycle de l'eau",
-                description:"Évaporation, condensation, précipitations et ruissellement.",
-                visual:"cycle",
-                image:""
-            },
-
-            {
-                title:"Reconnaissance de l'eau",
-                description:"Expérience au sulfate de cuivre anhydre.",
-                visual:"chemistry",
-                image:""
-            },
-
-            {
-                title:"Manipulations scientifiques",
-                description:"Activités interactives avec identification du matériel.",
-                visual:"lab",
-                image:""
-            },
-
-            {
-                title:"Évaluation interactive",
-                description:"Dix questions avec correction.",
-                visual:"quiz",
-                image:""
-            }
-
-        ]
-
-    },
-
-    {
-
-        id:15,
-
-        reference:"KENZEXCEL-001",
-
-        title:"Gestion des notes et des moyennes",
-
-        chapter:"Gestion pédagogique",
-
-        type:"excel",
-
-        category:"Outils communs",
-
-        level:"Tous niveaux",
-
-        semester:"Année",
-
-        subject:"Gestion pédagogique",
-
-        format:"XLSX",
-
-        version:"En préparation",
-
-        description:"Saisie des notes, calcul des moyennes et statistiques.",
-
-        activities:[],
-
-        features:[
-
-            "Gestion des notes",
-
-            "Calcul des moyennes",
-
-            "Statistiques de classe",
-
-            "Tableau de bord"
-
-        ],
-
-        keywords:"excel notes moyenne massar statistiques",
-
-        visual:"excel",
-
-        cover:"",
-
-        date:"2026-12-13",
-
-        status:"En préparation",
-
-        prepared:false,
-
-        published:false,
-
-        gallery:[
-
-            {
-                title:"Tableau des notes",
-                description:"Aperçu illustratif du futur modèle.",
-                visual:"excel"
-            },
-
-            {
-                title:"Statistiques de classe",
-                description:"Présentation prévue des résultats.",
-                visual:"chart"
-            }
-
-        ]
-
-    },
-
-    {
-
-        id:16,
-
-        reference:"KENZEXCEL-002",
-
-        title:"Suivi des absences et observations",
-
-        chapter:"Gestion pédagogique",
-
-        type:"excel",
-
-        category:"Outils communs",
-
-        level:"Tous niveaux",
-
-        semester:"Année",
-
-        subject:"Gestion pédagogique",
-
-        format:"XLSX",
-
-        version:"En préparation",
-
-        description:"Suivi des absences, retards et observations pédagogiques.",
-
-        activities:[],
-
-        features:["Absences","Retards","Observations","Statistiques"],
-
-        keywords:"excel absence retard observation",
-
-        visual:"excel",
-
-        cover:"",
-
-        date:"2026-12-13",
-
-        status:"En préparation",
-
-        prepared:false,
-
-        published:false,
-
-        gallery:[
-
-            {
-                title:"Suivi des absences",
-                description:"Aperçu illustratif du futur modèle.",
-                visual:"excel"
-            },
-
-            {
-                title:"Statistiques",
-                description:"Synthèse prévue des absences.",
-                visual:"chart"
-            }
-
-        ]
-
-    },
-
-    {
-
-        id:17,
-
-        reference:"KENZEXCEL-003",
-
-        title:"Planification annuelle du professeur",
-
-        chapter:"Organisation pédagogique",
-
-        type:"excel",
-
-        category:"Outils communs",
-
-        level:"Tous niveaux",
-
-        semester:"Année",
-
-        subject:"Gestion pédagogique",
-
-        format:"XLSX",
-
-        version:"En préparation",
-
-        description:"Planification des séances et suivi de l'avancement pédagogique.",
-
-        activities:[],
-
-        features:[
-
-            "Planification annuelle",
-
-            "Calendrier",
-
-            "Suivi des séances"
-
-        ],
-
-        keywords:"excel planning calendrier planification",
-
-        visual:"planning",
-
-        cover:"",
-
-        date:"2026-12-13",
-
-        status:"En préparation",
-
-        prepared:false,
-
-        published:false,
-
-        gallery:[
-
-            {
-                title:"Planification annuelle",
-                description:"Aperçu illustratif du futur calendrier.",
-                visual:"planning"
-            }
-
-        ]
-
-    },
-
-    {
-
-        id:18,
-
-        reference:"KENZEXCEL-004",
-
-        title:"Cahier de textes numérique",
-
-        chapter:"Organisation pédagogique",
-
-        type:"excel",
-
-        category:"Outils communs",
-
-        level:"Tous niveaux",
-
-        semester:"Année",
-
-        subject:"Gestion pédagogique",
-
-        format:"XLSX",
-
-        version:"En préparation",
-
-        description:"Organisation des séances, activités et devoirs.",
-
-        activities:[],
-
-        features:[
-
-            "Cahier de textes",
-
-            "Séances",
-
-            "Devoirs",
-
-            "Observations"
-
-        ],
-
-        keywords:"excel cahier textes séances devoirs",
-
-        visual:"excel",
-
-        cover:"",
-
-        date:"2026-12-13",
-
-        status:"En préparation",
-
-        prepared:false,
-
-        published:false,
-
-        gallery:[
-
-            {
-                title:"Cahier de textes",
-                description:"Aperçu illustratif du futur outil.",
-                visual:"excel"
-            }
-
-        ]
-
-    }
-
-];
-
-/* ==========================================
-   03 — OUTILS GÉNÉRAUX
-========================================== */
+/* =========================================
+   01 — CONFIGURATION
+========================================= */
 
 const $ = id => document.getElementById(id);
 
-const $$ = selector => [...document.querySelectorAll(selector)];
+const $$ = s => [...document.querySelectorAll(s)];
 
-function esc(value){
+const CONFIG = {
 
-    return String(value??"").replace(/[&<>"']/g,c=>({
+    introVideo:"./presentation.mp4",
+
+    logo:"./logo.png?v=8",
+
+    logoFallback:
+        "https://raw.githubusercontent.com/youneskm1002/physikenz/main/logo.png"
+
+};
+
+const CATEGORIES = {
+
+    classique:"Collège classique",
+
+    pionnier:"Collèges pionniers",
+
+    lycee:"Lycée qualifiant",
+
+    commun:"Outils communs"
+
+};
+
+const LEVELS = {
+
+    classique:["1AC","2AC","3AC"],
+
+    pionnier:["1AC","2AC","3AC"],
+
+    lycee:["TC","1BAC","2BAC"],
+
+    commun:["Tous niveaux"]
+
+};
+
+const ALL_LEVELS = [
+
+    "1AC",
+
+    "2AC",
+
+    "3AC",
+
+    "TC",
+
+    "1BAC",
+
+    "2BAC",
+
+    "Tous niveaux"
+
+];
+
+/* =========================================
+   02 — CHARGEMENT DU CATALOGUE
+========================================= */
+
+const catalogOK = Array.isArray(
+
+    window.KENZ_CATALOGUE
+
+);
+
+const resources = catalogOK
+
+    ? window.KENZ_CATALOGUE.filter(r =>
+
+        r &&
+        typeof r.id === "string" &&
+        typeof r.title === "string"
+
+    )
+
+    : [];
+
+/* =========================================
+   03 — OUTILS GÉNÉRAUX
+========================================= */
+
+const escapeHTML = v =>
+
+    String(v??"").replace(/[&<>"']/g,c => ({
 
         "&":"&amp;",
+
         "<":"&lt;",
+
         ">":"&gt;",
+
         '"':"&quot;",
+
         "'":"&#39;"
 
     })[c]);
 
-}
+const norm = v =>
 
-function normalize(value){
-
-    return String(value??"")
+    String(v??"")
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g,"")
-        .toLowerCase()
-        .trim();
+        .toLowerCase();
 
-}
+function localPath(path,ext){
 
-function read(key,fallback){
+    if(typeof path!=="string"||!path){
 
-    try{
-
-        return JSON.parse(localStorage.getItem(key))??fallback;
-
-    }catch{
-
-        return fallback;
+        return "";
 
     }
 
-}
-
-function store(key,value){
-
     try{
 
-        localStorage.setItem(key,JSON.stringify(value));
+        const u = new URL(path,location.href);
 
-        return true;
+        const base = new URL("./",location.href);
 
-    }catch{
+        return (
 
-        return false;
+            u.origin===base.origin &&
 
-    }
+            u.protocol===base.protocol &&
 
-}
+            u.pathname.startsWith(base.pathname) &&
 
-function httpsURL(value){
+            u.pathname.toLowerCase().endsWith(ext) &&
 
-    try{
+            !u.search &&
 
-        const url = new URL(value);
+            !u.hash
 
-        return url.protocol==="https:" ? url.href : "";
+        )
+
+        ? u.href
+
+        : "";
 
     }catch{
 
@@ -4105,446 +1894,521 @@ function httpsURL(value){
 
 }
 
-function mediaURL(value){
-
-    if(!value)return "";
+function read(key,def){
 
     try{
 
-        const url = new URL(value,location.href);
+        return JSON.parse(
 
-        if(url.protocol==="https:")return url.href;
+            localStorage.getItem(key)
 
-        if(
-
-            url.origin===location.origin &&
-
-            ["http:","file:"].includes(url.protocol)
-
-        ){
-
-            return url.href;
-
-        }
-
-        return "";
+        )??def;
 
     }catch{
 
-        return "";
+        return def;
 
     }
 
 }
 
-function formatDate(value){
+function save(key,val){
 
-    const date = new Date(value);
+    try{
 
-    return value && !Number.isNaN(date.getTime())
+        localStorage.setItem(
 
-        ? date.toLocaleDateString("fr-FR")
+            key,
 
-        : "—";
+            JSON.stringify(val)
+
+        );
+
+    }catch{}
 
 }
+
+/* =========================================
+   04 — FAVORIS
+========================================= */
+
+const legacyIds = {
+
+    101:"KENZLAB-001",
+
+    15:"KENZEXCEL-001",
+
+    16:"KENZEXCEL-002",
+
+    17:"KENZEXCEL-003",
+
+    18:"KENZEXCEL-004"
+
+};
+
+const legacy = read(
+
+    "physikenz_favorites",
+
+    []
+
+);
+
+const saved = read(
+
+    "physikenz_v8_favorites",
+
+    Array.isArray(legacy)
+
+        ?legacy.map(id=>legacyIds[id]).filter(Boolean)
+
+        :[]
+
+);
+
+let favorites = new Set(
+
+    Array.isArray(saved)?saved:[]
+
+);
+
+let page="accueil";
+
+let kind="lab";
+
+let onlyFavorites=false;
+
+let newsOnly=false;
+
+let active=null;
+
+let videoMode=false;
 
 let toastTimer;
 
-function toast(message){
+function toast(msg){
 
-    clearTimeout(toastTimer);
-
-    $("toast").textContent=message;
+    $("toast").textContent=msg;
 
     $("toast").hidden=false;
+
+    clearTimeout(toastTimer);
 
     toastTimer=setTimeout(()=>{
 
         $("toast").hidden=true;
 
-    },3500);
+    },3200);
 
 }
 
-function showDialog(id){
-
-    if(id!=="productDialog")stopGallery();
-
-    $("homeVideo").pause();
-
-    $$("dialog[open]").forEach(dialog=>{
-
-        if(dialog.id!==id)dialog.close();
-
-    });
-
-    if(!$(id).open)$(id).showModal();
-
-}
-
-function closeDialog(id){
-
-    if($(id).open)$(id).close();
-
-}
-
-function closeDialogs(){
-
-    $$("dialog[open]").forEach(dialog=>dialog.close());
-
-}
-
-function info(title,text){
+function info(title,msg){
 
     $("infoTitle").textContent=title;
 
-    $("infoText").textContent=text;
+    $("infoText").textContent=msg;
 
-    showDialog("infoDialog");
+    if($("menu").open){
+
+        $("menu").close();
+
+    }
+
+    if(!$("info").open){
+
+        $("info").showModal();
+
+    }
+
+    home.pause();
 
 }
 
-/* ==========================================
-   04 — ÉTAT DE L'APPLICATION
-========================================== */
+/* =========================================
+   05 — LOGO ORIGINAL
+========================================= */
 
-let db=null;
-let session=null;
-let accountStatus=null;
-let accountVersion=0;
+function initLogos(){
 
-let publicPage="accueil";
-let workspaceActive=false;
+    $$(".logo").forEach(img=>{
 
-let authMode="login";
-let authBusy=false;
-let recoveryMode=false;
+        let tried=false;
 
-let selectedType="";
-let favoritesOnly=false;
-let favorites=new Set();
+        const fail=()=>{
 
-let pendingView="dashboard";
-let pendingPlan=null;
-let selectedPlan=null;
-let downloadBusy=false;
+            if(!tried){
 
-let currentProduct=null;
-let galleryIndex=0;
-let galleryTimer=null;
-let newsIndex=0;
+                tried=true;
 
-const categories=[
+                img.src=CONFIG.logoFallback;
 
-    "Collège classique",
+            }else{
 
-    "Collèges pionniers",
+                img.hidden=true;
 
-    "Lycée qualifiant"
+            }
 
-];
+        };
 
-const allLevels=[
+        img.addEventListener("error",fail);
 
-    "1AC","2AC","3AC","TC","1BAC","2BAC","Tous niveaux"
+        img.src=CONFIG.logo;
 
-];
+        if(img.complete&&img.naturalWidth===0){
 
-const publicPages=[
+            fail();
 
-    "accueil",
+        }
 
-    "presentation",
+    });
 
-    "nouveautes",
+}
 
-    "niveaux",
+/* =========================================
+   06 — MODE CLAIR ET SOMBRE
+========================================= */
 
-    "bibliotheque",
+function theme(value){
 
-    "tarifs",
+    document.documentElement.dataset.theme=
 
-    "faq"
+        value==="dark"?"dark":"light";
 
-];
+    $("theme").textContent=
 
-/* ==========================================
-   05 — VIDEO BACKGROUND
+        value==="dark"?"☀":"☾";
 
-   Lecture automatique.
-   Sans son.
-   Sans commandes.
-   En boucle.
-========================================== */
+    save("physikenz_theme",value);
 
-let videoFailed=false;
+}
 
-const reducedMotion=window.matchMedia(
+$("theme").onclick=()=>theme(
 
-    "(prefers-reduced-motion: reduce)"
+    document.documentElement.dataset.theme==="dark"
+
+    ?"light":"dark"
 
 );
 
-function updateHeaderHeight(){
+/* =========================================
+   07 — VIDEO BACKGROUND
+========================================= */
 
-    const height=$("publicHeader").getBoundingClientRect().height;
+const motion = matchMedia(
 
-    if(height>0){
+    "(prefers-reduced-motion:reduce)"
 
-        document.documentElement.style.setProperty(
+);
 
-            "--header-height",
+const home = $("homeVideo");
 
-            height+"px"
-
-        );
-
-    }
-
-}
-
-function initVideo(){
-
-    const video=$("homeVideo");
-
-    video.muted=true;
-
-    video.defaultMuted=true;
-
-    video.volume=0;
-
-    video.loop=true;
-
-    video.controls=false;
-
-    video.playsInline=true;
-
-    video.autoplay=!reducedMotion.matches;
-
-    video.addEventListener("error",()=>{
-
-        videoFailed=true;
-
-        video.hidden=true;
-
-        // Le fond dégradé reste visible si la vidéo échoue.
-
-    });
-
-    video.addEventListener("loadeddata",()=>{
-
-        videoFailed=false;
-
-        video.hidden=reducedMotion.matches;
-
-    });
-
-    if(!reducedMotion.matches){
-
-        video.src=CONFIG.introVideo;
-
-    }
-
-    resumeHomeVideo();
-
-}
-
-function resumeHomeVideo(){
-
-    const video=$("homeVideo");
+function syncVideo(){
 
     if(
 
-        publicPage!=="accueil" ||
-
-        workspaceActive ||
+        page!=="accueil" ||
 
         document.hidden ||
 
-        reducedMotion.matches ||
+        motion.matches ||
 
-        document.querySelector("dialog[open]") ||
-
-        videoFailed
+        document.querySelector("dialog[open]")
 
     ){
+
+        home.pause();
 
         return;
 
     }
 
-    video.muted=true;
+    home.muted=true;
 
-    video.volume=0;
+    home.loop=true;
 
-    video.controls=false;
+    home.playsInline=true;
 
-    video.loop=true;
+    if(!home.getAttribute("src")){
 
-    if(!video.getAttribute("src")){
-
-        video.src=CONFIG.introVideo;
+        home.src=CONFIG.introVideo;
 
     }
 
-    video.play().catch(()=>{
-
-        // Fond de secours si le navigateur bloque l'autoplay.
-
-    });
+    home.play().catch(()=>{});
 
 }
 
-function handleMotionChange(){
+home.onerror=()=>{
 
-    const video=$("homeVideo");
+    home.hidden=true;
 
-    if(reducedMotion.matches){
+};
 
-        video.pause();
+home.onloadeddata=()=>{
 
-        video.autoplay=false;
+    home.hidden=false;
 
-        video.hidden=true;
+};
 
-    }else{
+motion.addEventListener?.(
 
-        video.hidden=videoFailed;
+    "change",
 
-        video.autoplay=true;
+    syncVideo
 
-        resumeHomeVideo();
+);
 
-    }
+document.addEventListener(
 
-}
+    "visibilitychange",
 
-if(reducedMotion.addEventListener){
+    syncVideo
 
-    reducedMotion.addEventListener(
+);
 
-        "change",
+function headerSize(){
 
-        handleMotionChange
+    document.documentElement.style.setProperty(
+
+        "--header-height",
+
+        $("header").offsetHeight+"px"
 
     );
 
 }
 
-$$("dialog").forEach(dialog=>{
+window.addEventListener(
 
-    dialog.addEventListener("close",()=>{
+    "resize",
 
-        requestAnimationFrame(resumeHomeVideo);
+    headerSize
 
-    });
+);
 
-});
+if(window.ResizeObserver){
 
-window.addEventListener("resize",updateHeaderHeight);
+    new ResizeObserver(headerSize)
 
-if("ResizeObserver" in window){
-
-    new ResizeObserver(updateHeaderHeight)
-
-        .observe($("publicHeader"));
+        .observe($("header"));
 
 }
 
-/* ==========================================
-   06 — MODE CLAIR ET SOMBRE
-========================================== */
+/* =========================================
+   08 — FILTRES ET NIVEAUX
+========================================= */
 
-function applyTheme(theme){
+function options(id,items,label){
 
-    const dark=theme==="dark";
+    const s=$(id);
 
-    document.documentElement.dataset.theme=
+    s.replaceChildren(
 
-        dark?"dark":"light";
+        new Option(label,"")
 
-    $$(".theme").forEach(button=>{
+    );
 
-        button.textContent=dark?"☀":"☾";
+    items.forEach(([v,t])=>{
 
-        button.setAttribute(
-
-            "aria-label",
-
-            dark?"Activer le mode clair":"Activer le mode sombre"
-
-        );
+        s.add(new Option(t,v));
 
     });
 
 }
 
-function toggleTheme(){
+function fillLevels(cat,selected=""){
 
-    const theme=
+    options(
 
-        document.documentElement.dataset.theme==="dark"
+        "level",
 
-        ?"light":"dark";
+        (LEVELS[cat]||ALL_LEVELS).map(l=>[
 
-    applyTheme(theme);
+            l,
 
-    store("physikenz_theme",theme);
+            l==="TC"?"Tronc commun":l
+
+        ]),
+
+        "Tous les niveaux"
+
+    );
+
+    $("level").value=selected;
 
 }
 
-/* ==========================================
-   07 — NAVIGATION
-========================================== */
+function resetFilters(){
 
-function showPage(page="accueil",updateHash=true){
+    [
 
-    if(!publicPages.includes(page))page="accueil";
+        "query",
 
-    if(recoveryMode){
+        "category",
 
-        showDialog("passwordDialog");
+        "semester",
 
-        return;
+        "subject"
+
+    ].forEach(id=>{
+
+        $(id).value="";
+
+    });
+
+    fillLevels("");
+
+    onlyFavorites=false;
+
+}
+
+/* =========================================
+   09 — NAVIGATION
+========================================= */
+
+function go(
+
+    route="accueil",
+
+    cat="",
+
+    level="",
+
+    query="",
+
+    updateHash=true
+
+){
+
+    if($("menu").open){
+
+        $("menu").close();
 
     }
 
-    closeDialogs();
+    if($("viewer").open){
 
-    closeMenu();
-
-    workspaceActive=false;
-
-    $("workspace").hidden=true;
-
-    $("publicSite").hidden=false;
-
-    publicPage=page;
-
-    publicPages.forEach(name=>{
-
-        $("page-"+name).hidden=name!==page;
-
-    });
-
-    if(page!=="accueil"){
-
-        $("homeVideo").pause();
+        $("viewer").close();
 
     }
 
-    if(page==="bibliotheque")renderCatalogue();
+    if($("info").open){
 
-    if(page==="nouveautes")renderNews();
+        $("info").close();
+
+    }
+
+    newsOnly=route==="nouveautes";
+
+    const catalog=[
+
+        "kenzlab",
+
+        "kenzexcel",
+
+        "nouveautes",
+
+        "favoris",
+
+        "bibliotheque"
+
+    ].includes(route);
+
+    page=catalog
+
+        ?"catalogue"
+
+        :([
+
+            "accueil",
+
+            "niveaux",
+
+            "presentation",
+
+            "tarifs",
+
+            "faq"
+
+        ].includes(route)
+
+        ?route:"accueil");
+
+    if(catalog){
+
+        kind=route==="kenzexcel"
+
+            ?"excel"
+
+            :["kenzlab","nouveautes"].includes(route)
+
+                ?"lab":"";
+
+        resetFilters();
+
+        onlyFavorites=route==="favoris";
+
+        $("category").value=cat;
+
+        fillLevels(cat,level);
+
+        $("query").value=query;
+
+        $("catalogueTitle").textContent=({
+
+            kenzlab:
+
+                "KenzLab — Laboratoires scientifiques",
+
+            kenzexcel:
+
+                "KenzExcel — Outils pédagogiques",
+
+            nouveautes:
+
+                "Nos dernières créations",
+
+            favoris:
+
+                "Mes favoris",
+
+            bibliotheque:
+
+                "Bibliothèque PhysiKenz"
+
+        })[route];
+
+        renderCards();
+
+    }
+
+    $$(".page").forEach(p=>{
+
+        p.hidden=p.id!==page;
+
+    });
 
     if(updateHash){
 
+        const hash="#"+[
+
+            route,
+
+            cat,
+
+            level
+
+        ].filter(Boolean)
+
+         .map(encodeURIComponent)
+
+         .join("/");
+
         try{
 
-            if(location.hash!=="#"+page){
+            if(location.hash!==hash){
 
-                history.pushState(null,"","#"+page);
+                history.pushState(null,"",hash);
 
             }
 
@@ -4554,815 +2418,370 @@ function showPage(page="accueil",updateHash=true){
 
     window.scrollTo(0,0);
 
-    requestAnimationFrame(()=>{
-
-        updateHeaderHeight();
-
-        resumeHomeVideo();
-
-    });
+    syncVideo();
 
 }
 
-function handleRoute(){
+function routeFromHash(){
 
-    const page=location.hash.slice(1);
+    try{
 
-    if(page==="kenzlab"){
+        const [r,c,l]=location.hash
 
-        browseType("simulation",false);
+            .slice(1)
 
-    }else if(page==="kenzexcel"){
+            .split("/")
 
-        browseType("excel",false);
+            .map(decodeURIComponent);
 
-    }else{
+        go(
 
-        showPage(
+            r||"accueil",
 
-            publicPages.includes(page)?page:"accueil",
+            c||"",
+
+            l||"",
+
+            "",
 
             false
 
         );
 
-    }
+    }catch{
 
-}
-
-window.addEventListener("hashchange",handleRoute);
-
-/* ==========================================
-   08 — NIVEAUX SCOLAIRES
-========================================== */
-
-function levelsFor(category){
-
-    if(category==="Lycée qualifiant"){
-
-        return ["TC","1BAC","2BAC"];
-
-    }
-
-    if(category==="Outils communs"){
-
-        return ["Tous niveaux"];
-
-    }
-
-    if(categories.includes(category)){
-
-        return ["1AC","2AC","3AC"];
-
-    }
-
-    return allLevels;
-
-}
-
-function fillLevels(id,category="",preferred=""){
-
-    const select=$(id);
-
-    select.replaceChildren();
-
-    select.add(new Option("Tous les niveaux",""));
-
-    levelsFor(category).forEach(level=>{
-
-        select.add(new Option(
-
-            level==="TC"?"Tronc commun":level,
-
-            level
-
-        ));
-
-    });
-
-    if(levelsFor(category).includes(preferred)){
-
-        select.value=preferred;
+        go("accueil","","","",false);
 
     }
 
 }
 
-function renderLevels(){
+window.addEventListener(
 
-    $("levelsGrid").replaceChildren();
+    "hashchange",
 
-    categories.forEach((category,index)=>{
+    routeFromHash
 
-        const card=document.createElement("article");
+);
 
-        card.className="card";
+/* =========================================
+   10 — MENU AUTOMATIQUE DES NIVEAUX
+========================================= */
 
-        const count=resources.filter(resource=>
+function renderLevelMenus(){
 
-            resource.type==="simulation" &&
+    Object.entries(LEVELS)
 
-            resource.category===category
+        .filter(([c])=>c!=="commun")
 
-        ).length;
+        .forEach(([c,levels])=>{
 
-        card.innerHTML=`
+            const group=document.createElement("div");
 
-            <div class="icon">
+            group.innerHTML=`
 
-                ${["▤","☆","◇"][index]}
+                <button class="menu-item"
+                        data-go="kenzlab"
+                        data-cat="${c}">
 
-            </div>
-
-            <h3>${esc(category)}</h3>
-
-            <p>${count} laboratoire(s) au catalogue.</p>
-
-            <div class="level-buttons"></div>
-
-            <button class="btn primary full category-btn">
-
-                Explorer →
-
-            </button>
-
-        `;
-
-        levelsFor(category).forEach(level=>{
-
-            const button=document.createElement("button");
-
-            button.className="btn";
-
-            button.textContent=
-
-                level==="TC"?"Tronc commun":level;
-
-            button.onclick=()=>browseLevel(category,level);
-
-            card.querySelector(".level-buttons").append(button);
-
-        });
-
-        card.querySelector(".category-btn").onclick=()=>
-
-            browseCategory(category);
-
-        $("levelsGrid").append(card);
-
-    });
-
-}
-
-/* ==========================================
-   09 — FAVORIS
-========================================== */
-
-function favoriteKey(){
-
-    return session?.user?.id
-
-        ?"physikenz_favorites_"+session.user.id
-
-        :"physikenz_favorites";
-
-}
-
-function loadFavorites(){
-
-    const values=read(favoriteKey(),[]);
-
-    favorites=new Set(
-
-        Array.isArray(values)
-
-        ?values.filter(id=>resources.some(r=>r.id===id))
-
-        :[]
-
-    );
-
-}
-
-function toggleFavorite(id){
-
-    if(!resources.some(r=>r.id===id))return;
-
-    if(favorites.has(id)){
-
-        favorites.delete(id);
-
-    }else{
-
-        favorites.add(id);
-
-    }
-
-    const saved=store(favoriteKey(),[...favorites]);
-
-    renderAllResources();
-
-    if(!saved){
-
-        toast("Favori conservé pour cette visite uniquement.");
-
-    }
-
-}
-
-function showFavorites(){
-
-    if(workspaceActive&&session){
-
-        navigate("favorites");
-
-        return;
-
-    }
-
-    resetFilters();
-
-    favoritesOnly=true;
-
-    showPage("bibliotheque");
-
-}
-
-function toggleFavoriteFilter(){
-
-    favoritesOnly=!favoritesOnly;
-
-    renderCatalogue();
-
-}
-
-/* ==========================================
-   10 — ILLUSTRATIONS DU CATALOGUE
-
-   Aperçus vectoriels provisoires.
-   Les captures réelles seront ajoutées
-   après finalisation des produits.
-========================================== */
-
-function artwork(type="lab"){
-
-    let content="";
-
-    if(type==="water"||type==="earth"){
-
-        content=`
-
-            <circle cx="320" cy="175" r="120" fill="#238CC9"/>
-
-            <path d="M220 95L270 62L315 83L357 70
-                L390 110L368 142L323 137L300 175
-                L265 155L231 131Z"
-                fill="#68BA87"/>
-
-            <path d="M322 181L363 190L379 222L350 274
-                L326 242L305 207Z"
-                fill="#82C993"/>
-
-            <ellipse cx="320" cy="175" rx="120" ry="48"
-                     fill="none" stroke="#FFFFFF80"/>
-
-            <ellipse cx="320" cy="175" rx="52" ry="120"
-                     fill="none" stroke="#FFFFFF80"/>
-
-            <circle cx="525" cy="75" r="35"
-                    fill="#FFD15A"/>
-
-            <path d="M510 180Q445 260 510 280
-                Q575 260 510 180Z"
-                fill="#5DE0E6"/>
-
-        `;
-
-    }else if(type==="cycle"){
-
-        content=`
-
-            <circle cx="85" cy="75" r="33"
-                    fill="#FFD15A"/>
-
-            <path d="M190 280L420 55L620 280Z"
-                  fill="#839EAD"/>
-
-            <path d="M350 125L420 55L490 132
-                L448 118L416 147L387 119Z"
-                fill="white"/>
-
-            <path d="M180 270Q330 220 470 250
-                L640 230V360H180Z"
-                fill="#73B477"/>
-
-            <path d="M0 250Q145 220 250 280
-                L330 360H0Z"
-                fill="#269ED9"/>
-
-            <path d="M430 142Q380 200 430 220Q440 248
-                365 268Q290 285 250 310"
-                stroke="#5DC6EA" stroke-width="15"
-                fill="none"/>
-
-            <g fill="white">
-
-                <circle cx="270" cy="90" r="28"/>
-                <circle cx="305" cy="70" r="36"/>
-                <circle cx="350" cy="91" r="28"/>
-
-                <rect x="243" y="90"
-                      width="135" height="30" rx="15"/>
-
-            </g>
-
-            <g stroke="#168BD0" stroke-width="4">
-
-                <path d="M285 135L275 158"/>
-                <path d="M320 135L310 158"/>
-                <path d="M355 135L345 158"/>
-
-            </g>
-
-            <g stroke="white" stroke-width="4"
-               stroke-dasharray="8 9" fill="none">
-
-                <path d="M100 245Q100 175 150 130"/>
-                <path d="M165 247Q165 175 210 130"/>
-
-            </g>
-
-        `;
-
-    }else if(["excel","chart","planning"].includes(type)){
-
-        content=`
-
-            <rect x="55" y="40" width="530" height="280"
-                  rx="20" fill="white"/>
-
-            <rect x="55" y="40" width="530" height="52"
-                  rx="15" fill="#16835C"/>
-
-            <text x="80" y="73" fill="white"
-                  font-size="20" font-weight="bold">
-
-                KenzExcel
-
-            </text>
-
-            ${Array.from({length:7},(_,i)=>`
-
-                <rect x="70" y="${110+i*26}"
-                      width="500" height="23"
-                      fill="${i%2===0?"#E1F3E8":"#F4FAF6"}"/>
-
-            `).join("")}
-
-            ${Array.from({length:7},(_,i)=>`
-
-                <path d="M${125+i*65} 110V289"
-                      stroke="#C4E3D1"/>
-
-            `).join("")}
-
-            ${[85,120,65,100].map((height,i)=>`
-
-                <rect x="${370+i*42}"
-                      y="${270-height}"
-                      width="27"
-                      height="${height}"
-                      rx="4"
-                      fill="${i%2===0?"#16835C":"#79CAA1"}"/>
-
-            `).join("")}
-
-        `;
-
-    }else if(type==="quiz"){
-
-        content=`
-
-            <rect x="115" y="40" width="410" height="280"
-                  rx="25" fill="white"/>
-
-            <text x="150" y="82" font-size="23"
-                  font-weight="bold" fill="#004BAD">
-
-                Évaluation interactive
-
-            </text>
-
-            ${[0,1,2,3].map(i=>`
-
-                <rect x="150" y="${105+i*45}"
-                      width="340" height="34" rx="10"
-                      fill="${i===1?"#DDF7ED":"#EAF3FF"}"/>
-
-                <circle cx="170" cy="${122+i*45}" r="8"
-                        fill="${i===1?"#16835C":"#A8BCD6"}"/>
-
-                <rect x="190" y="${117+i*45}"
-                      width="${175-i*18}" height="10"
-                      rx="5" fill="#9DB5CE"/>
-
-            `).join("")}
-
-        `;
-
-    }else if(type==="states"){
-
-        content=`
-
-            <g fill="#CDEEFF" stroke="#3BA7D6" stroke-width="2">
-
-                <path d="M75 130L142 95L207 130L140 168Z"/>
-                <path d="M75 130V215L140 252V168Z"/>
-                <path d="M140 168L207 130V215L140 252Z"/>
-
-            </g>
-
-            <path d="M265 100H375V240Q320 270 265 240Z"
-                  fill="#F5FCFF" stroke="#5A90B9"
-                  stroke-width="3"/>
-
-            <path d="M270 167H370V237Q320 260 270 237Z"
-                  fill="#43B9E4"/>
-
-            <g fill="#7BCFEF">
-
-                <circle cx="485" cy="130" r="4"/>
-                <circle cx="525" cy="175" r="4"/>
-                <circle cx="475" cy="220" r="4"/>
-                <circle cx="550" cy="115" r="4"/>
-                <circle cx="540" cy="235" r="4"/>
-
-            </g>
-
-            <g fill="#153A68" font-size="19"
-               font-weight="bold" text-anchor="middle">
-
-                <text x="140" y="295">Solide</text>
-                <text x="320" y="295">Liquide</text>
-                <text x="510" y="295">Gaz</text>
-
-            </g>
-
-            <text x="510" y="315" font-size="11"
-                  text-anchor="middle" fill="#526C85">
-
-                Modèle symbolique
-
-            </text>
-
-        `;
-
-    }else{
-
-        content=`
-
-            <ellipse cx="320" cy="310" rx="265" ry="18"
-                     fill="#004BAD" opacity=".1"/>
-
-            <rect x="70" y="265" width="500" height="22"
-                  rx="6" fill="white"/>
-
-            <rect x="70" y="287" width="500" height="13"
-                  fill="#004BAD"/>
-
-            <path d="M150 45H215M160 45V110L105 220
-                Q90 255 132 255H233Q275 255 260 220
-                L205 110V45"
-                fill="#F4FCFF" stroke="#548EBC"
-                stroke-width="3"/>
-
-            <path d="M125 190H240L259 231Q270 250
-                233 250H132Q95 250 108 231Z"
-                fill="#5DE0E6"/>
-
-            <rect x="310" y="105" width="85" height="150"
-                  rx="18" fill="#F7FCFF" stroke="#7199BA"/>
-
-            <rect x="316" y="175" width="73" height="74"
-                  rx="12" fill="#67C3ED"/>
-
-            <rect x="326" y="83" width="53" height="28"
-                  rx="5" fill="#004BAD"/>
-
-            <ellipse cx="490" cy="249" rx="47" ry="13"
-                     fill="white" stroke="#7199BA"/>
-
-            <ellipse cx="490" cy="245" rx="29" ry="7"
-                     fill="${type==="chemistry"?"#267DC8":"#ECF3FA"}"/>
-
-            <g transform="rotate(20 490 150)">
-
-                <rect x="484" y="105" width="12" height="95"
-                      rx="6" fill="white" stroke="#7199BA"/>
-
-                <ellipse cx="490" cy="96" rx="16" ry="24"
-                         fill="#004BAD"/>
-
-            </g>
-
-            <path d="M470 212Q458 229 470 234
-                Q482 229 470 212Z"
-                fill="#2F95CA"/>
-
-        `;
-
-    }
-
-    return `
-
-        <svg viewBox="0 0 640 360"
-             role="img"
-             aria-label="Illustration de présentation">
-
-            <rect width="640" height="360"
-
-                fill="${["excel","chart","planning"].includes(type)
-
-                    ?"#DFF3E7":"#D4EBFC"}"/>
-
-            ${content}
-
-        </svg>
-
-    `;
-
-}
-
-function renderMedia(element,slide){
-
-    element.replaceChildren();
-
-    const video=mediaURL(slide.video);
-
-    const image=mediaURL(slide.image);
-
-    if(video){
-
-        const player=document.createElement("video");
-
-        player.controls=true;
-
-        player.playsInline=true;
-
-        player.preload="metadata";
-
-        player.src=video;
-
-        player.addEventListener("play",stopGallery);
-
-        player.onerror=()=>{
-
-            if(element.contains(player)){
-
-                element.innerHTML=artwork(slide.visual);
-
-            }
-
-        };
-
-        element.append(player);
-
-    }else if(image){
-
-        const img=document.createElement("img");
-
-        img.src=image;
-
-        img.alt=slide.title||"Aperçu du produit";
-
-        img.onerror=()=>{
-
-            if(element.contains(img)){
-
-                element.innerHTML=artwork(slide.visual);
-
-            }
-
-        };
-
-        element.append(img);
-
-    }else{
-
-        element.innerHTML=artwork(slide.visual);
-
-    }
-
-}
-
-/* ==========================================
-   11 — CARTES DES PRODUITS
-========================================== */
-
-function commerceConfigured(){
-
-    return !!db&&CONFIG.commerceEnabled===true;
-
-}
-
-function isPublished(resource){
-
-    return commerceConfigured()&&resource.published===true;
-
-}
-
-function hasActiveSubscription(){
-
-    const sub=accountStatus?.subscription;
-
-    const expiry=Date.parse(sub?.expiresAt);
-
-    return !!session &&
-
-        sub?.active===true &&
-
-        Number.isFinite(expiry) &&
-
-        expiry>Date.now();
-
-}
-
-function resourceCard(resource){
-
-    const card=document.createElement("article");
-
-    card.className="card resource-card";
-
-    const saved=favorites.has(resource.id);
-
-    const available=isPublished(resource);
-
-    card.innerHTML=`
-
-        <div class="resource-visual">
-
-            <button class="cover"
-                    aria-label="Voir le produit"></button>
-
-            <span class="resource-tag">
-
-                ${resource.type==="simulation"
-
-                    ?"KENZLAB · PACK":"KENZEXCEL"}
-
-            </span>
-
-            <button class="btn heart ${saved?"saved":""}"
-                    aria-label="Favori"
-                    aria-pressed="${saved}">
-
-                ${saved?"♥":"♡"}
-
-            </button>
-
-        </div>
-
-        <div class="resource-content">
-
-            <span class="reference">
-
-                ${esc(resource.reference)}
-
-            </span>
-
-            <h3>${esc(resource.title)}</h3>
-
-            <span class="label">
-
-                ${esc(resource.category)}
-
-            </span>
-
-            <div class="resource-meta">
-
-                <span>${esc(resource.level)}</span>
-                <span>${esc(resource.semester)}</span>
-                <span>${esc(resource.subject)}</span>
-
-            </div>
-
-            <p>${esc(resource.description)}</p>
-
-            <div class="row">
-
-                <span class="badge premium">🔒 PREMIUM</span>
-
-                <span class="badge">${esc(resource.format)}</span>
-
-                ${resource.activities.length?`
-
-                    <span class="badge">
-
-                        ${resource.activities.length} modules
-
-                    </span>
-
-                `:""}
-
-            </div>
-
-            <p class="resource-status">
-
-                ${esc(available
-
-                    ?"Disponible pour les abonnés"
-
-                    :resource.status)}
-
-            </p>
-
-            <div class="resource-bottom">
-
-                <button class="btn full preview-btn">
-
-                    ▣ Voir le diaporama
+                    ${CATEGORIES[c]}
 
                 </button>
 
-                <button class="btn primary full access-btn"
-                        style="margin-top:8px">
+                <div class="level-list"
+                     style="padding:0 10px">
 
-                    ${available
+                    ${levels.map(l=>`
 
-                        ?hasActiveSubscription()
+                        <button class="btn"
+                                data-go="kenzlab"
+                                data-cat="${c}"
+                                data-level="${l}">
 
-                            ?"↓ Télécharger"
+                            ${l}
 
-                            :"Obtenir l'accès Premium"
+                        </button>
 
-                        :"Découvrir le contenu"}
+                    `).join("")}
 
-                </button>
+                </div>
 
-            </div>
+            `;
 
-        </div>
+            $("menuLevels").append(group);
 
-    `;
+            const card=document.createElement("article");
 
-    renderMedia(card.querySelector(".cover"),{
+            card.className="card";
 
-        image:resource.cover,
+            card.innerHTML=`
 
-        visual:resource.visual,
+                <span class="eyebrow">
 
-        title:resource.title
+                    Physique-Chimie
 
-    });
+                </span>
 
-    card.querySelector(".cover").onclick=()=>
-
-        showProduct(resource.id);
-
-    card.querySelector(".heart").onclick=()=>
-
-        toggleFavorite(resource.id);
-
-    card.querySelector(".preview-btn").onclick=()=>
-
-        showProduct(resource.id);
-
-    card.querySelector(".access-btn").onclick=()=>
-
-        available
-
-        ?requestDownload(resource.id)
-
-        :showProduct(resource.id);
-
-    return card;
-
-}
-
-function renderGrid(id,list){
-
-    const element=$(id);
-
-    element.replaceChildren();
-
-    list.forEach(resource=>{
-
-        element.append(resourceCard(resource));
-
-    });
-
-    if(!list.length){
-
-        element.innerHTML=`
-
-            <div class="empty">
-
-                <h3>Aucune ressource trouvée</h3>
+                <h2>${CATEGORIES[c]}</h2>
 
                 <p>
 
-                    Modifiez les filtres ou explorez
-                    un autre niveau scolaire.
+                    Choisissez votre niveau scolaire.
+
+                </p>
+
+                <div class="level-list">
+
+                    ${levels.map(l=>`
+
+                        <button class="btn primary"
+                                data-go="kenzlab"
+                                data-cat="${c}"
+                                data-level="${l}">
+
+                            ${l}
+
+                        </button>
+
+                    `).join("")}
+
+                </div>
+
+            `;
+
+            $("levelCards").append(card);
+
+        });
+
+}
+
+/* =========================================
+   11 — GESTION DES RESSOURCES
+
+   Fonctionne automatiquement avec tous
+   les nouveaux cours du catalogue.
+========================================= */
+
+function isPublic(r){
+
+    return r.access==="public";
+
+}
+
+function simPath(r){
+
+    return isPublic(r)
+
+        ?localPath(r.simulation,".html")
+
+        :"";
+
+}
+
+function excelPath(r){
+
+    return isPublic(r)
+
+        ?localPath(r.file,".xlsx")
+
+        :"";
+
+}
+
+function videosFor(r){
+
+    if(
+
+        !isPublic(r) ||
+
+        !Array.isArray(r.videos)
+
+    ){
+
+        return [];
+
+    }
+
+    return r.videos
+
+        .filter(v=>
+
+            Array.isArray(v) &&
+
+            typeof v[0]==="string" &&
+
+            typeof v[1]==="string"
+
+        )
+
+        .map(([title,file])=>({
+
+            title,
+
+            file,
+
+            url:localPath(
+
+                (r.videoFolder||"")+file,
+
+                ".mp4"
+
+            )
+
+        }))
+
+        .filter(v=>v.url);
+
+}
+
+/* =========================================
+   12 — CARTES DES COURS
+========================================= */
+
+function renderCards(){
+
+    const c=$("category").value;
+
+    const l=$("level").value;
+
+    const s=$("semester").value;
+
+    const d=$("subject").value;
+
+    const words=norm(
+
+        $("query").value
+
+    ).split(/\s+/).filter(Boolean);
+
+    let items=resources.filter(r=>
+
+        (!kind||r.type===kind) &&
+
+        (!c||r.category===c) &&
+
+        (!l||r.level===l) &&
+
+        (!s||r.semester===s) &&
+
+        (!d||r.subject===d) &&
+
+        (!onlyFavorites||favorites.has(r.id)) &&
+
+        (!newsOnly||isPublic(r)) &&
+
+        words.every(w=>norm([
+
+            r.title,
+
+            r.id,
+
+            r.description,
+
+            r.level,
+
+            r.subject,
+
+            CATEGORIES[r.category],
+
+            ...(r.videos||[]).map(v=>v[0])
+
+        ].join(" ")).includes(w))
+
+    );
+
+    items.sort((a,b)=>
+
+        String(b.date||"").localeCompare(
+
+            String(a.date||"")
+
+        )
+
+    );
+
+    $("count").textContent=
+
+        items.length+" ressource(s)";
+
+    $("favCount").textContent=favorites.size;
+
+    $("favFilter").textContent=
+
+        onlyFavorites?"♥ Mes favoris":"♡ Mes favoris";
+
+    $("favFilter").setAttribute(
+
+        "aria-pressed",
+
+        String(onlyFavorites)
+
+    );
+
+    $("catalogueError").hidden=catalogOK;
+
+    $("quickLevels").replaceChildren();
+
+    if(kind==="lab"){
+
+        (
+
+            LEVELS[c]||
+
+            ["1AC","2AC","3AC","TC","1BAC","2BAC"]
+
+        ).forEach(level=>{
+
+            const b=document.createElement("button");
+
+            b.className=
+
+                "btn"+(l===level?" primary":"");
+
+            b.textContent=level;
+
+            b.onclick=()=>{
+
+                if(
+
+                    [...$("level").options]
+
+                    .some(o=>o.value===level)
+
+                ){
+
+                    $("level").value=level;
+
+                    renderCards();
+
+                }
+
+            };
+
+            $("quickLevels").append(b);
+
+        });
+
+    }
+
+    $("cards").replaceChildren();
+
+    if(!items.length){
+
+        $("cards").innerHTML=`
+
+            <div class="empty">
+
+                <h3>
+
+                    Aucune ressource pour le moment
+
+                </h3>
+
+                <p>
+
+                    Les prochains chapitres
+                    seront ajoutés progressivement.
 
                 </p>
 
@@ -5370,269 +2789,504 @@ function renderGrid(id,list){
 
         `;
 
+        return;
+
     }
 
-}
+    items.forEach(r=>{
 
-/* ==========================================
-   12 — DIAPORAMA DES PRODUITS
-========================================== */
+        const e=escapeHTML;
 
-function productSlides(){
+        const vs=videosFor(r);
 
-    if(!currentProduct)return [];
+        const lab=simPath(r);
 
-    return currentProduct.gallery?.length
+        const excel=excelPath(r);
 
-        ?currentProduct.gallery
+        const saved=favorites.has(r.id);
 
-        :[{
+        const card=document.createElement("article");
 
-            title:currentProduct.title,
+        card.className="card resource";
 
-            description:currentProduct.description,
+        card.innerHTML=`
 
-            visual:currentProduct.visual
+            <div class="cover
+                ${r.type==="excel"?"excel":""}">
 
-        }];
+                <div style="text-align:center">
 
-}
+                    <div class="cover-symbol">
 
-function showProduct(id){
+                        ${r.type==="excel"?"▥":"⚗"}
 
-    const resource=resources.find(item=>item.id===id);
+                    </div>
 
-    if(!resource)return;
+                    <div class="cover-word">
 
-    stopGallery();
+                        ${r.type==="excel"
 
-    currentProduct=resource;
+                            ?"KenzExcel":"KenzLab"}
 
-    galleryIndex=0;
+                    </div>
 
-    $("productReference").textContent=
+                </div>
 
-        resource.reference+" · "+resource.category;
+                <span class="tag cover-label">
 
-    $("productTitle").textContent=resource.title;
+                    ${e(r.id)}
 
-    $("productDescription").textContent=resource.description;
+                </span>
 
-    $("productMeta").innerHTML=[
+                <button class="btn heart"
+                        aria-label="Favori"
+                        aria-pressed="${saved}">
 
-        resource.level,
+                    ${saved?"♥":"♡"}
 
-        resource.semester,
-
-        resource.subject,
-
-        resource.format,
-
-        resource.version,
-
-        "Premium"
-
-    ].map(value=>`
-
-        <span class="badge">${esc(value)}</span>
-
-    `).join("");
-
-    $("activitiesTitle").hidden=!resource.activities.length;
-
-    $("productActivities").innerHTML=
-
-        resource.activities.map((activity,i)=>`
-
-            <div class="activity">
-
-                <span>${String(i+1).padStart(2,"0")}</span>
-
-                <span>${esc(activity)}</span>
+                </button>
 
             </div>
 
-        `).join("");
+            <div class="body">
 
-    $("productFeatures").innerHTML=
+                <div class="row">
 
-        resource.features.map(feature=>`
+                    <span class="tag">
 
-            <p class="small">✓ ${esc(feature)}</p>
+                        ${e(r.level)}
 
-        `).join("");
+                    </span>
 
-    const available=isPublished(resource);
+                    <span class="tag">
 
-    $("productNotice").textContent=
+                        ${e(r.semester)}
 
-        available
+                    </span>
 
-        ?"Cette ressource est disponible pour les abonnés."
+                    <span class="tag">
 
-        :resource.status+
+                        ${e(r.subject)}
 
-        ". Les illustrations sont des aperçus provisoires.";
+                    </span>
 
-    $("productAction").disabled=!available;
+                </div>
 
-    $("productAction").textContent=
+                <h3 style="margin:14px 0 8px">
 
-        available
+                    ${e(r.title)}
 
-        ?hasActiveSubscription()
+                </h3>
 
-            ?"↓ Télécharger"
+                <p>
 
-            :"Obtenir l'accès Premium"
+                    ${e(CATEGORIES[r.category]||r.category)}
 
-        :"Ressource en développement";
+                    ·
 
-    $("productAction").onclick=()=>{
+                    ${e(r.description)}
 
-        closeDialog("productDialog");
+                </p>
 
-        requestDownload(resource.id);
+                <div class="status">
 
-    };
+                    ${lab||excel||vs.length
 
-    showDialog("productDialog");
+                        ?"Accès public"
 
-    renderGallery();
+                        :r.access==="premium"
 
-}
+                            ?"Premium — à venir"
 
-function renderGallery(){
+                            :"En préparation"}
 
-    const slides=productSlides();
+                    ${vs.length
 
-    if(!slides.length)return;
+                        ?" · "+vs.length+" vidéos MP4"
 
-    const slide=slides[galleryIndex];
+                        :""}
 
-    const media=$("galleryMedia");
+                </div>
 
-    media.classList.remove("animated");
+                <div class="actions"></div>
 
-    void media.offsetWidth;
+            </div>
 
-    media.classList.add("animated");
+        `;
 
-    renderMedia(media,slide);
+        const image=
 
-    const counter=document.createElement("span");
+            localPath(r.cover,".webp")||
 
-    counter.className="gallery-counter";
+            localPath(r.cover,".png")||
 
-    counter.textContent=(galleryIndex+1)+" / "+slides.length;
+            localPath(r.cover,".jpg");
 
-    media.append(counter);
+        if(image){
 
-    $("galleryCaption").innerHTML=`
+            const img=document.createElement("img");
 
-        <h3>${esc(slide.title)}</h3>
+            img.src=image;
 
-        <p>${esc(slide.description)}</p>
+            img.alt="Aperçu du laboratoire";
 
-    `;
+            img.onerror=()=>img.remove();
 
-    $("galleryDots").replaceChildren();
+            card.querySelector(".cover").prepend(img);
 
-    slides.forEach((item,index)=>{
+        }
 
-        const button=document.createElement("button");
+        card.querySelector(".heart").onclick=()=>{
 
-        button.className=
+            favorites.has(r.id)
 
-            "dot"+(index===galleryIndex?" active":"");
+                ?favorites.delete(r.id)
 
-        button.setAttribute(
+                :favorites.add(r.id);
 
-            "aria-label",
+            save(
 
-            "Diapositive "+(index+1)
+                "physikenz_v8_favorites",
 
-        );
+                [...favorites]
 
-        button.setAttribute(
+            );
 
-            "aria-current",
-
-            String(index===galleryIndex)
-
-        );
-
-        button.onclick=()=>{
-
-            galleryIndex=index;
-
-            renderGallery();
+            renderCards();
 
         };
 
-        $("galleryDots").append(button);
+        const a=card.querySelector(".actions");
+
+        function action(text,fn,primary=false){
+
+            const b=document.createElement("button");
+
+            b.className=
+
+                "btn full"+(primary?" primary":"");
+
+            b.textContent=text;
+
+            b.onclick=fn;
+
+            a.append(b);
+
+        }
+
+        if(lab){
+
+            action(
+
+                "▶ Ouvrir le laboratoire",
+
+                ()=>openViewer(r,false),
+
+                true
+
+            );
+
+        }
+
+        if(vs.length){
+
+            action(
+
+                "▣ Voir les vidéos / Télécharger MP4",
+
+                ()=>openViewer(r,true)
+
+            );
+
+        }
+
+        if(excel){
+
+            const link=document.createElement("a");
+
+            link.className="btn primary full";
+
+            link.href=excel;
+
+            link.download="";
+
+            link.textContent="↓ Télécharger XLSX";
+
+            a.append(link);
+
+        }
+
+        if(!lab&&!excel&&!vs.length){
+
+            action(
+
+                "En savoir plus",
+
+                ()=>info(
+
+                    r.title,
+
+                    "Cette ressource est en préparation. "+
+                    "Aucun paiement n’est demandé."
+
+                )
+
+            );
+
+        }
+
+        $("cards").append(card);
 
     });
 
 }
 
-function moveGallery(direction){
+/* =========================================
+   13 — OUVERTURE DU LABORATOIRE
 
-    const length=productSlides().length;
+   Aucune ouverture dans un nouvel onglet.
+   La simulation reste dans PhysiKenz.
+========================================= */
 
-    if(!length)return;
+function openViewer(r,video=false){
 
-    galleryIndex=
+    if(!isPublic(r))return;
 
-        (galleryIndex+direction+length)%length;
+    active=r;
 
-    renderGallery();
+    const vs=videosFor(r);
+
+    $("viewerTitle").textContent=r.title;
+
+    $("viewerRef").textContent=
+
+        r.id+" · "+r.level;
+
+    $("videoSelect").replaceChildren(
+
+        ...vs.map((v,i)=>
+
+            new Option(v.title,String(i))
+
+        )
+
+    );
+
+    $("videoSelect").disabled=!vs.length;
+
+    $("videoTab").disabled=!vs.length;
+
+    $("simulationTab").disabled=!simPath(r);
+
+    $("prevVideo").disabled=
+
+        $("nextVideo").disabled=vs.length<2;
+
+    $("download").hidden=!vs.length;
+
+    $("labFrame").src=
+
+        simPath(r)||"about:blank";
+
+    $("viewer").showModal();
+
+    home.pause();
+
+    setViewerMode(
+
+        video||!simPath(r)
+
+    );
+
+    updateVideo();
 
 }
 
-function stopGallery(){
+/* =========================================
+   14 — MODE SIMULATION / MODE VIDÉO
+========================================= */
 
-    clearInterval(galleryTimer);
+function setViewerMode(video){
 
-    galleryTimer=null;
+    videoMode=video;
 
-    $("galleryAuto").textContent="▶ Auto";
+    $("labFrame").hidden=video;
+
+    $("labVideo").hidden=!video;
+
+    $("simulationTab").classList.toggle(
+
+        "primary",
+
+        !video
+
+    );
+
+    $("videoTab").classList.toggle(
+
+        "primary",
+
+        video
+
+    );
+
+    $("simulationTab").setAttribute(
+
+        "aria-pressed",
+
+        String(!video)
+
+    );
+
+    $("videoTab").setAttribute(
+
+        "aria-pressed",
+
+        String(video)
+
+    );
+
+    $("mediaMessage").hidden=true;
+
+    if(video){
+
+        updateVideo();
+
+    }else{
+
+        $("labVideo").pause();
+
+    }
 
 }
 
-function toggleGallery(){
+/* =========================================
+   15 — VIDÉOS MP4 INDIVIDUELLES
 
-    if(galleryTimer){
+   Chaque expérience possède sa propre vidéo.
+   Aucun bouton de téléchargement HTML.
+========================================= */
 
-        stopGallery();
+function updateVideo(){
+
+    const vs=active
+
+        ?videosFor(active)
+
+        :[];
+
+    const item=vs[
+
+        Number($("videoSelect").value)
+
+    ];
+
+    if(!item){
+
+        $("download").removeAttribute("href");
+
+        $("download").hidden=true;
+
+        $("viewerNote").textContent=
+
+            "Aucune vidéo disponible pour cette ressource.";
 
         return;
 
     }
 
-    if(productSlides().length<2)return;
+    $("download").hidden=false;
 
-    $("galleryAuto").textContent="Ⅱ Pause";
+    $("download").href=item.url;
 
-    galleryTimer=setInterval(()=>{
+    $("download").download=item.file;
 
-        if(!$("productDialog").open||document.hidden)return;
+    $("viewerNote").textContent=
 
-        if($("galleryMedia").querySelector("video")){
+        `${Number($("videoSelect").value)+1}`+
 
-            stopGallery();
+        ` / ${vs.length} — ${item.title} · MP4`;
 
-            return;
+    if(
 
-        }
+        videoMode &&
 
-        moveGallery(1);
+        $("labVideo").src!==item.url
 
-    },4500);
+    ){
+
+        $("mediaMessage").hidden=true;
+
+        $("labVideo").src=item.url;
+
+        $("labVideo").load();
+
+    }
 
 }
 
-async function fullscreenGallery(){
+function shiftVideo(delta){
+
+    const n=$("videoSelect").options.length;
+
+    if(n){
+
+        $("videoSelect").selectedIndex=
+
+            (
+
+                $("videoSelect").selectedIndex+
+
+                delta+n
+
+            )%n;
+
+        updateVideo();
+
+    }
+
+}
+
+$("videoSelect").onchange=updateVideo;
+
+$("prevVideo").onclick=()=>shiftVideo(-1);
+
+$("nextVideo").onclick=()=>shiftVideo(1);
+
+$("simulationTab").onclick=()=>
+
+    setViewerMode(false);
+
+$("videoTab").onclick=()=>
+
+    setViewerMode(true);
+
+$("labVideo").onerror=()=>{
+
+    if(videoMode&&active){
+
+        $("mediaMessage").textContent=
+
+            "Vidéo indisponible. "+
+            "Vérifiez le fichier MP4 dans GitHub.";
+
+        $("mediaMessage").hidden=false;
+
+    }
+
+};
+
+/* =========================================
+   16 — PLEIN ÉCRAN
+========================================= */
+
+$("viewerClose").onclick=()=>{
+
+    $("viewer").close();
+
+};
+
+$("fullscreen").onclick=async()=>{
 
     try{
 
@@ -5642,2136 +3296,286 @@ async function fullscreenGallery(){
 
         }else{
 
-            await $("productGallery").requestFullscreen();
+            await $("viewer").requestFullscreen();
 
         }
 
     }catch{
 
-        toast("Le plein écran n'est pas disponible.");
+        toast(
+
+            "Plein écran indisponible sur ce navigateur."
+
+        );
 
     }
 
-}
+};
 
-$("productDialog").addEventListener("close",()=>{
+$("viewer").addEventListener("close",()=>{
 
-    if($("productDialog").open)return;
+    if($("viewer").open)return;
 
-    stopGallery();
+    if(
 
-    $("galleryMedia").replaceChildren();
+        document.fullscreenElement===$("viewer")
 
-    if(document.fullscreenElement===$("productGallery")){
+    ){
 
         document.exitFullscreen().catch(()=>{});
 
     }
 
+    active=null;
+
+    $("labFrame").src="about:blank";
+
+    $("labVideo").pause();
+
+    $("labVideo").removeAttribute("src");
+
+    $("labVideo").load();
+
+    $("download").removeAttribute("href");
+
+    $("mediaMessage").hidden=true;
+
+    syncVideo();
+
 });
 
-$("productDialog").addEventListener("keydown",event=>{
+/* =========================================
+   17 — ÉVÉNEMENTS DE NAVIGATION
+========================================= */
 
-    if(["INPUT","SELECT","VIDEO"].includes(event.target.tagName)){
+$("menuOpen").onclick=()=>{
+
+    $("menu").showModal();
+
+    home.pause();
+
+};
+
+$("menu").addEventListener(
+
+    "close",
+
+    syncVideo
+
+);
+
+$("info").addEventListener(
+
+    "close",
+
+    syncVideo
+
+);
+
+document.addEventListener("click",event=>{
+
+    const brand=event.target.closest("a.brand");
+
+    if(brand){
+
+        event.preventDefault();
+
+        go("accueil");
 
         return;
 
     }
 
-    if(event.key==="ArrowRight"){
+    const target=event.target.closest(
 
-        event.preventDefault();
-
-        moveGallery(1);
-
-    }
-
-    if(event.key==="ArrowLeft"){
-
-        event.preventDefault();
-
-        moveGallery(-1);
-
-    }
-
-});
-
-/* ==========================================
-   13 — RECHERCHE ET FILTRES
-========================================== */
-
-function sortedResources(){
-
-    return [...resources].sort((a,b)=>
-
-        b.date.localeCompare(a.date)||
-
-        Number(b.featured===true)-Number(a.featured===true)||
-
-        b.id-a.id
+        "[data-go],[data-close],[data-account]"
 
     );
 
-}
+    if(!target)return;
 
-function matches(resource,query){
+    if(target.dataset.go){
 
-    const text=normalize([
+        go(
 
-        resource.title,
+            target.dataset.go,
 
-        resource.chapter,
+            target.dataset.cat||"",
 
-        resource.category,
+            target.dataset.level||""
 
-        resource.level,
+        );
 
-        resource.subject,
+    }else if(target.dataset.close){
 
-        resource.reference,
+        $(target.dataset.close).close();
 
-        resource.description,
+    }else if(target.dataset.account){
 
-        resource.keywords,
+        info(
 
-        resource.activities.join(" ")
+            target.dataset.account,
 
-    ].join(" "));
-
-    return normalize(query)
-
-        .split(/\s+/)
-
-        .filter(Boolean)
-
-        .every(word=>text.includes(word));
-
-}
-
-function setType(type){
-
-    selectedType=type;
-
-    $$(".tab").forEach(button=>{
-
-        const active=button.dataset.type===type;
-
-        button.classList.toggle("active",active);
-
-        button.setAttribute("aria-pressed",String(active));
-
-    });
-
-    $("catalogueTitle").textContent=
-
-        type==="simulation"
-
-        ?"KenzLab — Laboratoires scientifiques"
-
-        :type==="excel"
-
-            ?"KenzExcel — Outils pédagogiques"
-
-            :"Bibliothèque PhysiKenz";
-
-    $("excelPreview").hidden=type!=="excel";
-
-    renderCatalogue();
-
-}
-
-function renderCatalogue(){
-
-    const list=sortedResources().filter(resource=>{
-
-        const status=$("statusFilter").value;
-
-        return matches(resource,$("catalogueSearch").value)&&
-
-            (!selectedType||resource.type===selectedType)&&
-
-            (!$("categoryFilter").value||
-
-                resource.category===$("categoryFilter").value)&&
-
-            (!$("levelFilter").value||
-
-                resource.level===$("levelFilter").value)&&
-
-            (!$("semesterFilter").value||
-
-                resource.semester===$("semesterFilter").value)&&
-
-            (!$("subjectFilter").value||
-
-                resource.subject===$("subjectFilter").value)&&
-
-            (!favoritesOnly||favorites.has(resource.id))&&
-
-            (!status||
-
-                (status==="available"&&isPublished(resource))||
-
-                (status==="development"&&!isPublished(resource)));
-
-    });
-
-    if($("sortFilter").value==="az"){
-
-        list.sort((a,b)=>a.title.localeCompare(b.title,"fr"));
-
-    }
-
-    if($("sortFilter").value==="level"){
-
-        list.sort((a,b)=>
-
-            allLevels.indexOf(a.level)-allLevels.indexOf(b.level)
+            "Le service des comptes et des abonnements "+
+            "est en préparation. Les laboratoires publics "+
+            "restent accessibles sans inscription."
 
         );
 
     }
 
-    renderGrid("resourcesGrid",list);
+});
 
-    $("resultCount").textContent=
+/* =========================================
+   18 — RECHERCHE
+========================================= */
 
-        list.length+" ressource(s)";
+$("searchForm").onsubmit=e=>{
 
-    $("favoriteCount").textContent=favorites.size;
+    e.preventDefault();
 
-    $("favoriteFilter").textContent=
+    go(
 
-        favoritesOnly?"♥ Mes favoris":"♡ Mes favoris";
+        "bibliotheque",
 
-    $("favoriteFilter").setAttribute(
+        "",
 
-        "aria-pressed",
+        "",
 
-        String(favoritesOnly)
+        $("globalSearch").value.trim()
 
     );
 
-}
-
-function resetFilters(){
-
-    [
-
-        "catalogueSearch",
-
-        "categoryFilter",
-
-        "semesterFilter",
-
-        "subjectFilter",
-
-        "statusFilter"
-
-    ].forEach(id=>$(id).value="");
-
-    $("sortFilter").value="recent";
-
-    fillLevels("levelFilter");
-
-    favoritesOnly=false;
-
-    setType("");
-
-}
-
-function browseType(type,updateHash=true){
-
-    resetFilters();
-
-    setType(type);
-
-    showPage("bibliotheque",updateHash);
-
-}
-
-function browseCategory(category){
-
-    resetFilters();
-
-    $("categoryFilter").value=category;
-
-    fillLevels("levelFilter",category);
-
-    setType("simulation");
-
-    showPage("bibliotheque");
-
-}
-
-function browseLevel(category,level){
-
-    browseCategory(category);
-
-    $("levelFilter").value=level;
-
-    renderCatalogue();
-
-}
-
-$("categoryFilter").onchange=()=>{
-
-    fillLevels("levelFilter",$("categoryFilter").value);
-
-    renderCatalogue();
-
 };
 
-$("catalogueSearch").oninput=renderCatalogue;
+$("category").onchange=()=>{
+
+    fillLevels($("category").value);
+
+    renderCards();
+
+};
 
 [
 
-    "levelFilter",
+    "level",
 
-    "semesterFilter",
+    "semester",
 
-    "subjectFilter",
+    "subject"
 
-    "statusFilter",
+].forEach(id=>{
 
-    "sortFilter"
+    $(id).onchange=renderCards;
 
-].forEach(id=>$(id).onchange=renderCatalogue);
+});
 
-$("searchForm").onsubmit=event=>{
+$("query").oninput=renderCards;
 
-    event.preventDefault();
+$("reset").onclick=()=>{
 
     resetFilters();
 
-    $("catalogueSearch").value=
-
-        $("globalSearch").value.trim();
-
-    showPage("bibliotheque");
+    renderCards();
 
 };
 
-/* ==========================================
-   14 — NOUVEAUTÉS
-========================================== */
+$("favFilter").onclick=()=>{
 
-function newsItems(){
+    onlyFavorites=!onlyFavorites;
 
-    return sortedResources().filter(resource=>resource.prepared);
-
-}
-
-function renderNews(){
-
-    const list=newsItems();
-
-    if(!list.length){
-
-        renderGrid("newsGrid",[]);
-
-        return;
-
-    }
-
-    const count=Math.min(3,list.length);
-
-    const items=Array.from({length:count},(_,i)=>
-
-        list[(newsIndex+i)%list.length]
-
-    );
-
-    renderGrid("newsGrid",items);
-
-}
-
-function moveNews(direction){
-
-    const length=newsItems().length;
-
-    if(!length)return;
-
-    newsIndex=(newsIndex+direction+length)%length;
-
-    renderNews();
-
-}
-
-/* ==========================================
-   15 — ESPACE CLIENT
-========================================== */
-
-const viewTitles={
-
-    dashboard:"Tableau de bord",
-
-    lab:"KenzLab",
-
-    excel:"KenzExcel",
-
-    favorites:"Mes favoris",
-
-    downloads:"Mes téléchargements",
-
-    profile:"Mon profil",
-
-    subscription:"Mon abonnement"
+    renderCards();
 
 };
 
-function enterWorkspace(view="dashboard"){
+/* =========================================
+   19 — INITIALISATION DES NIVEAUX
+========================================= */
 
-    if(recoveryMode){
+options(
 
-        showDialog("passwordDialog");
+    "category",
 
-        return;
+    Object.entries(CATEGORIES),
 
-    }
+    "Toutes les catégories"
 
-    if(!session){
+);
 
-        pendingView=view;
+fillLevels("");
 
-        openAuth("login");
+renderLevelMenus();
 
-        return;
+/* =========================================
+   20 — TARIFS PREMIUM
 
-    }
+   Paiements désactivés pendant
+   la phase de développement.
+========================================= */
 
-    closeDialogs();
+[
 
-    $("homeVideo").pause();
+    ["Mensuel",19,"1 mois"],
 
-    workspaceActive=true;
+    ["Trimestriel",49,"3 mois"],
 
-    $("publicSite").hidden=true;
+    ["Semestriel",79,"6 mois"],
 
-    $("workspace").hidden=false;
+    ["Annuel",129,"12 mois"]
 
-    navigate(view);
+].forEach(([name,price,duration])=>{
 
-}
+    const c=document.createElement("article");
 
-function navigate(view){
+    c.className="card price-card";
 
-    if(!session||recoveryMode){
+    c.innerHTML=`
 
-        openAuth("login");
+        <h3>${name}</h3>
 
-        return;
+        <strong>${price} DH</strong>
 
-    }
+        <p>
 
-    if(!Object.prototype.hasOwnProperty.call(viewTitles,view)){
+            ${duration} d’accès au catalogue publié
 
-        view="dashboard";
+        </p>
 
-    }
+        <button class="btn" disabled>
 
-    $$(".view").forEach(section=>{
+            Paiement bientôt disponible
 
-        section.hidden=section.id!=="view-"+view;
+        </button>
 
-    });
+    `;
 
-    $$(".nav-btn[data-view]").forEach(button=>{
-
-        button.classList.toggle(
-
-            "active",
-
-            button.dataset.view===view
-
-        );
-
-    });
-
-    $("workspaceTitle").textContent=viewTitles[view];
-
-    renderWorkspaceResources();
-
-    renderDashboard();
-
-    if(view==="profile")renderProfile();
-
-    if(view==="downloads")renderDownloads();
-
-    closeMenu();
-
-    window.scrollTo(0,0);
-
-}
-
-function openMenu(){
-
-    $("sidebar").classList.add("open");
-
-    $("overlay").hidden=false;
-
-}
-
-function closeMenu(){
-
-    $("sidebar").classList.remove("open");
-
-    $("overlay").hidden=true;
-
-}
-
-$$(".nav-btn[data-view]").forEach(button=>{
-
-    button.onclick=()=>navigate(button.dataset.view);
+    $("prices").append(c);
 
 });
 
-function renderWorkspaceResources(){
+/* =========================================
+   21 — DÉMARRAGE DU SITE
+========================================= */
 
-    const list=sortedResources();
+$("year").textContent=
 
-    renderGrid("workspaceLab",list.filter(resource=>
+    new Date().getFullYear();
 
-        resource.type==="simulation"&&
+$("favCount").textContent=
 
-        matches(resource,$("workSearch").value)&&
+    favorites.size;
 
-        (!$("workCategory").value||
+theme(
 
-            resource.category===$("workCategory").value)&&
+    read("physikenz_theme","light")
 
-        (!$("workLevel").value||
+);
 
-            resource.level===$("workLevel").value)&&
+initLogos();
 
-        (!$("workSemester").value||
+headerSize();
 
-            resource.semester===$("workSemester").value)
-
-    ));
-
-    renderGrid("workspaceExcel",list.filter(resource=>
-
-        resource.type==="excel"&&
-
-        matches(resource,$("workExcelSearch").value)
-
-    ));
-
-    renderGrid("workspaceFavorites",list.filter(resource=>
-
-        favorites.has(resource.id)
-
-    ));
-
-    renderGrid("dashboardResources",
-
-        list.filter(resource=>resource.prepared).slice(0,3)
-
-    );
-
-}
-
-$("workCategory").onchange=()=>{
-
-    fillLevels("workLevel",$("workCategory").value);
-
-    renderWorkspaceResources();
-
-};
-
-$("workLevel").onchange=renderWorkspaceResources;
-
-$("workSemester").onchange=renderWorkspaceResources;
-
-$("workSearch").oninput=renderWorkspaceResources;
-
-$("workExcelSearch").oninput=renderWorkspaceResources;
-
-function renderAllResources(){
-
-    renderCatalogue();
-
-    renderNews();
-
-    renderWorkspaceResources();
-
-    renderDashboard();
-
-}
-
-/* ==========================================
-   16 — AUTHENTIFICATION SUPABASE
-========================================== */
-
-function setAuthFields(){
-
-    const enabled=!!db&&!authBusy;
-
-    [
-
-        "authEmail",
-
-        "authPassword",
-
-        "authSubmit",
-
-        "forgotButton"
-
-    ].forEach(id=>$(id).disabled=!enabled);
-
-    $("authName").disabled=
-
-        !enabled||authMode!=="signup";
-
-    $("confirmPassword").disabled=
-
-        !enabled||authMode!=="signup";
-
-}
-
-function initAuth(){
-
-    try{
-
-        if(
-
-            httpsURL(CONFIG.supabaseUrl)&&
-
-            CONFIG.supabasePublicKey&&
-
-            window.supabase
-
-        ){
-
-            db=window.supabase.createClient(
-
-                CONFIG.supabaseUrl,
-
-                CONFIG.supabasePublicKey,
-
-                {
-
-                    auth:{
-
-                        persistSession:true,
-
-                        autoRefreshToken:true,
-
-                        detectSessionInUrl:true
-
-                    }
-
-                }
-
-            );
-
-        }
-
-    }catch(error){
-
-        db=null;
-
-        console.error(error);
-
-    }
-
-    setAuthFields();
-
-    $("authStatus").textContent=db
-
-        ?"Connectez-vous à votre compte."
-
-        :"Les comptes seront activés prochainement.";
-
-    if(!db)return;
-
-    db.auth.onAuthStateChange((event,newSession)=>{
-
-        setTimeout(()=>handleSession(event,newSession),0);
-
-    });
-
-}
-
-function switchAuth(mode){
-
-    authMode=mode;
-
-    const signup=mode==="signup";
-
-    $("authTitle").textContent=
-
-        signup?"Créer mon compte":"Bienvenue sur PhysiKenz";
-
-    $("nameGroup").hidden=!signup;
-
-    $("confirmGroup").hidden=!signup;
-
-    $("authName").required=signup;
-
-    $("confirmPassword").required=signup;
-
-    $("authPassword").minLength=signup?8:1;
-
-    $("authPassword").autocomplete=
-
-        signup?"new-password":"current-password";
-
-    $("forgotButton").hidden=signup;
-
-    $("loginTab").classList.toggle("active",!signup);
-
-    $("signupTab").classList.toggle("active",signup);
-
-    $("authSubmit").textContent=
-
-        signup?"Créer mon compte":"Se connecter";
-
-    $("authPassword").value="";
-
-    $("confirmPassword").value="";
-
-    $("authStatus").textContent=db
-
-        ?"Renseignez vos informations."
-
-        :"Le service sécurisé n'est pas encore configuré.";
-
-    setAuthFields();
-
-}
-
-function openAuth(mode){
-
-    if(recoveryMode){
-
-        showDialog("passwordDialog");
-
-        return;
-
-    }
-
-    if(session){
-
-        enterWorkspace("dashboard");
-
-        return;
-
-    }
-
-    switchAuth(mode);
-
-    showDialog("authDialog");
-
-}
-
-$("authForm").onsubmit=async event=>{
-
-    event.preventDefault();
-
-    if(!db||authBusy)return;
-
-    const signup=authMode==="signup";
-
-    const email=$("authEmail").value.trim();
-
-    const password=$("authPassword").value;
-
-    const name=$("authName").value.trim();
-
-    if(signup&&password!==$("confirmPassword").value){
-
-        $("authStatus").textContent=
-
-            "Les mots de passe ne correspondent pas.";
-
-        return;
-
-    }
-
-    if(signup&&(!name||password.length<8)){
-
-        $("authStatus").textContent=
-
-            "Nom et mot de passe de 8 caractères minimum requis.";
-
-        return;
-
-    }
-
-    authBusy=true;
-
-    setAuthFields();
-
-    $("authStatus").textContent="Connexion en cours...";
-
-    try{
-
-        const result=signup
-
-            ?await db.auth.signUp({
-
-                email,
-
-                password,
-
-                options:{
-
-                    data:{full_name:name},
-
-                    emailRedirectTo:
-
-                        location.origin+location.pathname
-
-                }
-
-            })
-
-            :await db.auth.signInWithPassword({
-
-                email,
-
-                password
-
-            });
-
-        if(result.error)throw result.error;
-
-        $("authPassword").value="";
-
-        $("confirmPassword").value="";
-
-        if(signup&&!result.data.session){
-
-            $("authStatus").textContent=
-
-                "Vérifiez votre boîte e-mail pour confirmer votre compte.";
-
-        }else{
-
-            closeDialog("authDialog");
-
-        }
-
-    }catch(error){
-
-        $("authStatus").textContent=error.message;
-
-    }finally{
-
-        authBusy=false;
-
-        setAuthFields();
-
-    }
-
-};
-
-async function handleSession(event,newSession){
-
-    const previous=session?.user?.id||null;
-
-    session=newSession||null;
-
-    const current=session?.user?.id||null;
-
-    if(previous!==current){
-
-        accountVersion++;
-
-        accountStatus=null;
-
-        loadFavorites();
-
-    }
-
-    $("guestActions").hidden=!!session;
-
-    $("menuGuestActions").hidden=!!session;
-
-    $("accountButton").hidden=!session;
-
-    renderAllResources();
-
-    renderDownloads();
-
-    if(!session){
-
-        recoveryMode=false;
-
-        $("secureLink").removeAttribute("href");
-
-        closeDialog("linkDialog");
-
-        if(workspaceActive){
-
-            showPage("accueil");
-
-        }
-
-        return;
-
-    }
-
-    renderProfile();
-
-    if(event==="PASSWORD_RECOVERY"){
-
-        recoveryMode=true;
-
-        showDialog("passwordDialog");
-
-        return;
-
-    }
-
-    if(recoveryMode)return;
-
-    if(event==="SIGNED_IN"&&previous!==current){
-
-        enterWorkspace(pendingView);
-
-        pendingView="dashboard";
-
-        if(pendingPlan){
-
-            const plan=pendingPlan;
-
-            pendingPlan=null;
-
-            choosePlan(plan);
-
-        }
-
-    }
-
-    if(event==="INITIAL_SESSION"||previous!==current){
-
-        await refreshAccount(false);
-
-    }
-
-}
-
-async function forgotPassword(){
-
-    if(!db)return;
-
-    const email=$("authEmail").value.trim();
-
-    if(!email||!$("authEmail").checkValidity()){
-
-        $("authStatus").textContent=
-
-            "Saisissez une adresse e-mail valide.";
-
-        return;
-
-    }
-
-    try{
-
-        const {error}=await db.auth.resetPasswordForEmail(
-
-            email,
-
-            {
-
-                redirectTo:location.origin+location.pathname
-
-            }
-
-        );
-
-        if(error)throw error;
-
-        $("authStatus").textContent=
-
-            "Si ce compte existe, un lien de réinitialisation sera envoyé.";
-
-    }catch(error){
-
-        $("authStatus").textContent=error.message;
-
-    }
-
-}
-
-$("passwordForm").onsubmit=async event=>{
-
-    event.preventDefault();
-
-    if(!db||!session||!recoveryMode)return;
-
-    try{
-
-        const {error}=await db.auth.updateUser({
-
-            password:$("newPassword").value
-
-        });
-
-        if(error)throw error;
-
-        recoveryMode=false;
-
-        $("newPassword").value="";
-
-        closeDialog("passwordDialog");
-
-        enterWorkspace("dashboard");
-
-        refreshAccount(false);
-
-        toast("Mot de passe modifié.");
-
-    }catch(error){
-
-        $("passwordStatus").textContent=error.message;
-
-    }
-
-};
-
-$("passwordDialog").addEventListener("cancel",event=>{
-
-    if(recoveryMode)event.preventDefault();
-
-});
-
-async function logout(){
-
-    if(!db)return;
-
-    try{
-
-        const {error}=await db.auth.signOut();
-
-        if(error)throw error;
-
-        session=null;
-
-        accountStatus=null;
-
-        accountVersion++;
-
-        recoveryMode=false;
-
-        pendingPlan=null;
-
-        pendingView="dashboard";
-
-        loadFavorites();
-
-        $("guestActions").hidden=false;
-
-        $("menuGuestActions").hidden=false;
-
-        $("accountButton").hidden=true;
-
-        $("secureLink").removeAttribute("href");
-
-        $("profileName").value="";
-
-        $("profileEmail").value="";
-
-        $("profileSchool").value="";
-
-        showPage("accueil");
-
-        renderAllResources();
-
-        renderDownloads();
-
-        toast("Vous êtes déconnecté.");
-
-    }catch(error){
-
-        toast(error.message);
-
-    }
-
-}
-
-/* ==========================================
-   17 — PROFIL ENSEIGNANT
-========================================== */
-
-function renderProfile(){
-
-    if(!session)return;
-
-    const user=session.user;
-
-    const metadata=user.user_metadata||{};
-
-    const name=String(metadata.full_name||"Professeur");
-
-    $("profileName").value=name;
-
-    $("profileEmail").value=user.email||"";
-
-    $("profileSchool").value=metadata.school||"";
-
-    $("profileCategory").value=
-
-        categories.includes(metadata.category)
-
-        ?metadata.category:categories[0];
-
-    $("sidebarName").textContent=name;
-
-    $("welcomeName").textContent=
-
-        "Bienvenue, "+name+".";
-
-}
-
-$("profileForm").onsubmit=async event=>{
-
-    event.preventDefault();
-
-    if(!session||!db)return;
-
-    const version=accountVersion;
-
-    try{
-
-        const {data,error}=await db.auth.updateUser({
-
-            data:{
-
-                full_name:$("profileName").value.trim(),
-
-                school:$("profileSchool").value.trim(),
-
-                category:$("profileCategory").value
-
-            }
-
-        });
-
-        if(error)throw error;
-
-        if(version!==accountVersion||!session)return;
-
-        session={...session,user:data.user};
-
-        renderProfile();
-
-        toast("Profil enregistré.");
-
-    }catch(error){
-
-        toast(error.message);
-
-    }
-
-};
-
-/* ==========================================
-   18 — BACKEND COMMERCIAL
-
-   Fonction serveur à créer : kenz-commerce
-
-   Actions attendues :
-   status, checkout, download.
-
-   Les droits d'accès, paiements et prix
-   doivent être vérifiés côté serveur.
-========================================== */
-
-async function commerce(action,payload={}){
-
-    if(!commerceConfigured()||!session||recoveryMode){
-
-        throw Error("Le service sécurisé n'est pas disponible.");
-
-    }
-
-    const {data,error}=await db.auth.getSession();
-
-    if(error||!data.session){
-
-        throw Error("Session expirée.");
-
-    }
-
-    const controller=new AbortController();
-
-    const timeout=setTimeout(()=>controller.abort(),30000);
-
-    try{
-
-        const response=await fetch(
-
-            CONFIG.supabaseUrl.replace(/\/+$/,"")+
-
-            "/functions/v1/"+CONFIG.commerceFunction,
-
-            {
-
-                method:"POST",
-
-                headers:{
-
-                    "Content-Type":"application/json",
-
-                    "apikey":CONFIG.supabasePublicKey,
-
-                    "Authorization":
-
-                        "Bearer "+data.session.access_token
-
-                },
-
-                body:JSON.stringify({action,...payload}),
-
-                signal:controller.signal
-
-            }
-
-        );
-
-        const result=await response.json().catch(()=>({}));
-
-        if(!response.ok){
-
-            throw Error(
-
-                typeof result.error==="string"
-
-                ?result.error
-
-                :"Service indisponible ("+response.status+")."
-
-            );
-
-        }
-
-        return result;
-
-    }finally{
-
-        clearTimeout(timeout);
-
-    }
-
-}
-
-async function refreshAccount(notify=true){
-
-    if(!session||recoveryMode)return;
-
-    if(!commerceConfigured()){
-
-        accountStatus=null;
-
-        renderAllResources();
-
-        renderDownloads();
-
-        if(notify){
-
-            toast("Le service d'abonnement n'est pas encore activé.");
-
-        }
-
-        return;
-
-    }
-
-    const version=accountVersion;
-
-    try{
-
-        const result=await commerce("status");
-
-        if(version!==accountVersion||!session)return;
-
-        accountStatus=result;
-
-        renderAllResources();
-
-        renderDownloads();
-
-        if(notify){
-
-            toast("Votre compte a été actualisé.");
-
-        }
-
-    }catch(error){
-
-        if(version!==accountVersion)return;
-
-        accountStatus=null;
-
-        renderAllResources();
-
-        renderDownloads();
-
-        if(notify)toast(error.message);
-
-    }
-
-}
-
-/* ==========================================
-   19 — TÉLÉCHARGEMENTS PROTÉGÉS
-========================================== */
-
-async function requestDownload(id){
-
-    const resource=resources.find(item=>item.id===id);
-
-    if(!resource)return;
-
-    if(!isPublished(resource)){
-
-        info(
-
-            resource.title,
-
-            "Cette ressource n'est pas encore publiée."
-
-        );
-
-        return;
-
-    }
-
-    if(!session){
-
-        openAuth("login");
-
-        return;
-
-    }
-
-    if(downloadBusy)return;
-
-    downloadBusy=true;
-
-    const version=accountVersion;
-
-    try{
-
-        await refreshAccount(false);
-
-        if(version!==accountVersion||!session)return;
-
-        if(!hasActiveSubscription()){
-
-            if(!accountStatus){
-
-                throw Error("Impossible de vérifier votre abonnement.");
-
-            }
-
-            showPage("tarifs");
-
-            toast("Un abonnement actif est nécessaire.");
-
-            return;
-
-        }
-
-        const result=await commerce("download",{
-
-            resourceId:resource.id
-
-        });
-
-        if(version!==accountVersion||!session)return;
-
-        const url=httpsURL(result.downloadUrl);
-
-        if(!url||
-
-            new URL(url).origin!==
-
-            new URL(CONFIG.supabaseUrl).origin){
-
-            throw Error("Lien de téléchargement non autorisé.");
-
-        }
-
-        showSecureLink(
-
-            resource.title,
-
-            "Votre lien temporaire est prêt. Utilisez-le avant expiration.",
-
-            url,
-
-            "↓ Télécharger le fichier"
-
-        );
-
-        refreshAccount(false);
-
-    }catch(error){
-
-        if(version===accountVersion){
-
-            info("Téléchargement impossible",error.message);
-
-        }
-
-    }finally{
-
-        downloadBusy=false;
-
-    }
-
-}
-
-function showSecureLink(title,description,url,label){
-
-    $("linkTitle").textContent=title;
-
-    $("linkDescription").textContent=description;
-
-    $("secureLink").href=url;
-
-    $("secureLink").textContent=label;
-
-    showDialog("linkDialog");
-
-}
-
-$("linkDialog").addEventListener("close",()=>{
-
-    if(!$("linkDialog").open){
-
-        $("secureLink").removeAttribute("href");
-
-    }
-
-});
-
-function renderDownloads(){
-
-    const container=$("downloadsList");
-
-    container.replaceChildren();
-
-    if(!session||!accountStatus){
-
-        container.innerHTML=`
-
-            <div class="empty">
-
-                <h3>Historique non disponible</h3>
-
-                <p>Votre compte doit être vérifié par le serveur.</p>
-
-            </div>
-
-        `;
-
-        return;
-
-    }
-
-    const downloads=Array.isArray(accountStatus.downloads)
-
-        ?accountStatus.downloads
-
-        :[];
-
-    downloads.forEach(item=>{
-
-        const resource=resources.find(
-
-            r=>r.id===Number(item.resourceId)
-
-        );
-
-        if(!resource)return;
-
-        const row=document.createElement("article");
-
-        row.className="download-row";
-
-        row.innerHTML=`
-
-            <div>
-
-                <h3>${esc(resource.title)}</h3>
-
-                <p>
-
-                    ${esc(resource.format)}
-
-                    · ${esc(formatDate(item.date))}
-
-                </p>
-
-            </div>
-
-            <button class="btn primary">
-
-                Télécharger à nouveau
-
-            </button>
-
-        `;
-
-        row.querySelector("button").onclick=()=>
-
-            requestDownload(resource.id);
-
-        container.append(row);
-
-    });
-
-    if(!container.children.length){
-
-        container.innerHTML=`
-
-            <div class="empty">
-
-                <h3>Aucun téléchargement enregistré</h3>
-
-                <p>Vos ressources apparaîtront ici.</p>
-
-            </div>
-
-        `;
-
-    }
-
-}
-
-/* ==========================================
-   20 — ABONNEMENTS ET PAIEMENTS
-========================================== */
-
-function renderPrices(){
-
-    $("pricingGrid").replaceChildren();
-
-    CONFIG.plans.filter(plan=>plan.id!=="launch")
-
-        .forEach(plan=>{
-
-            const card=document.createElement("article");
-
-            card.className=
-
-                "price-card"+(plan.featured?" featured":"");
-
-            card.innerHTML=`
-
-                <span class="badge">
-
-                    ${plan.featured
-
-                        ?"MEILLEURE VALEUR"
-
-                        :esc(plan.duration)}
-
-                </span>
-
-                <h3>${esc(plan.name)}</h3>
-
-                <div class="price">
-
-                    ${plan.price} <small>DH</small>
-
-                </div>
-
-                <p>${esc(plan.duration)} d'accès</p>
-
-                <ul>
-
-                    <li>✓ Laboratoires KenzLab publiés</li>
-
-                    <li>✓ Fichiers Excel publiés</li>
-
-                    <li>✓ Téléchargement des ressources</li>
-
-                    <li>✓ Nouveautés pendant l'abonnement</li>
-
-                    <li>✓ Espace personnel</li>
-
-                    <li>✓ Assistance PhysiKenz</li>
-
-                </ul>
-
-                <button class="btn ${plan.featured?"primary":"cyan"}">
-
-                    Choisir cette formule
-
-                </button>
-
-            `;
-
-            card.querySelector("button").onclick=()=>
-
-                choosePlan(plan.id);
-
-            $("pricingGrid").append(card);
-
-        });
-
-}
-
-function choosePlan(id){
-
-    const plan=CONFIG.plans.find(item=>item.id===id);
-
-    if(!plan)return;
-
-    if(!commerceConfigured()){
-
-        info(
-
-            "Abonnement "+plan.name,
-
-            plan.price+" DH — "+plan.duration+
-
-            "\n\nLes paiements ne sont pas encore ouverts."
-
-        );
-
-        return;
-
-    }
-
-    if(!resources.some(resource=>resource.published)){
-
-        info(
-
-            "Catalogue en préparation",
-
-            "Les abonnements seront ouverts après publication des ressources."
-
-        );
-
-        return;
-
-    }
-
-    if(!session){
-
-        pendingPlan=id;
-
-        openAuth("login");
-
-        return;
-
-    }
-
-    selectedPlan=plan;
-
-    $("paymentTitle").textContent=plan.name;
-
-    $("paymentPrice").textContent=plan.price+" DH";
-
-    $("paymentDuration").textContent=plan.duration+" d'accès.";
-
-    $("paymentStatus").textContent="";
-
-    $("paymentSubmit").disabled=false;
-
-    showDialog("paymentDialog");
-
-}
-
-async function startCheckout(){
-
-    if(!selectedPlan||!session||!commerceConfigured())return;
-
-    if(!CONFIG.checkoutOrigins.length){
-
-        $("paymentStatus").textContent=
-
-            "Le prestataire de paiement n'est pas configuré.";
-
-        return;
-
-    }
-
-    const version=accountVersion;
-
-    const planId=selectedPlan.id;
-
-    $("paymentSubmit").disabled=true;
-
-    $("paymentStatus").textContent=
-
-        "Préparation du paiement sécurisé...";
-
-    try{
-
-        const result=await commerce("checkout",{planId});
-
-        if(version!==accountVersion||!session)return;
-
-        const url=httpsURL(result.checkoutUrl);
-
-        if(!url||
-
-            !CONFIG.checkoutOrigins.includes(new URL(url).origin)){
-
-            throw Error("Lien de paiement non autorisé.");
-
-        }
-
-        showSecureLink(
-
-            "Paiement sécurisé",
-
-            "Votre abonnement sera activé après confirmation du paiement.",
-
-            url,
-
-            "Continuer vers le paiement"
-
-        );
-
-    }catch(error){
-
-        $("paymentStatus").textContent=error.message;
-
-    }finally{
-
-        $("paymentSubmit").disabled=false;
-
-    }
-
-}
-
-/* ==========================================
-   21 — TABLEAU DE BORD
-========================================== */
-
-function renderDashboard(){
-
-    $("labCount").textContent=
-
-        resources.filter(r=>r.type==="simulation").length;
-
-    $("excelCount").textContent=
-
-        resources.filter(r=>r.type==="excel").length;
-
-    $("personalFavorites").textContent=favorites.size;
-
-    $("downloadCount").textContent=
-
-        Array.isArray(accountStatus?.downloads)
-
-        ?accountStatus.downloads.length
-
-        :"—";
-
-    const active=hasActiveSubscription();
-
-    const subscription=accountStatus?.subscription;
-
-    const message=active
-
-        ?"Abonnement actif — "+String(subscription.planName||"Premium")
-
-        :accountStatus
-
-            ?"Aucun abonnement actif"
-
-            :"Abonnement non vérifié";
-
-    $("dashboardPlan").textContent=message;
-
-    $("subscriptionStatus").textContent=message;
-
-    $("sidebarPlan").textContent=
-
-        active?"Premium actif":"Accès non vérifié";
-
-    $("subscriptionExpiry").textContent=
-
-        active
-
-        ?"Expiration : "+formatDate(subscription.expiresAt)
-
-        :"Un abonnement valide est nécessaire pour télécharger.";
-
-}
-
-/* ==========================================
-   22 — WHATSAPP
-========================================== */
-
-function openWhatsApp(){
-
-    const number=CONFIG.whatsapp.replace(/\D/g,"");
-
-    if(!/^[1-9]\d{7,14}$/.test(number)){
-
-        info(
-
-            "Contact PhysiKenz",
-
-            CONFIG.contactEmail||
-
-            "Le numéro professionnel sera ajouté prochainement."
-
-        );
-
-        return;
-
-    }
-
-    window.open(
-
-        "https://wa.me/"+number+
-
-        "?text="+encodeURIComponent(
-
-            "Bonjour PhysiKenz, je souhaite avoir des informations sur vos ressources et abonnements."
-
-        ),
-
-        "_blank",
-
-        "noopener,noreferrer"
-
-    );
-
-}
-
-/* ==========================================
-   23 — CONFIDENTIALITÉ ET CONDITIONS
-========================================== */
-
-function showPrivacy(){
-
-    info(
-
-        "Confidentialité",
-
-        "Le thème et les favoris sont conservés dans votre navigateur.\n\n"+
-
-        "Les comptes seront gérés par Supabase lorsque le service sera configuré.\n\n"+
-
-        "PhysiKenz ne demande pas les données personnelles des élèves.\n\n"+
-
-        "Une politique définitive sera publiée avant l'ouverture commerciale."
-
-    );
-
-}
-
-function showTerms(){
-
-    info(
-
-        "Conditions d'utilisation",
-
-        "Projet de conditions :\n\n"+
-
-        "Les ressources PhysiKenz sont destinées à un usage pédagogique par l'abonné.\n\n"+
-
-        "La revente et la redistribution publique des fichiers ne sont pas autorisées.\n\n"+
-
-        "Les fichiers téléchargés restent sur l'appareil du client.\n\n"+
-
-        "Les conditions définitives de vente et de remboursement seront publiées avant l'ouverture des paiements."
-
-    );
-
-}
-
-/* ==========================================
-   24 — FAQ
-========================================== */
-
-function renderFAQ(){
-
-    const questions=[
-
-        [
-
-            "Qu'est-ce que PhysiKenz ?",
-
-            "Une plateforme spécialisée dans les laboratoires scientifiques interactifs et les outils Excel pédagogiques."
-
-        ],
-
-        [
-
-            "Qu'est-ce qu'un pack KenzLab ?",
-
-            "Un ensemble d'expériences et d'activités organisées autour d'un chapitre."
-
-        ],
-
-        [
-
-            "Comment sont classées les ressources ?",
-
-            "Par catégorie, niveau scolaire, discipline et semestre."
-
-        ],
-
-        [
-
-            "Puis-je voir les ressources avant de payer ?",
-
-            "Oui, les fiches descriptives et diaporamas sont publics."
-
-        ],
-
-        [
-
-            "Les simulations sont-elles gratuites ?",
-
-            "Les aperçus sont publics. Les fichiers complets publiés sont réservés aux abonnés."
-
-        ],
-
-        [
-
-            "Toutes les simulations sont-elles en 3D ?",
-
-            "Les versions 3D sont développées progressivement. Consultez la fiche de chaque laboratoire."
-
-        ],
-
-        [
-
-            "Puis-je utiliser les simulations sans Internet ?",
-
-            "Cela dépend du laboratoire. La compatibilité sera précisée après validation."
-
-        ],
-
-        [
-
-            "Que contient KenzExcel ?",
-
-            "Des modèles de gestion des notes, moyennes, absences, planification et statistiques."
-
-        ],
-
-        [
-
-            "Les paiements sont-ils disponibles ?",
-
-            commerceConfigured()
-
-                ?"Consultez les offres disponibles."
-
-                :"Les paiements sont encore en préparation."
-
-        ],
-
-        [
-
-            "PhysiKenz est-elle une plateforme officielle ?",
-
-            "Non. PhysiKenz est un projet éducatif indépendant."
-
-        ]
-
-    ];
-
-    $("faqContent").replaceChildren();
-
-    questions.forEach(([question,answer])=>{
-
-        const details=document.createElement("details");
-
-        const summary=document.createElement("summary");
-
-        const paragraph=document.createElement("p");
-
-        summary.textContent=question;
-
-        paragraph.textContent=answer;
-
-        details.append(summary,paragraph);
-
-        $("faqContent").append(details);
-
-    });
-
-}
-
-/* ==========================================
-   25 — INITIALISATION FINALE
-========================================== */
-
-$("year").textContent=new Date().getFullYear();
-
-applyTheme(read("physikenz_theme","light"));
-
-loadFavorites();
-
-fillLevels("levelFilter");
-
-fillLevels("workLevel");
-
-renderLevels();
-
-renderPrices();
-
-renderFAQ();
-
-renderAllResources();
-
-renderDownloads();
-
-handleRoute();
-
-initVideo();
-
-updateHeaderHeight();
-
-document.addEventListener("DOMContentLoaded",()=>{
-
-    initAuth();
-
-    renderAllResources();
-
-    renderFAQ();
-
-    if(commerceConfigured()){
-
-        $("paymentNotice").textContent=
-
-            "Votre accès sera activé après confirmation du paiement.";
-
-    }
-
-});
-
-document.addEventListener("keydown",event=>{
-
-    if(event.key==="Escape"){
-
-        closeMenu();
-
-    }
-
-});
-
-document.addEventListener("visibilitychange",()=>{
-
-    if(document.hidden){
-
-        $("homeVideo").pause();
-
-    }else{
-
-        resumeHomeVideo();
-
-        if(session&&commerceConfigured()){
-
-            refreshAccount(false);
-
-        }
-
-    }
-
-});
-
-</script>
-<script>
-
-const PUBLIC_LABS = {
-    101: "simulations/1ac/kenzlab-001-eau.html"
-};
-
-function openPublicLab(id){
-    if(PUBLIC_LABS[id]){
-        window.open(PUBLIC_LABS[id], "_blank", "noopener,noreferrer");
-    }
-}
-
-resources.forEach(resource => {
-    if(PUBLIC_LABS[resource.id]){
-        resource.status = "Disponible — Accès public";
-        resource.version = "Version 1.0";
-        resource.prepared = true;
-    }
-});
-
-const originalIsPublished = isPublished;
-
-isPublished = function(resource){
-    return Boolean(PUBLIC_LABS[resource.id])
-        || originalIsPublished(resource);
-};
-
-const originalDownload = requestDownload;
-
-requestDownload = function(id){
-    if(PUBLIC_LABS[id]){
-        openPublicLab(id);
-        return;
-    }
-    return originalDownload(id);
-};
-
-const originalResourceCard = resourceCard;
-
-resourceCard = function(resource){
-
-    const card = originalResourceCard(resource);
-
-    if(PUBLIC_LABS[resource.id]){
-
-        const button = card.querySelector(".access-btn");
-
-        if(button){
-            button.textContent = "▶ Ouvrir le laboratoire";
-            button.onclick = () => openPublicLab(resource.id);
-        }
-
-        const badge = card.querySelector(".badge.premium");
-
-        if(badge){
-            badge.textContent = "ACCÈS PUBLIC";
-            badge.classList.remove("premium");
-            badge.classList.add("green");
-        }
-    }
-
-    return card;
-};
-
-const originalShowProduct = showProduct;
-
-showProduct = function(id){
-
-    originalShowProduct(id);
-
-    if(PUBLIC_LABS[id]){
-
-        const button = document.getElementById("productAction");
-
-        button.disabled = false;
-        button.textContent = "▶ Ouvrir le laboratoire";
-        button.onclick = () => openPublicLab(id);
-
-        document.getElementById("productNotice").textContent =
-            "Laboratoire interactif disponible en accès public.";
-
-        document.querySelectorAll("#productMeta .badge")
-            .forEach(badge => {
-                if(badge.textContent.trim() === "Premium"){
-                    badge.textContent = "Accès public";
-                }
-            });
-    }
-};
-
-renderAllResources();
+routeFromHash();
 
 </script>
 
