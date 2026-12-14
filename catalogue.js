@@ -22,7 +22,7 @@ window.KENZ_CATALOGUE = [
         date: "2026-12-13",
 
         simulation: "simulations/1ac/kenzlab-001-eau.html",
-
+coverVideo: "simulations/1ac/kenzlab-001-cover.mp4",
         videoFolder: "simulations/1ac/kenzlab-001-videos/",
 
         videos: [
