@@ -78,3 +78,51 @@ window.KENZ_CATALOGUE = [
     }
 
 ];
+window.KENZ_CATALOGUE.push({
+
+    id: "KENZLAB-002",
+    type: "lab",
+    title: "Les états physiques de la matière",
+
+    category: "classique",
+    level: "1AC",
+    semester: "S1",
+    subject: "Chimie",
+
+    description: "Découvrez les propriétés des solides, des liquides et des gaz à travers 7 expériences interactives guidées par le professeur PhysiKenz.",
+
+    access: "public",
+    date: "2026-12-14",
+
+    simulation: "simulations/1ac/kenzlab-002-etats.html",
+
+    coverVideo: "simulations/1ac/kenzlab-002-cover.mp4",
+
+    videoFolder: "videos/kenzlab-002/",
+
+    videos: [
+
+        ["Les trois états de la matière",
+         "01-trois-etats.mp4"],
+
+        ["Les solides compacts",
+         "02-solides-compacts.mp4"],
+
+        ["Les solides divisés",
+         "03-solides-divises.mp4"],
+
+        ["Transvasement d'un liquide",
+         "04-transvasement-liquide.mp4"],
+
+        ["Surface libre horizontale",
+         "05-surface-horizontale.mp4"],
+
+        ["Transvasement d'un gaz",
+         "06-transvasement-gaz.mp4"],
+
+        ["Compression et expansion de l'air",
+         "07-compression-expansion.mp4"]
+
+    ]
+
+});
