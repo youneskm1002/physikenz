@@ -2923,18 +2923,45 @@ function renderCards(){
             localPath(r.cover,".jpg");
 
         if(image){
+const coverVideo = localPath(r.coverVideo, ".mp4");
 
-            const img=document.createElement("img");
+if(coverVideo){
 
-            img.src=image;
+    const video = document.createElement("video");
 
-            img.alt="Aperçu du laboratoire";
+    video.src = coverVideo;
+    video.autoplay = true;
+    video.muted = true;
+    video.defaultMuted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.controls = false;
+    video.preload = "metadata";
 
-            img.onerror=()=>img.remove();
+    video.style.cssText = `
+        position:absolute;
+        inset:0;
+        width:100%;
+        height:100%;
+        object-fit:cover;
+        pointer-events:none;
+    `;
 
-            card.querySelector(".cover").prepend(img);
+    video.onerror = () => video.remove();
 
-        }
+    card.querySelector(".cover").prepend(video);
+
+}else if(image){
+
+    const img = document.createElement("img");
+
+    img.src = image;
+    img.alt = "Aperçu du laboratoire";
+    img.onerror = () => img.remove();
+
+    card.querySelector(".cover").prepend(img);
+
+}
 
         card.querySelector(".heart").onclick=()=>{
 
