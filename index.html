@@ -3802,5 +3802,290 @@ scheduleCovers();
 
 </script>
 
+<!-- =====================================
+     PHYSIKENZ — UNIVERSAL VIDEO BANNER
+===================================== -->
+
+<script>
+(function () {
+
+    "use strict";
+
+    const style = document.createElement("style");
+
+    style.textContent = `
+
+        .banner {
+
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+
+            min-height: 210px;
+
+            display: flex;
+            align-items: center;
+
+            background: linear-gradient(
+                135deg,
+                #07152f,
+                #004bad
+            );
+
+        }
+
+        .kenz-banner-video {
+
+            position: absolute;
+            inset: 0;
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+            object-position: center;
+
+            pointer-events: none;
+
+            z-index: -2;
+            opacity: 0;
+
+        }
+
+        .kenz-banner-video.ready {
+
+            opacity: 1;
+
+        }
+
+        .banner::before {
+
+            content: "";
+
+            position: absolute;
+            inset: 0;
+
+            background: linear-gradient(
+                90deg,
+                rgba(7,21,47,.88),
+                rgba(7,21,47,.48),
+                rgba(7,21,47,.30)
+            );
+
+            z-index: -1;
+
+            pointer-events: none;
+
+        }
+
+        .banner > .wrap {
+
+            position: relative;
+            z-index: 1;
+
+        }
+
+        .banner h1 {
+
+            color: #ffffff;
+
+            text-shadow:
+                0 3px 16px rgba(0,0,0,.35);
+
+        }
+
+        .banner p {
+
+            color: #ffffff;
+
+        }
+
+        .banner .eyebrow {
+
+            color: #5de0e6;
+
+        }
+
+        @media(max-width:600px) {
+
+            .banner {
+
+                min-height: 180px;
+
+            }
+
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            .kenz-banner-video {
+
+                display: none;
+
+            }
+
+        }
+
+    `;
+
+    document.head.appendChild(style);
+
+
+    /* =====================================
+       VIDEO COMMUNE À TOUTES LES PAGES
+    ===================================== */
+
+    const video = document.createElement("video");
+
+    video.className = "kenz-banner-video";
+
+    video.autoplay = false;
+    video.muted = true;
+    video.defaultMuted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.controls = false;
+    video.preload = "metadata";
+
+    video.setAttribute("aria-hidden", "true");
+    video.setAttribute("disablepictureinpicture", "");
+    video.setAttribute("disableremoteplayback", "");
+
+    const motion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    );
+
+    video.addEventListener("loadeddata", function () {
+
+        video.classList.add("ready");
+
+    });
+
+    video.addEventListener("error", function () {
+
+        video.classList.remove("ready");
+
+    });
+
+
+    /* =====================================
+       DÉTECTION AUTOMATIQUE DE LA PAGE
+    ===================================== */
+
+    function updateBanner() {
+
+        const currentPage = document.querySelector(
+            ".page:not([hidden])"
+        );
+
+        if (!currentPage) {
+
+            video.pause();
+            return;
+
+        }
+
+        const banner = currentPage.querySelector(
+            ".banner"
+        );
+
+        if (!banner) {
+
+            video.pause();
+            return;
+
+        }
+
+        if (video.parentElement !== banner) {
+
+            banner.prepend(video);
+
+        }
+
+        if (
+            document.hidden ||
+            motion.matches ||
+            document.querySelector("dialog[open]")
+        ) {
+
+            video.pause();
+            return;
+
+        }
+
+        if (!video.getAttribute("src")) {
+
+            video.src = "./presentation.mp4";
+
+        }
+
+        video.muted = true;
+
+        if (video.paused) {
+
+            video.play().catch(function () {});
+
+        }
+
+    }
+
+
+    /* =====================================
+       NAVIGATION AUTOMATIQUE
+    ===================================== */
+
+    let frame = 0;
+
+    function scheduleBanner() {
+
+        if (frame) return;
+
+        frame = requestAnimationFrame(function () {
+
+            frame = 0;
+
+            updateBanner();
+
+        });
+
+    }
+
+    const observer = new MutationObserver(
+        scheduleBanner
+    );
+
+    observer.observe(document.body, {
+
+        subtree: true,
+
+        attributes: true,
+
+        attributeFilter: [
+            "hidden",
+            "open"
+        ]
+
+    });
+
+    window.addEventListener(
+        "hashchange",
+        scheduleBanner
+    );
+
+    document.addEventListener(
+        "visibilitychange",
+        scheduleBanner
+    );
+
+    motion.addEventListener?.(
+        "change",
+        scheduleBanner
+    );
+
+    scheduleBanner();
+
+})();
+</script>
+
 </body>
 </html>
