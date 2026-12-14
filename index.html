@@ -12,9 +12,9 @@
 
 <style>
 
-/* =========================================
-   01 — IDENTITÉ VISUELLE
-========================================= */
+/* =====================================
+   01 — DESIGN PHYSIKENZ
+===================================== */
 
 :root{
     --blue:#004bad;
@@ -208,9 +208,9 @@ select:focus-visible{
     background:var(--panel);
 }
 
-/* =========================================
-   02 — HEADER ET LOGO
-========================================= */
+/* =====================================
+   02 — HEADER ET LOGO ORIGINAL
+===================================== */
 
 header{
     position:sticky;
@@ -299,9 +299,9 @@ input,select{
     flex:1;
 }
 
-/* =========================================
-   03 — ACCUEIL CINÉMATIQUE
-========================================= */
+/* =====================================
+   03 — VIDEO BACKGROUND ACCUEIL
+===================================== */
 
 .hero{
     position:relative;
@@ -393,24 +393,29 @@ input,select{
         linear-gradient(135deg,#07152f,#004bad);
 }
 
-.banner p{color:#d4e8ff}
+.banner p{
+    color:#d4e8ff;
+}
 
-.banner .eyebrow{color:var(--cyan)}
+.banner .eyebrow{
+    color:var(--cyan);
+}
 
 @keyframes appear{
     from{
         opacity:0;
         transform:translateY(12px);
     }
+
     to{
         opacity:1;
         transform:none;
     }
 }
 
-/* =========================================
+/* =====================================
    04 — MENU LATÉRAL
-========================================= */
+===================================== */
 
 dialog{
     border:1px solid var(--line);
@@ -471,9 +476,9 @@ dialog::backdrop{
     margin:16px 0;
 }
 
-/* =========================================
-   05 — CATALOGUE DYNAMIQUE
-========================================= */
+/* =====================================
+   05 — CATALOGUE
+===================================== */
 
 .filters{
     display:grid;
@@ -507,8 +512,13 @@ dialog::backdrop{
     box-shadow:var(--shadow);
 }
 
+/* =====================================
+   06 — VIDÉO COVER DE CHAQUE COURS
+===================================== */
+
 .cover{
     position:relative;
+    isolation:isolate;
     aspect-ratio:16/9;
     display:grid;
     place-items:center;
@@ -527,12 +537,23 @@ dialog::backdrop{
     background:linear-gradient(135deg,#064b37,#16835c);
 }
 
-.cover img{
+.cover img,
+.cover-video{
     position:absolute;
     inset:0;
     width:100%;
     height:100%;
     object-fit:cover;
+    pointer-events:none;
+    z-index:1;
+}
+
+.cover-video{
+    opacity:0;
+}
+
+.cover-video.ready{
+    opacity:1;
 }
 
 .cover-symbol{
@@ -552,6 +573,7 @@ dialog::backdrop{
     left:12px;
     background:#07152fdd;
     color:#fff;
+    z-index:2;
 }
 
 .heart{
@@ -559,6 +581,7 @@ dialog::backdrop{
     top:10px;
     right:10px;
     font-size:22px;
+    z-index:2;
 }
 
 .body{
@@ -586,9 +609,9 @@ dialog::backdrop{
     margin:10px 0;
 }
 
-/* =========================================
-   06 — ABONNEMENTS
-========================================= */
+/* =====================================
+   07 — ABONNEMENTS
+===================================== */
 
 .price-card{
     display:flex;
@@ -608,9 +631,9 @@ dialog::backdrop{
     grid-template-columns:repeat(4,minmax(0,1fr));
 }
 
-/* =========================================
-   07 — LABORATOIRE INTÉGRÉ
-========================================= */
+/* =====================================
+   08 — LABORATOIRE INTÉGRÉ
+===================================== */
 
 #viewer{
     width:98vw;
@@ -724,9 +747,9 @@ dialog::backdrop{
     background:#07152f;
 }
 
-/* =========================================
-   08 — FOOTER
-========================================= */
+/* =====================================
+   09 — FOOTER
+===================================== */
 
 footer{
     border-top:1px solid var(--line);
@@ -749,9 +772,9 @@ footer{
     font-size:13px;
 }
 
-/* =========================================
-   09 — RESPONSIVE MOBILE
-========================================= */
+/* =====================================
+   10 — RESPONSIVE MOBILE
+===================================== */
 
 @media(max-width:1000px){
 
@@ -767,7 +790,6 @@ footer{
     .filters{
         grid-template-columns:repeat(2,minmax(0,1fr));
     }
-
 }
 
 @media(max-width:600px){
@@ -802,16 +824,22 @@ footer{
         grid-column:1/-1;
     }
 
-    input,select{font-size:16px}
+    input,select{
+        font-size:16px;
+    }
 
     .welcome .logo-box{
         width:76px;
         height:76px;
     }
 
-    .hero{min-height:360px}
+    .hero{
+        min-height:360px;
+    }
 
-    .toolbar{padding:8px}
+    .toolbar{
+        padding:8px;
+    }
 
     .toolbar .btn{
         padding:7px 10px;
@@ -819,7 +847,9 @@ footer{
         min-height:38px;
     }
 
-    .toolbar .row{gap:5px}
+    .toolbar .row{
+        gap:5px;
+    }
 
     .toolbar select{
         max-width:100%;
@@ -835,11 +865,17 @@ footer{
         min-width:0;
     }
 
-    .section{padding:25px 0}
+    .section{
+        padding:25px 0;
+    }
 
-    .card{padding:17px}
+    .card{
+        padding:17px;
+    }
 
-    .resource{padding:0}
+    .resource{
+        padding:0;
+    }
 
     #viewer{
         width:100vw;
@@ -848,8 +884,9 @@ footer{
         max-height:98dvh;
     }
 
-    .banner{padding:32px 0}
-
+    .banner{
+        padding:32px 0;
+    }
 }
 
 @media(prefers-reduced-motion:reduce){
@@ -859,8 +896,10 @@ footer{
         transition:none!important;
     }
 
-    #homeVideo{display:none}
-
+    #homeVideo,
+    .cover-video{
+        display:none;
+    }
 }
 
 </style>
@@ -868,9 +907,7 @@ footer{
 
 <body>
 
-<!-- =========================================
-     HEADER PRINCIPAL
-========================================= -->
+<!-- HEADER PRINCIPAL -->
 
 <header id="header">
 
@@ -960,9 +997,7 @@ footer{
 
 <main>
 
-<!-- =========================================
-     ACCUEIL — VIDEO BACKGROUND
-========================================= -->
+<!-- ACCUEIL — VIDÉO CINÉMATIQUE -->
 
 <section id="accueil" class="page">
 
@@ -978,7 +1013,6 @@ footer{
                tabindex="-1"
                disablepictureinpicture
                disableremoteplayback>
-
         </video>
 
         <div class="shade"></div>
@@ -1022,9 +1056,7 @@ footer{
 
 </section>
 
-<!-- =========================================
-     BIBLIOTHÈQUE
-========================================= -->
+<!-- CATALOGUE -->
 
 <section id="catalogue" class="page" hidden>
 
@@ -1038,7 +1070,11 @@ footer{
 
             </span>
 
-            <h1 id="catalogueTitle">KenzLab</h1>
+            <h1 id="catalogueTitle">
+
+                KenzLab
+
+            </h1>
 
             <p>
 
@@ -1089,13 +1125,21 @@ footer{
 
                 <select id="semester">
 
-                    <option value="">Tous les semestres</option>
+                    <option value="">
+                        Tous les semestres
+                    </option>
 
-                    <option value="S1">Semestre 1</option>
+                    <option value="S1">
+                        Semestre 1
+                    </option>
 
-                    <option value="S2">Semestre 2</option>
+                    <option value="S2">
+                        Semestre 2
+                    </option>
 
-                    <option value="Année">Année</option>
+                    <option value="Année">
+                        Année
+                    </option>
 
                 </select>
 
@@ -1107,14 +1151,13 @@ footer{
 
                 <select id="subject">
 
-                    <option value="">Toutes les disciplines</option>
+                    <option value="">
+                        Toutes les disciplines
+                    </option>
 
                     <option>Physique</option>
-
                     <option>Chimie</option>
-
                     <option>Physique-Chimie</option>
-
                     <option>Gestion pédagogique</option>
 
                 </select>
@@ -1154,9 +1197,7 @@ footer{
 
 </section>
 
-<!-- =========================================
-     NIVEAUX SCOLAIRES
-========================================= -->
+<!-- NIVEAUX SCOLAIRES -->
 
 <section id="niveaux" class="page" hidden>
 
@@ -1170,8 +1211,8 @@ footer{
 
             <p>
 
-                Collège classique, collèges pionniers
-                et lycée qualifiant.
+                Collège classique,
+                collèges pionniers et lycée qualifiant.
 
             </p>
 
@@ -1187,9 +1228,7 @@ footer{
 
 </section>
 
-<!-- =========================================
-     PRÉSENTATION
-========================================= -->
+<!-- PRÉSENTATION -->
 
 <section id="presentation" class="page" hidden>
 
@@ -1214,9 +1253,8 @@ footer{
             <p>
 
                 Des expériences interactives,
-                des modèles scientifiques
-                et des vidéos par activité
-                pour accompagner les enseignants.
+                des modèles scientifiques et des vidéos
+                par activité pour accompagner les enseignants.
 
             </p>
 
@@ -1258,13 +1296,11 @@ footer{
 
                 Choisissez un niveau,
                 ouvrez un laboratoire dans PhysiKenz
-                et téléchargez la vidéo de
-                l’activité souhaitée.
+                et téléchargez la vidéo de l’activité souhaitée.
 
             </p>
 
-            <button class="btn"
-                    data-go="niveaux">
+            <button class="btn" data-go="niveaux">
 
                 Choisir mon niveau
 
@@ -1276,9 +1312,7 @@ footer{
 
 </section>
 
-<!-- =========================================
-     PREMIUM
-========================================= -->
+<!-- PREMIUM -->
 
 <section id="tarifs" class="page" hidden>
 
@@ -1286,7 +1320,11 @@ footer{
 
         <div class="wrap">
 
-            <span class="eyebrow">PhysiKenz Premium</span>
+            <span class="eyebrow">
+
+                PhysiKenz Premium
+
+            </span>
 
             <h1>Nos futures formules.</h1>
 
@@ -1326,9 +1364,7 @@ footer{
 
 </section>
 
-<!-- =========================================
-     ASSISTANCE
-========================================= -->
+<!-- ASSISTANCE -->
 
 <section id="faq" class="page" hidden>
 
@@ -1395,9 +1431,7 @@ footer{
 
 </main>
 
-<!-- =========================================
-     FOOTER
-========================================= -->
+<!-- FOOTER -->
 
 <footer>
 
@@ -1419,9 +1453,7 @@ footer{
 
 </footer>
 
-<!-- =========================================
-     MENU PRINCIPAL
-========================================= -->
+<!-- MENU PRINCIPAL -->
 
 <dialog id="menu" aria-label="Menu principal">
 
@@ -1545,9 +1577,7 @@ footer{
 
 </dialog>
 
-<!-- =========================================
-     FENÊTRE D'INFORMATION
-========================================= -->
+<!-- INFORMATION -->
 
 <dialog id="info" aria-labelledby="infoTitle">
 
@@ -1555,7 +1585,8 @@ footer{
 
         <h2 id="infoTitle"></h2>
 
-        <button class="btn" data-close="info">
+        <button class="btn"
+                data-close="info">
 
             ×
 
@@ -1574,12 +1605,9 @@ footer{
 
 </dialog>
 
-<!-- =========================================
-     LECTEUR UNIVERSEL DE SIMULATIONS
-
-     Compatible avec tous les futurs cours :
-     1AC, 2AC, 3AC, lycée et collèges pionniers.
-========================================= -->
+<!-- =====================================
+     LECTEUR UNIVERSEL DES LABORATOIRES
+===================================== -->
 
 <dialog id="viewer"
         aria-label="Laboratoire PhysiKenz">
@@ -1691,7 +1719,6 @@ footer{
                     title="Laboratoire scientifique interactif"
                     allow="fullscreen"
                     allowfullscreen>
-
             </iframe>
 
             <video id="labVideo"
@@ -1699,13 +1726,11 @@ footer{
                    playsinline
                    preload="metadata"
                    hidden>
-
             </video>
 
             <div class="media-message"
                  id="mediaMessage"
                  hidden>
-
             </div>
 
         </div>
@@ -1726,15 +1751,11 @@ footer{
      id="toast"
      role="status"
      hidden>
-
 </div>
 
-<!-- =========================================
-     CATALOGUE EXTERNE
-
-     Tous les prochains cours seront ajoutés
-     uniquement dans catalogue.js.
-========================================= -->
+<!-- =====================================
+     CHARGEMENT DU CATALOGUE EXTERNE
+===================================== -->
 
 <script src="./catalogue.js"></script>
 
@@ -1742,9 +1763,9 @@ footer{
 
 "use strict";
 
-/* =========================================
+/* =====================================
    01 — CONFIGURATION
-========================================= */
+===================================== */
 
 const $ = id => document.getElementById(id);
 
@@ -1787,25 +1808,17 @@ const LEVELS = {
 
 const ALL_LEVELS = [
 
-    "1AC",
+    "1AC","2AC","3AC",
 
-    "2AC",
-
-    "3AC",
-
-    "TC",
-
-    "1BAC",
-
-    "2BAC",
+    "TC","1BAC","2BAC",
 
     "Tous niveaux"
 
 ];
 
-/* =========================================
-   02 — CHARGEMENT DU CATALOGUE
-========================================= */
+/* =====================================
+   02 — CATALOGUE DYNAMIQUE
+===================================== */
 
 const catalogOK = Array.isArray(
 
@@ -1825,22 +1838,18 @@ const resources = catalogOK
 
     : [];
 
-/* =========================================
+/* =====================================
    03 — OUTILS GÉNÉRAUX
-========================================= */
+===================================== */
 
 const escapeHTML = v =>
 
     String(v??"").replace(/[&<>"']/g,c => ({
 
         "&":"&amp;",
-
         "<":"&lt;",
-
         ">":"&gt;",
-
         '"':"&quot;",
-
         "'":"&#39;"
 
     })[c]);
@@ -1928,9 +1937,9 @@ function save(key,val){
 
 }
 
-/* =========================================
+/* =====================================
    04 — FAVORIS
-========================================= */
+===================================== */
 
 const legacyIds = {
 
@@ -2024,9 +2033,9 @@ function info(title,msg){
 
 }
 
-/* =========================================
+/* =====================================
    05 — LOGO ORIGINAL
-========================================= */
+===================================== */
 
 function initLogos(){
 
@@ -2064,9 +2073,9 @@ function initLogos(){
 
 }
 
-/* =========================================
-   06 — MODE CLAIR ET SOMBRE
-========================================= */
+/* =====================================
+   06 — MODE CLAIR / SOMBRE
+===================================== */
 
 function theme(value){
 
@@ -2090,9 +2099,9 @@ $("theme").onclick=()=>theme(
 
 );
 
-/* =========================================
-   07 — VIDEO BACKGROUND
-========================================= */
+/* =====================================
+   07 — VIDEO BACKGROUND ACCUEIL
+===================================== */
 
 const motion = matchMedia(
 
@@ -2194,9 +2203,9 @@ if(window.ResizeObserver){
 
 }
 
-/* =========================================
-   08 — FILTRES ET NIVEAUX
-========================================= */
+/* =====================================
+   08 — FILTRES
+===================================== */
 
 function options(id,items,label){
 
@@ -2262,9 +2271,9 @@ function resetFilters(){
 
 }
 
-/* =========================================
+/* =====================================
    09 — NAVIGATION
-========================================= */
+===================================== */
 
 function go(
 
@@ -2357,23 +2366,18 @@ function go(
         $("catalogueTitle").textContent=({
 
             kenzlab:
-
                 "KenzLab — Laboratoires scientifiques",
 
             kenzexcel:
-
                 "KenzExcel — Outils pédagogiques",
 
             nouveautes:
-
                 "Nos dernières créations",
 
             favoris:
-
                 "Mes favoris",
 
             bibliotheque:
-
                 "Bibliothèque PhysiKenz"
 
         })[route];
@@ -2420,6 +2424,8 @@ function go(
 
     syncVideo();
 
+    scheduleCovers();
+
 }
 
 function routeFromHash(){
@@ -2464,9 +2470,9 @@ window.addEventListener(
 
 );
 
-/* =========================================
+/* =====================================
    10 — MENU AUTOMATIQUE DES NIVEAUX
-========================================= */
+===================================== */
 
 function renderLevelMenus(){
 
@@ -2555,12 +2561,9 @@ function renderLevelMenus(){
 
 }
 
-/* =========================================
+/* =====================================
    11 — GESTION DES RESSOURCES
-
-   Fonctionne automatiquement avec tous
-   les nouveaux cours du catalogue.
-========================================= */
+===================================== */
 
 function isPublic(r){
 
@@ -2634,9 +2637,221 @@ function videosFor(r){
 
 }
 
-/* =========================================
-   12 — CARTES DES COURS
-========================================= */
+/* =====================================
+   12 — VIDÉO COVER AUTOMATIQUE
+
+   Premier cours :
+   simulations/1ac/kenzlab-001-cover.mp4
+
+   Prochains cours :
+   propriété coverVideo dans catalogue.js
+===================================== */
+
+function mountCover(box,r,image){
+
+    if(image){
+
+        const img=document.createElement("img");
+
+        img.src=image;
+
+        img.alt="Aperçu du laboratoire";
+
+        img.onerror=()=>img.remove();
+
+        box.prepend(img);
+
+    }
+
+    const path=localPath(
+
+        r.coverVideo ?? (
+
+            r.id==="KENZLAB-001"
+
+            ?"simulations/1ac/kenzlab-001-cover.mp4"
+
+            :""
+
+        ),
+
+        ".mp4"
+
+    );
+
+    if(!path)return;
+
+    const video=document.createElement("video");
+
+    video.className="cover-video";
+
+    video.muted=true;
+
+    video.defaultMuted=true;
+
+    video.loop=true;
+
+    video.playsInline=true;
+
+    video.controls=false;
+
+    video.preload="none";
+
+    video.setAttribute("aria-hidden","true");
+
+    video.setAttribute("disablepictureinpicture","");
+
+    video.setAttribute("disableremoteplayback","");
+
+    video.dataset.src=path;
+
+    video.addEventListener("loadeddata",()=>{
+
+        video.classList.add("ready");
+
+    });
+
+    video.addEventListener("error",()=>{
+
+        video.remove();
+
+    });
+
+    box.append(video);
+
+}
+
+/* Lecture uniquement des vidéos visibles */
+
+function syncCovers(){
+
+    const allowed=
+
+        page==="catalogue" &&
+
+        !document.hidden &&
+
+        !motion.matches &&
+
+        !document.querySelector("dialog[open]");
+
+    $$(".cover-video").forEach(video=>{
+
+        const b=video.getBoundingClientRect();
+
+        const visible=
+
+            allowed &&
+
+            b.width>0 &&
+
+            b.height>0 &&
+
+            b.bottom>0 &&
+
+            b.top<innerHeight &&
+
+            b.right>0 &&
+
+            b.left<innerWidth;
+
+        if(visible){
+
+            if(!video.getAttribute("src")){
+
+                video.src=video.dataset.src;
+
+            }
+
+            if(video.paused){
+
+                video.play().catch(()=>{});
+
+            }
+
+        }else if(!video.paused){
+
+            video.pause();
+
+        }
+
+    });
+
+}
+
+let coverFrame=0;
+
+function scheduleCovers(){
+
+    if(!coverFrame){
+
+        coverFrame=requestAnimationFrame(()=>{
+
+            coverFrame=0;
+
+            syncCovers();
+
+        });
+
+    }
+
+}
+
+window.addEventListener(
+
+    "scroll",
+
+    scheduleCovers,
+
+    {passive:true}
+
+);
+
+window.addEventListener(
+
+    "resize",
+
+    scheduleCovers
+
+);
+
+document.addEventListener(
+
+    "visibilitychange",
+
+    scheduleCovers
+
+);
+
+motion.addEventListener?.(
+
+    "change",
+
+    scheduleCovers
+
+);
+
+new MutationObserver(scheduleCovers).observe(
+
+    document.body,
+
+    {
+
+        subtree:true,
+
+        childList:true,
+
+        attributes:true,
+
+        attributeFilter:["open","hidden"]
+
+    }
+
+);
+
+/* =====================================
+   13 — CARTES DES COURS
+===================================== */
 
 function renderCards(){
 
@@ -2922,46 +3137,15 @@ function renderCards(){
 
             localPath(r.cover,".jpg");
 
-        if(image){
-const coverVideo = localPath(r.coverVideo, ".mp4");
+        mountCover(
 
-if(coverVideo){
+            card.querySelector(".cover"),
 
-    const video = document.createElement("video");
+            r,
 
-    video.src = coverVideo;
-    video.autoplay = true;
-    video.muted = true;
-    video.defaultMuted = true;
-    video.loop = true;
-    video.playsInline = true;
-    video.controls = false;
-    video.preload = "metadata";
+            image
 
-    video.style.cssText = `
-        position:absolute;
-        inset:0;
-        width:100%;
-        height:100%;
-        object-fit:cover;
-        pointer-events:none;
-    `;
-
-    video.onerror = () => video.remove();
-
-    card.querySelector(".cover").prepend(video);
-
-}else if(image){
-
-    const img = document.createElement("img");
-
-    img.src = image;
-    img.alt = "Aperçu du laboratoire";
-    img.onerror = () => img.remove();
-
-    card.querySelector(".cover").prepend(img);
-
-}
+        );
 
         card.querySelector(".heart").onclick=()=>{
 
@@ -3066,14 +3250,15 @@ if(coverVideo){
 
     });
 
+    scheduleCovers();
+
 }
 
-/* =========================================
-   13 — OUVERTURE DU LABORATOIRE
+/* =====================================
+   14 — OUVERTURE DU LABORATOIRE
 
-   Aucune ouverture dans un nouvel onglet.
    La simulation reste dans PhysiKenz.
-========================================= */
+===================================== */
 
 function openViewer(r,video=false){
 
@@ -3119,6 +3304,8 @@ function openViewer(r,video=false){
 
     home.pause();
 
+    scheduleCovers();
+
     setViewerMode(
 
         video||!simPath(r)
@@ -3129,9 +3316,9 @@ function openViewer(r,video=false){
 
 }
 
-/* =========================================
-   14 — MODE SIMULATION / MODE VIDÉO
-========================================= */
+/* =====================================
+   15 — SIMULATION / VIDÉO
+===================================== */
 
 function setViewerMode(video){
 
@@ -3179,6 +3366,12 @@ function setViewerMode(video){
 
         updateVideo();
 
+        if($("labVideo").error){
+
+            $("mediaMessage").hidden=false;
+
+        }
+
     }else{
 
         $("labVideo").pause();
@@ -3187,12 +3380,12 @@ function setViewerMode(video){
 
 }
 
-/* =========================================
-   15 — VIDÉOS MP4 INDIVIDUELLES
+/* =====================================
+   16 — TÉLÉCHARGEMENT MP4
 
-   Chaque expérience possède sa propre vidéo.
+   Une vidéo par activité.
    Aucun bouton de téléchargement HTML.
-========================================= */
+===================================== */
 
 function updateVideo(){
 
@@ -3303,9 +3496,9 @@ $("labVideo").onerror=()=>{
 
 };
 
-/* =========================================
-   16 — PLEIN ÉCRAN
-========================================= */
+/* =====================================
+   17 — PLEIN ÉCRAN
+===================================== */
 
 $("viewerClose").onclick=()=>{
 
@@ -3369,17 +3562,21 @@ $("viewer").addEventListener("close",()=>{
 
     syncVideo();
 
+    scheduleCovers();
+
 });
 
-/* =========================================
-   17 — ÉVÉNEMENTS DE NAVIGATION
-========================================= */
+/* =====================================
+   18 — ÉVÉNEMENTS DE NAVIGATION
+===================================== */
 
 $("menuOpen").onclick=()=>{
 
     $("menu").showModal();
 
     home.pause();
+
+    scheduleCovers();
 
 };
 
@@ -3453,9 +3650,9 @@ document.addEventListener("click",event=>{
 
 });
 
-/* =========================================
-   18 — RECHERCHE
-========================================= */
+/* =====================================
+   19 — RECHERCHE
+===================================== */
 
 $("searchForm").onsubmit=e=>{
 
@@ -3515,9 +3712,9 @@ $("favFilter").onclick=()=>{
 
 };
 
-/* =========================================
-   19 — INITIALISATION DES NIVEAUX
-========================================= */
+/* =====================================
+   20 — INITIALISATION DES NIVEAUX
+===================================== */
 
 options(
 
@@ -3533,12 +3730,9 @@ fillLevels("");
 
 renderLevelMenus();
 
-/* =========================================
-   20 — TARIFS PREMIUM
-
-   Paiements désactivés pendant
-   la phase de développement.
-========================================= */
+/* =====================================
+   21 — TARIFS PREMIUM
+===================================== */
 
 [
 
@@ -3580,9 +3774,9 @@ renderLevelMenus();
 
 });
 
-/* =========================================
-   21 — DÉMARRAGE DU SITE
-========================================= */
+/* =====================================
+   22 — DÉMARRAGE FINAL
+===================================== */
 
 $("year").textContent=
 
@@ -3603,6 +3797,8 @@ initLogos();
 headerSize();
 
 routeFromHash();
+
+scheduleCovers();
 
 </script>
 
