@@ -23,27 +23,17 @@ window.KENZ_CATALOGUE = [
 
         simulation: "simulations/1ac/kenzlab-001-eau.html",
 coverVideo: "simulations/1ac/kenzlab-001-cover.mp4",
-        videoFolder: "simulations/1ac/kenzlab-001-videos/",
+videoFolder: "videos/",
 
-        videos: [
-
-            ["Importance de l'eau", "01-importance-eau.mp4"],
-
-            ["Répartition de l'eau", "02-repartition-eau.mp4"],
-
-            ["Changements d'état", "03-etats-eau.mp4"],
-
-            ["Cycle naturel de l'eau", "04-cycle-eau.mp4"],
-
-            ["Déshydratation du sulfate de cuivre", "05-deshydratation.mp4"],
-
-            ["Reconnaissance de l'eau", "06-reconnaissance-eau.mp4"],
-
-            ["Test des neuf substances", "07-tests-substances.mp4"],
-
-            ["Correction du QCM", "08-correction-qcm.mp4"]
-
-        ]
+videos: [
+    ["Importance de l'eau", "01-importance-eau.mp4"],
+    ["Répartition de l'eau", "02-repartition-eau.mp4"],
+    ["Changements d'état", "03-etats-eau.mp4"],
+    ["Cycle naturel de l'eau", "04-cycle-eau.mp4"],
+    ["Déshydratation du sulfate de cuivre", "05-deshydratation.mp4"],
+    ["Reconnaissance de l'eau", "06-reconnaissance-eau.mp4"],
+    ["Test des neuf substances", "07-tests-substances.mp4"]
+]
     },
 
     /* KENZEXCEL */
