@@ -96,7 +96,7 @@ window.KENZ_CATALOGUE.push({
 
     simulation: "simulations/1ac/kenzlab-002-etats.html",
 
-    coverVideo: "simulations/1ac/kenzlab-002-cover.mp4",
+    coverVideo: "simulations/kenzlab-002-cover.mp4",
 
     videoFolder: "videos/kenzlab-002/",
 
